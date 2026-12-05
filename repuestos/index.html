@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-259W73642D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-259W73642D');
+  (function(){
+    function etiqueta(el){return (el.getAttribute('aria-label')||el.textContent||el.id||'').replace(/\s+/g,' ').trim().slice(0,80)}
+    document.addEventListener('click', function(e){
+      var el = e.target.closest('a,button');
+      if(!el || typeof gtag !== 'function') return;
+      var href = el.getAttribute('href') || '';
+      if (/wa\.me|api\.whatsapp\.com/i.test(href)) {
+        gtag('event','contacto_whatsapp',{texto_boton:etiqueta(el), pagina:location.pathname});
+      } else if (/^tel:/i.test(href)) {
+        gtag('event','click_telefono',{pagina:location.pathname});
+      } else if (/^mailto:/i.test(href)) {
+        gtag('event','click_correo',{pagina:location.pathname});
+      } else if (el.matches('.btn,button,.grupos-rapidos a') && !/whatsapp/i.test(el.getAttribute('onclick')||'')) {
+        gtag('event','click_boton',{texto_boton:etiqueta(el), pagina:location.pathname});
+      }
+    }, true);
+    var _open = window.open;
+    window.open = function(url){
+      if (typeof url === 'string' && /wa\.me|api\.whatsapp\.com/i.test(url) && typeof gtag === 'function') {
+        gtag('event','contacto_whatsapp',{pagina:location.pathname, texto_boton:'chat'});
+      }
+      return _open.apply(window, arguments);
+    };
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png"><meta name="theme-color" content="#004080">
+<title>Lista completa de repuestos de refrigeración | Ecuclima</title>
+<meta name="description" content="Los 852 repuestos y equipos del catálogo de Ecuclima en una sola página, por categoría y marca, con enlace a cada ficha. Envío a todo Ecuador.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ecuclima.com/repuestos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<meta property="og:site_name" content="Ecuclima">
+<meta property="og:title" content="Lista completa de repuestos de refrigeración | Ecuclima">
+<meta property="og:description" content="Los 852 repuestos y equipos del catálogo de Ecuclima en una sola página, por categoría y marca, con enlace a cada ficha. Envío a todo Ecuador.">
+<meta property="og:url" content="https://ecuclima.com/repuestos/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ecuclima.com/"},{"@type":"ListItem","position":2,"name":"Repuestos","item":"https://ecuclima.com/partes.html"},{"@type":"ListItem","position":3,"name":"Lista completa","item":"https://ecuclima.com/repuestos/"}]}</script>
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#1a1a1a}
+/* En el catalogo el encabezado lleva dentro el buscador y las categorias, asi
+   que se apila en dos filas y queda fijo entero: nada se solapa ni se corta. */
+header{background:#004080;color:#fff;padding:0.35rem 2rem 0;display:flex;flex-direction:column;position:sticky;top:0;z-index:100;box-shadow:0 4px 16px rgba(0,0,0,0.3);border-bottom:3px solid #FF8000}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;position:relative}
+header .hdr-logo{font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:8px;letter-spacing:-0.3px}
+header .hdr-logo a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;transition:0.3s}
+header .hdr-logo a:hover{color:#FF8000}
+header img{height:38px}
+nav{display:flex;gap:1.8rem;align-items:center}
+nav a{color:#fff;text-decoration:none;font-size:0.875rem;opacity:0.95;transition:0.3s;font-weight:500}
+nav a:hover{opacity:1;color:#FF8000}
+nav a.nav-wa{color:#25D366;display:inline-flex;align-items:center}
+nav a.nav-wa:hover{color:#1EBE5A;opacity:1}
+#menuBtn{display:none;background:0;border:0;color:#fff;font-size:1.5rem;cursor:pointer}.menu-txt{font-size:.85rem}
+@media(max-width:768px){
+  #menuBtn{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:#003060;flex-direction:column;gap:0;padding:1rem 0;max-height:0;overflow:hidden;transition:max-height 0.3s;z-index:5}
+  nav.active{max-height:300px}
+  nav a{padding:0.8rem 2rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+  header{padding:0.7rem 1.2rem 0}
+  header .hdr-logo{font-size:1rem}
+  header .hdr-logo img{height:32px}
+}
+
+/* El bloque entero (buscar + filtros) queda fijo bajo el encabezado. La altura
+   real del encabezado la mide el script y la deja en --hdr: si se fija a mano
+   el buscador se mete debajo y se ve cortado. */
+.barra-catalogo{max-width:1200px;width:100%;margin:0 auto}
+.buscador{color:#fff;padding:0.3rem 0 0;text-align:center;position:relative}
+.buscador .kicker{display:none}
+.buscador h2{display:none}
+.sr-solo{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.buscador p{display:none}
+.search-box{max-width:480px;position:relative;margin:0 auto}
+.search-box input{width:100%;padding:0.42rem 1.1rem 0.42rem 2.8rem;font-size:1rem;border:2px solid transparent;border-radius:10px;font-family:inherit;outline:none;transition:border-color 0.25s}
+.search-box input:focus{border-color:#FF8000}
+.search-box .ico{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:1rem;opacity:0.45}
+/* Dos fotos de producto, una a cada lado del buscador, que rotan y se
+   desvanecen para mostrar la siguiente. Le dan movimiento al encabezado,
+   que si no queda muy estatico con solo el campo de busqueda. */
+.lado-icono{position:absolute;top:50%;width:56px;height:56px;border-radius:10px;background:#fff;padding:6px;box-shadow:0 8px 20px rgba(0,10,30,.35);opacity:0;transform:translateY(-50%) rotate(-10deg) scale(.7);transition:opacity .7s ease,transform .7s ease;pointer-events:none;z-index:2}
+.lado-icono img{width:100%;height:100%;object-fit:contain;display:block}
+.lado-icono.izq{left:2%}
+.lado-icono.der{right:2%}
+.lado-icono.mostrar{opacity:1;transform:translateY(-50%) rotate(-6deg) scale(1)}
+.lado-icono.der.mostrar{transform:translateY(-50%) rotate(6deg) scale(1)}
+@media(min-width:640px){.lado-icono{left:4%}.lado-icono.der{right:4%;left:auto}.lado-icono{width:60px;height:60px}}
+@media(max-width:768px){
+  .buscador{padding:1.6rem 1.4rem 1.8rem}
+  .buscador h2{font-size:1.5rem}
+  .search-box{margin:0 2.6rem}
+  .lado-icono{width:42px;height:42px}
+  .lado-icono.izq{left:1%}
+  .lado-icono.der{right:1%}
+  .buscador p{padding:0 34px}
+  .filtro-select-wrap{padding:0 1.4rem}
+}
+
+.grupos-rapidos{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 .4rem}
+.grupos-rapidos a{color:#fff;text-decoration:none;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);padding:.2rem .9rem;border-radius:20px;transition:.2s}
+.grupos-rapidos a:hover{background:rgba(255,255,255,.22)}
+.grupos-rapidos a.activo{background:#FF8000;border-color:#FF8000}
+.filtros{display:none}
+.filtro-select-wrap{display:block;max-width:600px;margin:0 auto;padding:0 0 0.15rem}
+.filtro-fila{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.filtro-fila>div{min-width:0}
+#wrapTipo[hidden]{display:none}
+@media(max-width:600px){.buscador{padding:0.6rem 0.8rem}.search-box input{font-size:1rem;padding:0.5rem 0.8rem}.filtro-fila{grid-template-columns:1fr 1fr;gap:0.5rem}.filtro-select-wrap{margin:0.3rem auto 0;padding:0.4rem 0.8rem}.filtro-select-wrap label{font-size:0.8125rem;margin-bottom:0.05rem;font-weight:500}.filtro-select-wrap select{padding:0.3rem 0.4rem;font-size:1rem;height:auto;border-radius:6px;width:100%}}
+.filtro-select-wrap label{display:block;font-size:0.875rem;font-weight:600;color:#fff;opacity:.85;margin-bottom:0.08rem}
+.filtro-select-wrap select{width:100%;padding:0.42rem 1rem;border:1.5px solid #d8dee6;border-radius:10px;background:#fff;color:#004080;font-weight:600;font-size:1rem;font-family:inherit;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8000' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:18px}
+.chip{padding:0.5rem 1.1rem;border:1.5px solid #d8dee6;background:#fff;border-radius:20px;font-size:0.875rem;font-weight:500;color:#4a5568;cursor:pointer;transition:all 0.25s;font-family:inherit}
+.chip:hover{border-color:#FF8000;color:#004080}
+.chip.on{background:#004080;border-color:#004080;color:#fff}
+
+.conteo{max-width:1200px;margin:1.6rem auto 0;padding:0 2rem;font-size:0.875rem;color:#8a94a3}
+
+.rejilla{max-width:1200px;margin:1rem auto 4rem;padding:0 2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.6rem}
+.parte{background:#fff;border:1px solid #e4e8ee;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:all 0.3s}
+.parte:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(0,64,128,0.13);border-color:#FF8000}
+.parte-foto{height:180px;background:#f4f7fa;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.falta-foto{font-size:0.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#8a94a3;border:1.5px dashed #c9d3de;border-radius:8px;padding:.6rem 1rem}
+.parte-foto img{width:100%;height:100%;object-fit:contain;padding:0.8rem}
+.parte-cuerpo{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.parte-cat{font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#FF8000;margin-bottom:0.5rem}
+.parte h3{font-size:0.92rem;font-weight:600;color:#1a2b42;line-height:1.4;margin-bottom:0.9rem;flex:1}
+.parte-pie{display:flex;justify-content:space-between;align-items:flex-end;gap:0.8rem;margin-bottom:0.9rem}
+.precio{font-size:1.25rem;font-weight:700;color:#004080;line-height:1.2}
+.precio small{display:block;font-size:0.875rem;font-weight:500;color:#8a94a3;letter-spacing:0.2px}
+.precio.pedido{font-size:0.95rem;color:#5a6b80}
+.stock{font-size:0.875rem;font-weight:600;padding:0.28rem 0.6rem;border-radius:5px;white-space:nowrap}
+.stock.hay{background:#e6f4ea;color:#1b6b34}
+.stock.pedido{background:#fdf0e3;color:#8a4b0b}
+.btn-consulta{width:100%;padding:0.7rem;background:#FF8000;color:#fff;border:0;border-radius:7px;font-weight:600;font-size:0.875rem;cursor:pointer;font-family:inherit;transition:background 0.25s}
+.btn-consulta:hover{background:#E67000}
+.parte-foto{position:relative}
+.cod-foto{position:absolute;top:8px;left:8px;background:rgba(0,64,128,.92);color:#fff;font-size:0.875rem;font-weight:700;letter-spacing:0.04em;padding:0.25rem 0.5rem;border-radius:5px;z-index:2}
+.cod-info{display:block;color:#5a6b80;font-size:0.875rem;font-weight:600;letter-spacing:0.04em;margin:0.15rem 0 0.35rem}
+.esp-barra{border:2px dashed #FF8000;background:#fffaf5}
+.esp-barra:hover{border-color:#FF8000}
+.esp-ic{gap:0.6rem}
+.esp-caja{width:56px;height:56px;border-radius:10px;background:#004080;display:flex;align-items:center;justify-content:center;flex:none}
+.esp-caja img{max-width:70%}
+.esp-caja.q{background:linear-gradient(135deg,#0059b3,#0072e6);color:#fff;font-size:1.7rem;font-weight:800;line-height:1}
+.esp-caja.lupa{background:#fff;border:1.5px solid #d8dee6;font-size:1.7rem;animation:lupaGlow 1.6s ease-in-out infinite}
+.esp-caja.lupa .lupa-mov{display:inline-block;animation:lupaMov 1.8s ease-in-out infinite}
+@keyframes lupaGlow{0%,100%{box-shadow:0 0 0 0 rgba(0,89,179,.45)}50%{box-shadow:0 0 0 14px rgba(0,89,179,0)}}
+@keyframes lupaMov{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(-6px,-4px) rotate(-12deg)}50%{transform:translate(5px,-2px) rotate(8deg)}75%{transform:translate(-3px,4px) rotate(-6deg)}100%{transform:translate(0,0) rotate(0deg)}}
+@media(prefers-reduced-motion:reduce){.esp-caja.lupa,.esp-caja.lupa .lupa-mov{animation:none}}
+.esp-txt span{display:none}
+.esp-btn{width:100%;padding:0.7rem;background:#FF8000;color:#fff;border:0;border-radius:7px;font-weight:600;font-size:0.875rem;cursor:pointer;font-family:inherit;transition:background 0.25s}
+.esp-btn:hover{background:#E67000}
+
+.vacio{grid-column:1/-1;text-align:center;padding:4rem 1rem;color:#8a94a3}
+.vacio strong{display:block;font-size:1.1rem;color:#4a5568;margin-bottom:0.5rem;font-weight:600}
+
+#botFab{position:fixed;bottom:92px;right:22px;width:56px;height:56px;border-radius:50%;background:#004080;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:900;box-shadow:0 6px 20px rgba(0,0,0,0.28);transition:transform .25s,box-shadow .25s;padding:0}
+#botFab img{width:44px;height:44px;object-fit:contain;display:block;pointer-events:none}
+#botFab:hover{transform:scale(1.09);box-shadow:0 10px 28px rgba(0,64,128,0.5)}
+#botFab:focus-visible{outline:3px solid #FF8000;outline-offset:3px}
+#homeFab{position:fixed;bottom:162px;right:22px;width:56px;height:56px;border-radius:50%;background:#FF8000;color:#fff;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:900;box-shadow:0 6px 20px rgba(0,0,0,0.28);transition:transform .25s,box-shadow .25s;padding:0;text-decoration:none}
+#homeFab:hover{transform:scale(1.09);box-shadow:0 10px 28px rgba(255,128,0,0.5)}
+#homeFab:focus-visible{outline:3px solid #004080;outline-offset:3px}
+@media(max-width:768px){#homeFab{width:52px;height:52px;bottom:144px;right:16px}}
+@media(prefers-reduced-motion:reduce){#homeFab{transition:none}#homeFab:hover{transform:none}}
+#botPanel{position:fixed;bottom:22px;right:22px;width:380px;height:min(560px,calc(100vh - 44px));background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,0.32);z-index:950;display:none;flex-direction:column;overflow:hidden}
+#botPanel.abierto{display:flex}
+#botPanel .bp-cab{background:#004080;color:#fff;padding:.65rem .9rem;display:flex;align-items:center;gap:.6rem;flex:0 0 auto}
+#botPanel .bp-cab img{width:30px;height:30px;object-fit:contain}
+#botPanel .bp-cab b{font-size:.95rem;font-weight:700;display:block}
+#botPanel .bp-cab span{font-size:.72rem;opacity:.78;display:block}
+#botPanel .bp-x{margin-left:auto;background:none;border:0;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 .2rem}
+#botPanel iframe{flex:1 1 auto;width:100%;border:0;display:block;background:#fff}
+@media(max-width:768px){#botFab{width:52px;height:52px;bottom:80px;right:16px}#botFab img{width:40px;height:40px}#botPanel{width:auto;top:0;left:0;right:0;bottom:0;height:100%;max-height:100dvh;border-radius:0}}
+#waFab{position:fixed;bottom:22px;right:22px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:900;box-shadow:0 6px 20px rgba(0,0,0,0.28);transition:transform .25s,box-shadow .25s;padding:0}
+#waFab:hover{transform:scale(1.09);box-shadow:0 10px 28px rgba(37,211,102,0.45)}
+#waFab:focus-visible{outline:3px solid #004080;outline-offset:3px}
+@media(max-width:768px){#waFab{width:52px;height:52px;bottom:16px;right:16px}}
+@media(prefers-reduced-motion:reduce){#waFab{transition:none}#waFab:hover{transform:none}}
+footer{background:#004080;color:#fff;padding:3rem 2rem;text-align:center}
+footer p{margin:0.5rem 0;opacity:0.9}
+footer a{color:#FF8000;text-decoration:none;font-weight:600}
+
+@media(max-width:768px){
+  .buscador .kicker{font-size:0.8125rem;letter-spacing:3px}
+  .filtros,.rejilla,.conteo{padding:0 1.2rem}
+  .rejilla{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+  .parte-foto{height:140px}
+}
+html,body{overflow-x:clip;max-width:100vw}*{min-width:0}img,table,iframe{max-width:100%}p,li,dd,h1,h2,h3,h4,td,th{overflow-wrap:break-word;hyphens:auto}(max-width:768px){main p,main li,.intro,.card p,.producto p,section>p,.aviso p,#resultado .nota{text-align:justify;text-justify:inter-word}main,section{padding-left:1.1rem;padding-right:1.1rem}}main p,main li,.intro,.card p,.producto p,section>p,.aviso p,.nota p,.sub,#resultado .nota,.fichas li,.tarjeta p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}main h1,main h2,main h3,.hero p,.hero h1,.hero h2,.tapa p,.tapa h1,.tapa .bajada,footer p,footer nav a,.buscador p,.buscador h2,caption,th,td,.mod,dt,dd,.vacio,.tarjeta .sello,.tarjeta .ir{text-align:inherit;hyphens:manual}/* Menu unico en todas las paginas: mismo orden, mismos destinos. La pagina donde estas se marca en naranja y no se pulsa, asi el menu nunca cambia de ancho. */.nav-drop{position:relative;display:flex;align-items:center}.nav-drop-btn{display:flex;align-items:center;gap:2px}.nav-drop-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,10,30,.22);padding:.5rem;display:flex;flex-direction:column;min-width:190px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:50}.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}.nav-drop-menu a{color:#004080!important;opacity:1!important;padding:.5rem .9rem;border-radius:6px;font-size:.88rem;font-weight:600;display:flex;align-items:center;gap:.6rem;border-bottom:0!important}.nav-drop-menu a img{width:26px;height:26px;object-fit:contain;flex-shrink:0}.nav-drop-menu a:hover{background:#f4f6f9;color:#FF8000!important}nav a.nav-actual{color:#FF8000;opacity:1;box-shadow:inset 0 -2px 0 #FF8000;cursor:default;pointer-events:none}@media(max-width:768px){.nav-drop{display:block;width:100%}.nav-drop-menu{display:none!important}nav a.nav-actual{box-shadow:none;background:rgba(255,128,0,.14)}}
+/* Menu de celular: sin relleno mientras esta cerrado (si no, deja una franja azul tapando lo de abajo) y con alto suficiente para las 7 opciones. */
+@media(max-width:768px){#navMenu{padding:0}#navMenu.active{padding:.5rem 0;max-height:460px}}
+
+/* En celular Marcas va centrado como las demas opciones de la lista. */
+@media(max-width:768px){#navMenu .nav-drop-btn{justify-content:center}}
+
+/* En celular el selector lleva menos relleno para no comerse la pantalla, pero
+   con la letra a 16px — por debajo de eso el iPhone hace zoom al tocarlo.
+   Va al final porque la regla de escritorio esta mas abajo y si no, gana ella. */
+@media(max-width:600px){.filtro-select-wrap select{padding:.5rem 1.7rem .5rem .6rem;background-position:right .5rem center;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}}
+
+/* El menu de calculadoras: mismo desplegable que el de marcas, pero con iconos
+   en vez de logos. El selector de chillers vivia enterrado en la pagina de Trane. */
+.nav-drop-menu a svg{width:21px;height:21px;flex-shrink:0}
+.nav-drop-menu{min-width:212px}
+
+/* Con dos desplegables el menu quedo mas ancho: si no se ajusta el espaciado,
+   "Quienes somos" se parte en dos lineas y se sale del encabezado. */
+#navMenu > a,#navMenu .nav-drop-btn{white-space:nowrap}
+#navMenu{gap:clamp(.75rem,1.5vw,1.6rem);margin-left:1rem}
+@media(max-width:768px){#navMenu{margin-left:0;gap:0}}
+
+/* En celular las calculadoras se ven en linea dentro del menu: son solo tres y
+   si se ocultan no hay forma de llegar al selector de chillers ni al listado. */
+@media(max-width:768px){
+  #navMenu .calc-drop .nav-drop-menu{display:flex!important;position:static;transform:none;opacity:1;visibility:visible;background:transparent;box-shadow:none;padding:0;min-width:0;border-radius:0}
+  #navMenu .calc-drop .nav-drop-menu a{color:#fff!important;padding:.62rem 2rem .62rem 3.1rem;font-size:13px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.1)!important;justify-content:flex-start;background:rgba(0,0,0,.16)}
+  #navMenu .calc-drop .nav-drop-menu a:hover{background:rgba(255,128,0,.2);color:#fff!important}
+  #navMenu .calc-drop .nav-drop-menu a svg{opacity:.85}
+  #navMenu.active{max-height:660px}
+}
+@media(max-width:768px){#waFab{width:52px;height:52px;bottom:16px;right:16px}}
+
+/* ================== PAGINAS DE POLITICAS (clases pl-*) ================== */
+.pl-hero{background:linear-gradient(135deg,#003060 0%,#004080 55%,#0a5aa8 100%);color:#fff;padding:2rem 0 2.2rem}
+.pl-wrap{max-width:860px;margin:0 auto;padding:0 1.2rem}
+.pl-hero h1{font-size:clamp(1.55rem,3.6vw,2.3rem);line-height:1.15;font-weight:800;margin-bottom:.6rem;letter-spacing:-.3px}
+.pl-hero p{opacity:.93;max-width:62ch;line-height:1.5}
+.pl-main{padding:1.8rem 0 3rem;background:#f4f7fa}
+.pl-card{background:#fff;border:1px solid #e4e8ee;border-radius:14px;padding:1.3rem 1.4rem;margin-bottom:1.1rem}
+.pl-card h2{font-size:1.2rem;color:#004080;margin-bottom:.7rem}
+.pl-card ul,.pl-card ol{margin:0 0 .6rem;padding-left:1.2rem;color:#1a2b42;line-height:1.65}
+.pl-card li+li{margin-top:.25rem}
+.pl-card p{color:#1a2b42;line-height:1.6;margin-bottom:.6rem}
+.pl-card a{color:#0a5aa8;font-weight:600}
+.pl-nota{font-size:.88rem;color:#5a6b80;margin-top:.6rem}
+.pl-volver{display:inline-block;margin-top:.4rem;font-weight:700;color:#004080}
+</style>
+<style>
+/* lista completa de repuestos (la arma catalogo-sync/fichas/generar_fichas.js) */
+.ix-toc-t{font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5a6b80;margin:1rem 0 .45rem;text-align:left}
+.pl-main .pl-card p{text-align:left;hyphens:manual}
+.ix-toc{display:flex;flex-wrap:wrap;gap:.4rem}
+.pl-card .ix-toc a{font-size:.85rem;font-weight:600;color:#004080;background:#eef3f9;border:1px solid #d6e1ee;border-radius:16px;padding:.2rem .7rem;text-decoration:none}
+.pl-card .ix-toc a:hover,.pl-card .ix-toc a:focus-visible{border-color:#FF8000}
+.ix-toc small{color:#5a6b80;font-weight:500;margin-left:.15rem}
+.ix-sec{font-size:1.3rem;color:#1a2b42;margin:1.9rem 0 .9rem}
+.ix-cat{scroll-margin-top:120px}
+.pl-card h3{font-size:1.1rem;color:#004080;margin-bottom:.6rem}
+.ix-n{font-size:.85rem;color:#5a6b80;font-weight:500}
+.pl-card .ix-lista{list-style:none;padding-left:0;columns:2 320px;column-gap:2rem}
+.pl-card .ix-lista li{break-inside:avoid;margin:0;padding:.32rem 0;border-bottom:1px solid #eef1f5;line-height:1.4;text-align:left;hyphens:manual}
+.pl-card .ix-lista a{text-decoration:none}
+.pl-card .ix-lista a:hover,.pl-card .ix-lista a:focus-visible{text-decoration:underline}
+.ix-m{display:block;font-size:.8rem;color:#5a6b80}
+</style>
+</head>
+<body>
+<header>
+<div class="hdr-top">
+  <div class="hdr-logo"><a href="index.html"><img src="logo-ecuclima.png" alt="ECUCLIMA logo"> ECUCLIMA</a></div>
+  <button id="menuBtn" onclick="document.getElementById('navMenu').classList.toggle('active')" aria-label="Abrir menú"><span class="menu-txt">Menú</span>☰</button>
+  <nav id="navMenu"><a href="index.html">Inicio</a><a href="partes.html">Productos</a><a href="ofertas.html">Ofertas</a><a href="trane-chillers.html">Chillers</a><div class="nav-drop"><a href="marcas-refrigeracion-industrial.html" class="nav-drop-btn">Marcas <span aria-hidden="true">&#9662;</span></a><div class="nav-drop-menu"><a href="trane-chillers.html"><img src="img/marcas/trane.png" alt="" loading="lazy">Trane Chiller</a><a href="trane-hvac.html"><img src="img/marcas/trane.png" alt="" loading="lazy">Trane HVAC</a><a href="compresores-bitzer.html"><img src="img/marcas/bitzer.png" alt="" loading="lazy">Bitzer</a><a href="valvulas-industriales.html"><img src="img/marcas/carel.png" alt="" loading="lazy">Carel</a><a href="swep-heat-exchangers-info.html"><img src="img/marcas/swep.png" alt="" loading="lazy">Swep</a><a href="sanhua.html"><img src="img/marcas/sanhua.png" alt="" loading="lazy">Sanhua</a><a href="marcas-refrigeracion-industrial.html"><img src="img/marcas/emerson.png" alt="" loading="lazy">Emerson Copeland</a><a href="maquinas-hielo-comerciales-industriales.html"><img src="img/marcas/snowkey.png" alt="" loading="lazy">Snowkey</a><a href="marcas-refrigeracion-industrial.html"><img src="img/marcas/danfoss.png" alt="" loading="lazy">Danfoss</a><a href="grandluck.html"><img src="img/marcas/grandluck.png" alt="" loading="lazy">Grandluck</a></div></div><div class="nav-drop calc-drop"><a href="calculador.html" class="nav-drop-btn">Calculador <span aria-hidden="true">&#9662;</span></a><div class="nav-drop-menu"><a href="calculador.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M8 9v3"/><path d="M16 9v3"/></svg>Cámaras frigoríficas</a><a href="trane-chillers.html#selector-chillers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M2 12h20"/><path d="M5 5l14 14"/><path d="M19 5L5 19"/></svg>Selector de chillers</a><a href="calculador.html#catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 10v10"/></svg>Listado de cargas</a></div></div><a href="quienes-somos.html">Quiénes somos</a><a href="javascript:void(0)" onclick="abrirChat()" class="nav-wa" aria-label="Escríbanos por WhatsApp" title="Escríbanos por WhatsApp"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg></a></nav>
+  </div>
+</header>
+
+<section class="pl-hero"><div class="pl-wrap">
+  <h1>Lista completa de repuestos</h1>
+  <p>Los 852 repuestos y equipos publicados en el catálogo de Ecuclima Refrigeración Industrial, ordenados por categoría. Cada enlace abre la ficha con fotos, especificaciones y el botón para cotizar por WhatsApp.</p>
+</div></section>
+
+<main class="pl-main"><div class="pl-wrap">
+  <section class="pl-card" aria-labelledby="ixUso">
+    <h2 id="ixUso">Cómo usar esta lista</h2>
+    <p>Busque el repuesto por categoría o con la búsqueda del navegador (Ctrl+F; en el celular, «Buscar en la página»). Con el código Ecuclima (EC…) la oficina le confirma por WhatsApp la compatibilidad antes de la compra. Somos distribuidor autorizado en Ecuador de Trane, Bitzer, Carel y SWEP, y representante autorizado de Grandluck. Despachamos desde Quito a todo el país.</p>
+    <p class="ix-toc-t">Repuestos y componentes de refrigeración</p>
+    <div class="ix-toc"><a href="repuestos/#cat-compresores-y-repuestos">Compresores y Repuestos <small>222</small></a><a href="repuestos/#cat-valvulas-y-reguladores">Válvulas y Reguladores <small>114</small></a><a href="repuestos/#cat-componentes-electricos">Componentes Eléctricos <small>60</small></a><a href="repuestos/#cat-controles-y-electronica">Controles y Electrónica <small>49</small></a><a href="repuestos/#cat-refrigerantes-y-lubricantes">Refrigerantes y Lubricantes <small>42</small></a><a href="repuestos/#cat-tuberia-y-conexiones">Tubería y Conexiones <small>29</small></a><a href="repuestos/#cat-controles-full-gauge">Controles Full Gauge <small>27</small></a><a href="repuestos/#cat-chiller-cgam">Chiller CGAM <small>19</small></a><a href="repuestos/#cat-intercambiadores-swep">Intercambiadores SWEP <small>15</small></a><a href="repuestos/#cat-valvulas-carel">Válvulas CAREL <small>14</small></a><a href="repuestos/#cat-chiller-rtac">Chiller RTAC <small>13</small></a><a href="repuestos/#cat-sensores">Sensores <small>11</small></a><a href="repuestos/#cat-valvulas-sanhua">Válvulas Sanhua <small>11</small></a><a href="repuestos/#cat-intercambiadores-de-calor">Intercambiadores de Calor <small>5</small></a><a href="repuestos/#cat-herramientas-y-consumibles">Herramientas y Consumibles <small>2</small></a></div>
+    <p class="ix-toc-t">Equipos de climatización EcuclimaTechvac</p>
+    <div class="ix-toc"><a href="repuestos/#cat-evaporadoras-multisplit-y-u-match-ecuclimatechvac">Evaporadoras Multisplit y U-Match EcuclimaTechvac <small>31</small></a><a href="repuestos/#cat-bomba-de-calor-ecuclimatechvac">Bomba de calor EcuclimaTechvac <small>19</small></a><a href="repuestos/#cat-accesorios-ecuclimatechvac">Accesorios EcuclimaTechvac <small>16</small></a><a href="repuestos/#cat-presion-diferencial-teren-ecuclimatechvac">Presión diferencial Teren EcuclimaTechvac <small>14</small></a><a href="repuestos/#cat-solo-frio-ecuclimatechvac">Solo frío EcuclimaTechvac <small>13</small></a><a href="repuestos/#cat-fancoil-media-presion-ecuclimatechvac">Fancoil media presión EcuclimaTechvac <small>12</small></a><a href="repuestos/#cat-cassette-4-vias-ecuclimatechvac">Cassette 4 vías EcuclimaTechvac <small>11</small></a><a href="repuestos/#cat-condensadoras-multisplit-y-u-match-ecuclimatechvac">Condensadoras Multisplit y U-Match EcuclimaTechvac <small>11</small></a><a href="repuestos/#cat-fancoil-alta-presion-ecuclimatechvac">Fancoil alta presión EcuclimaTechvac <small>11</small></a><a href="repuestos/#cat-cassette-2-vias-ecuclimatechvac">Cassette 2 vías EcuclimaTechvac <small>10</small></a><a href="repuestos/#cat-piso-techo-ecuclimatechvac">Piso techo EcuclimaTechvac <small>10</small></a><a href="repuestos/#cat-decorativa-de-pared-ecuclimatechvac">Decorativa de pared EcuclimaTechvac <small>9</small></a><a href="repuestos/#cat-cassette-1-via-ecuclimatechvac">Cassette 1 vía EcuclimaTechvac <small>7</small></a><a href="repuestos/#cat-cassette-4-vias-compacto-ecuclimatechvac">Cassette 4 vías compacto EcuclimaTechvac <small>7</small></a><a href="repuestos/#cat-controles-ecuclimatechvac">Controles EcuclimaTechvac <small>7</small></a><a href="repuestos/#cat-fancoil-baja-presion-ecuclimatechvac">Fancoil baja presión EcuclimaTechvac <small>7</small></a><a href="repuestos/#cat-ventiladores-sodeca-ecuclimatechvac">Ventiladores Sodeca EcuclimaTechvac <small>6</small></a><a href="repuestos/#cat-mini-vrf-ecuclimatechvac">Mini VRF EcuclimaTechvac <small>5</small></a><a href="repuestos/#cat-condensadoras-minisplit-ecuclimatechvac">Condensadoras Minisplit EcuclimaTechvac <small>4</small></a><a href="repuestos/#cat-evaporadoras-minisplit-ecuclimatechvac">Evaporadoras Minisplit EcuclimaTechvac <small>4</small></a><a href="repuestos/#cat-sensores-de-temperatura-y-humedad-teren-ecuclimatechvac">Sensores de temperatura y humedad Teren EcuclimaTechvac <small>3</small></a><a href="repuestos/#cat-sensores-de-co-teren-ecuclimatechvac">Sensores de CO Teren EcuclimaTechvac <small>2</small></a></div>
+    <p class="pl-nota">¿Prefiere ver fotos y filtrar? Abra el <a href="partes.html">catálogo con fotos</a> o vea las <a href="marcas-refrigeracion-industrial.html">marcas que distribuimos</a>.</p>
+  </section>
+  <h2 class="ix-sec" id="ixSec1">Repuestos y componentes de refrigeración</h2>
+  <section class="pl-card ix-cat" id="cat-compresores-y-repuestos" aria-labelledby="h-cat-compresores-y-repuestos">
+    <h3 id="h-cat-compresores-y-repuestos">Compresores y Repuestos <span class="ix-n">(222)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec01301-piston-copeland.html">(Pistón) Copeland</a> <span class="ix-m">Copeland · EC01301</span></li>
+      <li><a href="repuestos/ec01168-0509-buje-compresor-6ds3r40-copeland.html">0509 buje compresor 6DS3R40</a> <span class="ix-m">Copeland · EC01168</span></li>
+      <li><a href="repuestos/ec01165-0510-buje-compresor-6ds3r40-copeland.html">0510 buje compresor 6DS3R40</a> <span class="ix-m">Copeland · EC01165</span></li>
+      <li><a href="repuestos/ec03149-adaptador-serie-191-bitzer.html">Adaptador Serie 191</a> <span class="ix-m">Bitzer · EC03149</span></li>
+      <li><a href="repuestos/ec02659-arandela-de-cigue-al-320500-06-bitzer.html">Arandela de Cigüeñal 320500-06</a> <span class="ix-m">Bitzer · EC02659</span></li>
+      <li><a href="repuestos/ec03037-arandela-de-cigue-al-320500-10-bitzer.html">Arandela de Cigüeñal 320500-10</a> <span class="ix-m">Bitzer · EC03037</span></li>
+      <li><a href="repuestos/ec03912-arandela-de-empuje-wshr-rotor-c3-bitzer.html">Arandela de empuje WSHR, ROTOR, C3</a> <span class="ix-m">Bitzer · EC03912</span></li>
+      <li><a href="repuestos/ec03911-arandela-de-empuje-wshr-thrst-2ec-4cc-bitzer.html">Arandela de Empuje Wshr, Thrst, 2EC-..4CC POSITION:KE120/24</a> <span class="ix-m">Bitzer · EC03911</span></li>
+      <li><a href="repuestos/ec03915-arandela-de-empuje-wshr-thrst-2t-2n-bitzer.html">Arandela de empuje WSHR, THRST, 2T/2N, LD2, 4-6 CYL</a> <span class="ix-m">Bitzer · EC03915</span></li>
+      <li><a href="repuestos/ec01423-arandela-de-resorte-a8-din-127-bitzer.html">Arandela de Resorte A8, DIN 127</a> <span class="ix-m">Bitzer · EC01423</span></li>
+      <li><a href="repuestos/ec00755-arrancador-programable-con-conectores-trane.html">Arrancador Programable con Conectores</a> <span class="ix-m">Trane · EC00755</span></li>
+      <li><a href="repuestos/ec00918-arrancador-suave-38amp-200-460v-siemens.html">Arrancador suave 38amp 200/460v</a> <span class="ix-m">Siemens · EC00918</span></li>
+      <li><a href="repuestos/ec02065-aspa-sin-marca.html">Aspa</a> <span class="ix-m">EC02065</span></li>
+      <li><a href="repuestos/ec01341-aspa-12-para-motor-ventilador-elco-n34-45-1036-34w-1550-rpm-sin-marca.html">Aspa 12&quot; Para motor ventilador Elco N34-45/1036, 34W - 1550 RPM</a> <span class="ix-m">EC01341</span></li>
+      <li><a href="repuestos/ec01306-aspa-aluminio-quality.html">Aspa aluminio</a> <span class="ix-m">Quality · EC01306</span></li>
+      <li><a href="repuestos/ec01310-aspa-aluminio-adapt-16-4-aletas-23-cw-lau-parts.html">Aspa aluminio/Adapt 16&quot;, 4 aletas 23 CW</a> <span class="ix-m">Lau Parts · EC01310</span></li>
+      <li><a href="repuestos/ec02714-aspa-de-24-pulgadas-eje-fijo-1-2-4-aletas-sin-marca.html">Aspa de 24 Pulgadas EJE Fijo 1/2 4 Aletas</a> <span class="ix-m">EC02714</span></li>
+      <li><a href="repuestos/ec00891-aspa-de-aluminio-8-elco.html">Aspa de aluminio 8”</a> <span class="ix-m">Elco · EC00891</span></li>
+      <li><a href="repuestos/ec01302-aspa-metal-sin-marca.html">Aspa metal</a> <span class="ix-m">EC01302</span></li>
+      <li><a href="repuestos/ec02075-base-para-ventilador-bitzer.html">Base para Ventilador</a> <span class="ix-m">Bitzer · EC02075</span></li>
+      <li><a href="repuestos/ec01338-base-soporte-para-motor-ventilador-con-4-perforaciones.html">Base, soporte para motor ventilador</a> <span class="ix-m">EC01338</span></li>
+      <li><a href="repuestos/ec02976-bobina-motor-bipolar-230-v-para-v-carel.html">Bobina (Motor) Bipolar 230 V para Válvulas E2V – Repuesto</a> <span class="ix-m">Carel · EC02976</span></li>
+      <li><a href="repuestos/ec01958-bobina-24v-siemens.html">Bobina 24V</a> <span class="ix-m">Siemens · EC01958</span></li>
+      <li><a href="repuestos/ec03168-bobina-de-repuesto-para-v-alvula-de-carel.html">Bobina de Repuesto para Válvula de Expansión E3V</a> <span class="ix-m">Carel · EC03168</span></li>
+      <li><a href="repuestos/ec03481-bobina-para-v-alvulas-de-expansi-on-carel.html">Bobina para Válvulas de Expansión E4V y E7V</a> <span class="ix-m">Carel · EC03481</span></li>
+      <li><a href="repuestos/ec03602-bomba-de-condensado-a-a-220v-sauermann.html">Bomba de Condensado A/A 220V</a> <span class="ix-m">SAUERMANN · EC03602</span></li>
+      <li><a href="repuestos/ec03658-botella-de-liquido-3-8-350psi-r-404-rojas-hnos.html">Botella de líquido 3/8 // 350PSI // R 404</a> <span class="ix-m">ROJAS HNOS · EC03658</span></li>
+      <li><a href="repuestos/ec01278-buje-copeland.html">Buje</a> <span class="ix-m">Copeland · EC01278</span></li>
+      <li><a href="repuestos/ec01425-buje-bitzer.html">Buje</a> <span class="ix-m">Bitzer · EC01425</span></li>
+      <li><a href="repuestos/ec02091-buje-un-derecho-y-un-izquierdo-bitzer.html">BUJE [un derecho y un izquierdo]</a> <span class="ix-m">Bitzer · EC02091</span></li>
+      <li><a href="repuestos/ec02049-buje-311135-01-bitzer.html">Buje 311135-01</a> <span class="ix-m">Bitzer · EC02049</span></li>
+      <li><a href="repuestos/ec01851-buje-bancada-carter-311100-05-bitzer.html">Buje Bancada Carter 311100-05</a> <span class="ix-m">Bitzer · EC01851</span></li>
+      <li><a href="repuestos/ec03907-buje-brg-bshg-d36-dp4-c2-c3-bitzer.html">Buje BRG, BSHG, D36, DP4, C2/C3 Replaces 311112-01</a> <span class="ix-m">Bitzer · EC03907</span></li>
+      <li><a href="repuestos/ec01356-buje-para-compresor-copeland.html">Buje para compresor</a> <span class="ix-m">Copeland · EC01356</span></li>
+      <li><a href="repuestos/ec01275-bujes-copelan.html">Bujes</a> <span class="ix-m">Copelan · EC01275</span></li>
+      <li><a href="repuestos/ec01277-bujes-copeland.html">Bujes</a> <span class="ix-m">Copeland · EC01277</span></li>
+      <li><a href="repuestos/ec01620-bujes-45-40-sin-marca.html">Bujes 45 * 40</a> <span class="ix-m">EC01620</span></li>
+      <li><a href="repuestos/ec01850-bujes-bancada-motor-311100-04-bitzer.html">Bujes Bancada Motor 311100-04</a> <span class="ix-m">Bitzer · EC01850</span></li>
+      <li><a href="repuestos/ec04076-caja-condulet-lr-1-para-funda-sellada-cover.html">Caja Condulet &quot;LR&quot; 1&quot; para Funda Sellada</a> <span class="ix-m">COVER · EC04076</span></li>
+      <li><a href="repuestos/ec02272-caja-estanca-paredes-lisas-220-170-130mm-matuzia.html">Caja estanca paredes lisas, 220*170*130mm</a> <span class="ix-m">Matuzia · EC02272</span></li>
+      <li><a href="repuestos/ec01016-caja-plastica-lisa-100x100x-55mm-jsl.html">Caja Plastica Lisa 100x100x 55mm</a> <span class="ix-m">JSL · EC01016</span></li>
+      <li><a href="repuestos/ec01017-caja-plastica-lisa-18x14x8cm-schneider.html">Caja plástica lisa 18x14x8cm</a> <span class="ix-m">Schneider · EC01017</span></li>
+      <li><a href="repuestos/ec02095-calentador-de-carter-140w-230v-bitzer.html">Calentador de carter 140W, 230V</a> <span class="ix-m">Bitzer · EC02095</span></li>
+      <li><a href="repuestos/ec02094-calentador-de-carter-343213-12-bitzer.html">Calentador de Carter 343213-12</a> <span class="ix-m">Bitzer · EC02094</span></li>
+      <li><a href="repuestos/ec02096-calentador-de-carter-343219-04-bitzer.html">Calentador de carter 343219-04</a> <span class="ix-m">Bitzer · EC02096</span></li>
+      <li><a href="repuestos/ec02451-cerradura-camara-frigorifica-apertura-interior-quality.html">Cerradura cámara frigorífica apertura interior</a> <span class="ix-m">Quality · EC02451</span></li>
+      <li><a href="repuestos/ec01621-ciguenal-301114-01-4ves-7y-bitzer.html">Cigüeñal 301114-01 4VES-7Y Bitzer</a> <span class="ix-m">Bitzer · EC01621</span></li>
+      <li><a href="repuestos/ec01755-cinta-perforada-galvanizada-sin-marca.html">Cinta Perforada Galvanizada</a> <span class="ix-m">EC01755</span></li>
+      <li><a href="repuestos/ec03868-compresor-bitzer-14hp-semi-hermetico-baja-media-temperatura.html">Compresor Bitzer 14HP/SEMI-HERMETICO/BAJA-MEDIA Temperatura/no OIL</a> <span class="ix-m">Bitzer · EC03868</span></li>
+      <li><a href="repuestos/ec03872-compresor-bitzer-15hp-semi-hermetico-baja-media-temperatura.html">Compresor Bitzer 15HP/SEMI-HERMETICO/ Baja-media Temperatura</a> <span class="ix-m">Bitzer · EC03872</span></li>
+      <li><a href="repuestos/ec03869-compresor-bitzer-20hp-semi-hermetico-media-alta-temperatura.html">Compresor Bitzer 20HP/SEMI-HERMETICO/ Media-alta Temperatura/no OIL</a> <span class="ix-m">Bitzer · EC03869</span></li>
+      <li><a href="repuestos/ec03873-compresor-bitzer-23hp-semi-hermetico-baja-media-temperatura.html">Compresor Bitzer 23HP/SEMI-HERMETICO/ Baja-media Temperatura/no OIL</a> <span class="ix-m">Bitzer · EC03873</span></li>
+      <li><a href="repuestos/ec03874-compresor-bitzer-30hp-semi-hermetico-media-alta-temperatura.html">Compresor Bitzer 30HP/SEMI-HERMETICO/ Media-alta Temperatura/no OIL</a> <span class="ix-m">Bitzer · EC03874</span></li>
+      <li><a href="repuestos/ec03875-compresor-bitzer-34hp-semi-hermetico-baja-media-temperatura.html">Compresor Bitzer 34HP/SEMI-HERMETICO/ Baja-media Temperatura/no OIL</a> <span class="ix-m">Bitzer · EC03875</span></li>
+      <li><a href="repuestos/ec03876-compresor-bitzer-40hp-semi-hermetico-media-alta-temperatura.html">Compresor Bitzer 40HP/SEMI-HERMETICO/ Media-alta Temperatura/no OIL</a> <span class="ix-m">Bitzer · EC03876</span></li>
+      <li><a href="repuestos/ec03867-compresor-bitzer-9hp-semi-hermetico-baja-media-temperatura.html">Compresor Bitzer 9HP / Semi-hermetico /baja-media Temperatura</a> <span class="ix-m">Bitzer · EC03867</span></li>
+      <li><a href="repuestos/ec03764-cortina-de-aire-innovair.html">Cortina de Aire</a> <span class="ix-m">INNOVAIR · EC03764</span></li>
+      <li><a href="repuestos/ec01553-descargador-bitzer.html">Descargador</a> <span class="ix-m">Bitzer · EC01553</span></li>
+      <li><a href="repuestos/ec03879-descargador-be5-be6-replaces-347690-11-bitzer.html">Descargador BE5/BE6 Replaces 347690-11</a> <span class="ix-m">Bitzer · EC03879</span></li>
+      <li><a href="repuestos/ec02356-descargador-para-compresor-danfoss.html">Descargador para compresor</a> <span class="ix-m">Danfoss · EC02356</span></li>
+      <li><a href="repuestos/ec03880-descargador-stem-unldr-cr2-small-ce3-ce4-bitzer.html">Descargador STEM, UNLDR, CR2, SMALL, CE3/CE4 Replaces 347690-10</a> <span class="ix-m">Bitzer · EC03880</span></li>
+      <li><a href="repuestos/ec02044-distribuidor-de-fases-3-1-sin-marca.html">Distribuidor de fases 3/1</a> <span class="ix-m">EC02044</span></li>
+      <li><a href="repuestos/ec03017-e2v14-v-alvula-de-expansi-on-electr-carel.html">E2V14 Válvula de expansión electrónica sin Mirilla</a> <span class="ix-m">Carel · EC03017</span></li>
+      <li><a href="repuestos/ec03878-e2v24-c-v-alvula-de-expansi-on-carel.html">E2V24-C Válvula de Expansión Electrónica para CO2</a> <span class="ix-m">Carel · EC03878</span></li>
+      <li><a href="repuestos/ec02536-e2v35-v-alvula-de-expansi-on-electr-carel.html">E2V35 - Válvula de expansión electrónica soldable para amoníaco (R717)</a> <span class="ix-m">Carel · EC02536</span></li>
+      <li><a href="repuestos/ec02975-e2v35-v-alvula-de-expansi-on-electr-carel.html">E2V35 Válvula de expansión electrónica con mirilla</a> <span class="ix-m">Carel · EC02975</span></li>
+      <li><a href="repuestos/ec02454-e3v65-smart-v-alvula-de-expansi-on-carel.html">E3V65 Smart - Válvula de expansión electrónica, conexiones 7/8&quot; × 1-1/8&quot; ODF, con mirilla</a> <span class="ix-m">Carel · EC02454</span></li>
+      <li><a href="repuestos/ec03169-e5v-a2-v-alvula-de-expansi-on-carel.html">E5V-A2 Válvula de Expansión Electrónica 60–90 TR</a> <span class="ix-m">Carel · EC03169</span></li>
+      <li><a href="repuestos/ec03482-e5v-a5-v-alvula-de-expansi-on-carel.html">E5V-A5 Válvula de Expansión Electrónica 35-35 ODF</a> <span class="ix-m">Carel · EC03482</span></li>
+      <li><a href="repuestos/ec02648-elemento-termostatico-r22-danfoss.html">Elemento termostatico R22</a> <span class="ix-m">Danfoss · EC02648</span></li>
+      <li><a href="repuestos/ec03780-eliminador-de-vibracion-1-1-8-parker.html">Eliminador de vibracion 1 1/8</a> <span class="ix-m">PARKER · EC03780</span></li>
+      <li><a href="repuestos/ec00810-eliminador-de-vibracion-1-1-8-quality.html">Eliminador de Vibracion 1 1/8</a> <span class="ix-m">QUALITY · EC00810</span></li>
+      <li><a href="repuestos/ec03511-eliminador-de-vibracion-7-8-tgm-industries.html">Eliminador de vibracion 7/8</a> <span class="ix-m">TGM Industries · EC03511</span></li>
+      <li><a href="repuestos/ec00811-eliminador-de-vibracion-7-8-qve-78-quality.html">Eliminador de Vibración 7/8 QVE-78</a> <span class="ix-m">Quality · EC00811</span></li>
+      <li><a href="repuestos/ec03964-empaque-gskt-brg-cap-hsg-cvr-c2-bitzer.html">Empaque Gskt, brg Cap/hsg CVR, C2/C3 Metal</a> <span class="ix-m">Bitzer · EC03964</span></li>
+      <li><a href="repuestos/ec03959-empaque-gskt-brg-cap-hsg-cvr-c4-bitzer.html">Empaque Gskt, brg Cap/hsg CVR, C4(M) Replaces 372949-01</a> <span class="ix-m">Bitzer · EC03959</span></li>
+      <li><a href="repuestos/ec03954-empaque-gskt-cyl-hd-b5-b6-metal-bitzer.html">Empaque Gskt, cyl HD, B5/B6, METAL 155 X 253 X 0.5</a> <span class="ix-m">Bitzer · EC03954</span></li>
+      <li><a href="repuestos/ec03963-empaque-gskt-cyl-hd-c4-fc-d55-bitzer.html">Empaque Gskt, cyl HD, C4/FC D55, 60, 65, 70</a> <span class="ix-m">Bitzer · EC03963</span></li>
+      <li><a href="repuestos/ec03957-empaque-gskt-flg-vlv-66c-c-1mm-bitzer.html">Empaque Gskt, Flg, Vlv, 66C-C, 1MM</a> <span class="ix-m">Bitzer · EC03957</span></li>
+      <li><a href="repuestos/ec03965-empaque-gskt-suct-strnr-66-c-c-bitzer.html">Empaque Gskt, Suct, Strnr, 66 C-c</a> <span class="ix-m">Bitzer · EC03965</span></li>
+      <li><a href="repuestos/ec03950-empaque-gskt-vlv-plt-d65-1-0-bitzer.html">Empaque Gskt, vlv PLT, D65, 1.0+/-0.05 4J-13..6J-22</a> <span class="ix-m">Bitzer · EC03950</span></li>
+      <li><a href="repuestos/ec03951-empaque-gskt-vlv-plt-d70-1-0-bitzer.html">Empaque Gskt, vlv PLT, D70, 1.0+/-0.05 4H-15..6H-35</a> <span class="ix-m">Bitzer · EC03951</span></li>
+      <li><a href="repuestos/ec03962-empaque-gskt-vlv-plt-d70-ecoline2-bitzer.html">Empaque Gskt, Vlv, Plt, D70, ECOLINE2</a> <span class="ix-m">Bitzer · EC03962</span></li>
+      <li><a href="repuestos/ec03947-empaque-junta-extremo-del-motor-b5-b6-bitzer.html">Empaque Junta Extremo del MOTOR, B5/B6, D286X238X1 Retall Type Black Metal Gskt</a> <span class="ix-m">Bitzer · EC03947</span></li>
+      <li><a href="repuestos/ec03948-empaque-lado-bomba-bitzer-d182xd133x1-4z5-2-bitzer.html">Empaque Lado Bomba Bitzer, D182XD133X1 4Z5.2-6F50.2</a> <span class="ix-m">Bitzer · EC03948</span></li>
+      <li><a href="repuestos/ec00956-empaque-para-compresor-de-maquina-de-hielo-copeland.html">Empaque para Compresor de Máquina de Hielo</a> <span class="ix-m">Copeland · EC00956</span></li>
+      <li><a href="repuestos/ec03968-empaque-para-plato-d55-2sv-165x124-ecoline2-bitzer.html">Empaque para Plato D55, 2SV, 165X124 ECOLINE2</a> <span class="ix-m">Bitzer · EC03968</span></li>
+      <li><a href="repuestos/ec03895-empaque-para-plato-de-compresor-d65-bitzer.html">Empaque para Plato de Compresor D65</a> <span class="ix-m">Bitzer · EC03895</span></li>
+      <li><a href="repuestos/ec03952-empaque-vlv-plt-d75-1-0-0-05-4g-20-6g-40-bitzer.html">Empaque VLV Plt, D75, 1.0+/-0.05 4G-20..6G-40</a> <span class="ix-m">Bitzer · EC03952</span></li>
+      <li><a href="repuestos/ec01298-empaque-o-ring-copeland.html">Empaque. O-Ring</a> <span class="ix-m">Copeland · EC01298</span></li>
+      <li><a href="repuestos/ec00978-empaques-avianhalzer-e9803-bitzer.html">Empaques Avianhalzer E9803</a> <span class="ix-m">Bitzer · EC00978</span></li>
+      <li><a href="repuestos/ec03953-empaques-gskt-vlv-plt-d82-1-0-bitzer.html">Empaques Gskt, vlv PLT, D82, 1.0+/-0.05 6F-40..50.2</a> <span class="ix-m">Bitzer · EC03953</span></li>
+      <li><a href="repuestos/ec03955-empaques-gskt-vlv-dn32-40-d70-x-bitzer.html">Empaques Gskt, Vlv, DN32-40, D70 X D54 X 1</a> <span class="ix-m">Bitzer · EC03955</span></li>
+      <li><a href="repuestos/ec03956-empaques-junta-de-v-alvula-de-cierre-bitzer.html">EMPAQUES, Junta de válvula de cierre de succión DN50, D76 X D61 X 1</a> <span class="ix-m">Bitzer · EC03956</span></li>
+      <li><a href="repuestos/ec01315-filtro-emerson.html">Filtro</a> <span class="ix-m">Emerson · EC01315</span></li>
+      <li><a href="repuestos/ec03152-filtro-cartucho-rc-4864-hh-sporlan.html">Filtro Cartucho RC-4864-HH</a> <span class="ix-m">Sporlan · EC03152</span></li>
+      <li><a href="repuestos/ec03153-filtro-cartucho-rca-4864-estandar-sporlan.html">Filtro Cartucho RCA-4864 Estándar</a> <span class="ix-m">Sporlan · EC03153</span></li>
+      <li><a href="repuestos/ec01271-filtro-de-agua-standar-sin-marca.html">Filtro de agua estándar</a> <span class="ix-m">EC01271</span></li>
+      <li><a href="repuestos/ec03077-filtro-de-felpa-sin-marca.html">Filtro de Felpa</a> <span class="ix-m">EC03077</span></li>
+      <li><a href="repuestos/ec02627-filtro-de-piedra-d48-emerson.html">Filtro de Piedra D48</a> <span class="ix-m">Emerson · EC02627</span></li>
+      <li><a href="repuestos/ec02254-filtro-de-piedra-h48-emerson.html">Filtro de piedra H48</a> <span class="ix-m">Emerson · EC02254</span></li>
+      <li><a href="repuestos/ec02322-filtro-de-piedra-rcw-48-sporland.html">Filtro de piedra RCW-48</a> <span class="ix-m">Sporland · EC02322</span></li>
+      <li><a href="repuestos/ec01342-filtro-dx-165-danfoss.html">Filtro DX 165</a> <span class="ix-m">Danfoss · EC01342</span></li>
+      <li><a href="repuestos/ec01311-filtro-linea-liquido-1-2-emerson.html">Filtro línea líquido 1/2</a> <span class="ix-m">Emerson · EC01311</span></li>
+      <li><a href="repuestos/ec01312-filtro-linea-liquido-a-td-163-3-8-emerson.html">Filtro línea líquido A-TD 163. 3/8</a> <span class="ix-m">Emerson · EC01312</span></li>
+      <li><a href="repuestos/ec01337-filtro-linea-liquido-dml305-danfoss.html">Filtro línea líquido DML305</a> <span class="ix-m">Danfoss · EC01337</span></li>
+      <li><a href="repuestos/ec01308-filtro-liquido-1-2-emerson.html">Filtro líquido 1/2</a> <span class="ix-m">Emerson · EC01308</span></li>
+      <li><a href="repuestos/ec00710-filtro-piedra-antiacidos-linea-succion-f48-danfoss.html">Filtro Piedra Antiacidos Línea Succión F48</a> <span class="ix-m">Danfoss · EC00710</span></li>
+      <li><a href="repuestos/ec01692-filtro-secador-3-8-6-5-tr-dml-163-danfoss.html">Filtro secador 3/8&quot; 6, 5 TR DML-163</a> <span class="ix-m">Danfoss · EC01692</span></li>
+      <li><a href="repuestos/ec02759-filtro-secador-48-f-danfoss.html">Filtro Secador 48-F</a> <span class="ix-m">Danfoss · EC02759</span></li>
+      <li><a href="repuestos/ec03709-filtro-secador-soldable-7-8-danfoss.html">Filtro secador soldable 7/8&quot;</a> <span class="ix-m">Danfoss · EC03709</span></li>
+      <li><a href="repuestos/ec01314-filtro-succion-7-8-emerson.html">Filtro succión 7/8</a> <span class="ix-m">Emerson · EC01314</span></li>
+      <li><a href="repuestos/ec01313-filtro-f48-emerson.html">Filtro. F48</a> <span class="ix-m">Emerson · EC01313</span></li>
+      <li><a href="repuestos/ec04028-final-de-carrera-con-embolo-abb-1na-1nc-400v-ac-ip65.html">Final de carrera con Émbolo ABB, 1NA/1NC, 400V ac, IP65</a> <span class="ix-m">ABB · EC04028</span></li>
+      <li><a href="repuestos/ec02311-gaveta-color-gris-sin-marca.html">Gaveta color gris</a> <span class="ix-m">EC02311</span></li>
+      <li><a href="repuestos/ec03966-gskt-cyl-hd-f400-c3-metal-165x124-d41-d55-pist-dia-bitzer.html">Gskt, Cyl Hd, F400/C3, Metal 165X124, D41...D55 Pist DIA</a> <span class="ix-m">Bitzer · EC03966</span></li>
+      <li><a href="repuestos/ec03967-gskt-vlv-plt-d50-2sv-165x124-ecoline2-bitzer.html">Gskt, Vlv Plt, D50, 2SV, 165X124 ECOLINE2</a> <span class="ix-m">Bitzer · EC03967</span></li>
+      <li><a href="repuestos/ec03960-gskt-vlv-plt-d55-ecoline2-bitzer.html">Gskt, Vlv Plt, D55, ECOLINE2</a> <span class="ix-m">Bitzer · EC03960</span></li>
+      <li><a href="repuestos/ec01155-guardamotor-20-25a-3rv2021-4da10-siemens.html">Guardamotor 20-25A 3RV2021-4DA10</a> <span class="ix-m">Siemens · EC01155</span></li>
+      <li><a href="repuestos/ec03931-jgo-de-empaques-kit-gskt-set-4b2707pl-ph-complete-overhaul-bitzer.html">JGO de Empaques KIT, GSKT, SET, 4B2707PL/PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03931</span></li>
+      <li><a href="repuestos/ec03935-jgo-de-empaques-kit-gskt-set-4b3139ph-bitzer.html">JGO de Empaques KIT, GSKT, SET, 4B3139PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03935</span></li>
+      <li><a href="repuestos/ec03932-jgo-de-empaques-kit-gskt-set-4b3139pl-bitzer.html">JGO de Empaques KIT, GSKT, SET, 4B3139PL Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03932</span></li>
+      <li><a href="repuestos/ec03933-jgo-de-empaques-kit-gskt-set-4b3604pl-bitzer.html">JGO de Empaques KIT, GSKT, SET, 4B3604PL/PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03933</span></li>
+      <li><a href="repuestos/ec03939-jgo-de-empaques-kit-gskt-set-4c1145sl-bitzer.html">JGO de Empaques KIT, GSKT, SET, 4C1145SL/SH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03939</span></li>
+      <li><a href="repuestos/ec03940-jgo-de-empaques-kit-gskt-set-4c1385sl-bitzer.html">JGO de Empaques KIT, GSKT, SET, 4C1385SL/SH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03940</span></li>
+      <li><a href="repuestos/ec03943-jgo-de-empaques-kit-gskt-set-4c1761sl-bitzer.html">JGO de Empaques KIT, GSKT, SET, 4C1761SL/SH/PL/PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03943</span></li>
+      <li><a href="repuestos/ec03942-jgo-de-empaques-kit-gskt-set-4c2067sl-sh-pl-ph-complete-bitzer.html">JGO de Empaques KIT, GSKT, SET, 4C2067SL/SH/PL/PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03942</span></li>
+      <li><a href="repuestos/ec03941-jgo-de-empaques-kit-gskt-set-4c2397sl-bitzer.html">JGO de Empaques KIT, GSKT, SET, 4C2397SL/SH/PL/PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03941</span></li>
+      <li><a href="repuestos/ec03934-jgo-de-empaques-kit-gskt-set-6b4060pl-bitzer.html">JGO de Empaques KIT, GSKT, SET, 6B4060PL/PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03934</span></li>
+      <li><a href="repuestos/ec03938-jgo-de-empaques-kit-gskt-set-6b6462pl-ph-complete-overhaul-bitzer.html">JGO de Empaques KIT, GSKT, SET, 6B6462PL/PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03938</span></li>
+      <li><a href="repuestos/ec03944-jgo-de-empaques-gskt-set-4c1480sl-sh-pl-ph-complete-bitzer.html">JGO de Empaques, Gskt, Set, 4C1480SL/SH/PL/PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03944</span></li>
+      <li><a href="repuestos/ec01957-juego-de-empaque-372421-03-bitzer.html">Juego de Empaque 372421-03</a> <span class="ix-m">Bitzer · EC01957</span></li>
+      <li><a href="repuestos/ec03937-juego-de-empaque-kit-gskt-set-6b5406pl-bitzer.html">Juego de Empaque KIT, GSKT, SET, 6B5406PL/PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03937</span></li>
+      <li><a href="repuestos/ec01407-juego-de-empaques-bitzer.html">Juego de Empaques</a> <span class="ix-m">Bitzer · EC01407</span></li>
+      <li><a href="repuestos/ec01955-juego-de-empaques-372316-06-bitzer.html">Juego de Empaques 372316-06</a> <span class="ix-m">Bitzer · EC01955</span></li>
+      <li><a href="repuestos/ec02040-juego-de-empaques-compresor-20hp-bitzer.html">Juego de Empaques compresor 20hp</a> <span class="ix-m">Bitzer · EC02040</span></li>
+      <li><a href="repuestos/ec01555-juego-de-resortes-para-compresor-6ge-40-6ge-34-bitzer.html">Juego de resortes para compresor 6GE-40, 6GE-34</a> <span class="ix-m">Bitzer · EC01555</span></li>
+      <li><a href="repuestos/ec03877-juego-de-resortes-para-montaje-de-compresor-bitzer.html">Juego de resortes para montaje de compresor GRP, VIB DMPR, RED/BRN</a> <span class="ix-m">Bitzer · EC03877</span></li>
+      <li><a href="repuestos/ec03870-juego-de-resortes-para-montaje-de-compresor-bitzer.html">Juego de Resortes para Montaje de Compresor Grp, vib DMPR, YEL/BRN, C4</a> <span class="ix-m">Bitzer · EC03870</span></li>
+      <li><a href="repuestos/ec01332-juego-empaques-compresor-copelan-sin-marca.html">Juego empaques Compresor Copelan</a> <span class="ix-m">EC01332</span></li>
+      <li><a href="repuestos/ec03923-juego-sello-de-ejes-kit-shft-seal-bitzer.html">Juego Sello de Ejes Kit, shft SEAL, 4J-13.2--6F-50.2 Semi-hermetic Shaft Seal Parts</a> <span class="ix-m">Bitzer · EC03923</span></li>
+      <li><a href="repuestos/ec01134-junta-compresor-de-tornillo-labio-38-x-55-x-5-5-sello-de-bitzer.html">Junta Compresor de Tornillo Labio 38 X 55 X 5, 5 Sello de EJE Giratorio</a> <span class="ix-m">Bitzer · EC01134</span></li>
+      <li><a href="repuestos/ec02452-kit-base-de-descargador-bobina-soportes-de-danfoss.html">KIT Base de descargador, bobina, soportes de compresor, resistencia de Karter</a> <span class="ix-m">Danfoss · EC02452</span></li>
+      <li><a href="repuestos/ec02312-kit-conversion-copeland-a-bitzer-3d-4c-4blt-4blt.html">Kit Conversión Copeland a Bitzer 3D&gt;4C, 4BLT&gt;4BLT</a> <span class="ix-m">Bitzer · EC02312</span></li>
+      <li><a href="repuestos/ec02313-kit-conversion-copeland-a-bitzer-6d-6b.html">Kit Conversión Copeland a Bitzer 6D&gt;6B</a> <span class="ix-m">Bitzer · EC02313</span></li>
+      <li><a href="repuestos/ec02696-kit-npc-para-resistencia-calorflex-calorflex.html">KIT NPC para Resistencia Calorflex</a> <span class="ix-m">CALORFLEX · EC02696</span></li>
+      <li><a href="repuestos/ec03936-kit-gskt-set-6b4709pl-ph-complete-overhaul-bitzer.html">KIT, GSKT, SET, 6B4709PL/PH Complete Overhaul Gasket SET</a> <span class="ix-m">Bitzer · EC03936</span></li>
+      <li><a href="repuestos/ec01913-kit-mtg-rails-06e-4b-6b-carlyle-conv-kit-para-reemplazo-de-bitzer.html">KIT, MTG, RAILS, 06E&gt;4B/6B CARLYLE CONV (Kit para reemplazo de compresor Bitzer a Copeland)</a> <span class="ix-m">Bitzer · EC01913</span></li>
+      <li><a href="repuestos/ec03919-kit-term-plt-cplt-c1-c3-6ld-2c0173-4c1385-6-lead-mtrs-bitzer.html">Kit, Term Plt, Cplt, C1-C3, 6LD 2C0173...4C1385, 6-LEAD Mtrs</a> <span class="ix-m">Bitzer · EC03919</span></li>
+      <li><a href="repuestos/ec01732-llave-de-paso-tipo-mariposa-7-8-soldable-sin-marca.html">Llave de paso tipo mariposa 7/8 soldable</a> <span class="ix-m">EC01732</span></li>
+      <li><a href="repuestos/ec02655-llave-de-servicio-sin-marca.html">Llave de servicio</a> <span class="ix-m">EC02655</span></li>
+      <li><a href="repuestos/ec02074-llave-de-servicio-1-3-8-bitzer.html">Llave de servicio 1 3/8</a> <span class="ix-m">Bitzer · EC02074</span></li>
+      <li><a href="repuestos/ec01562-llaves-de-paso-pvc-1-1-2-pegable-sin-marca.html">Llaves de Paso PVC 1 1/2 Pegable</a> <span class="ix-m">EC01562</span></li>
+      <li><a href="repuestos/ec00929-logo-230-rc-8e-4s-115-230-vac-6ed1052-1fb00-0b-a6-siemens.html">Logo 230 RC 8E/4S 115/230 VAC 6ED1052-1FB00-0B A6</a> <span class="ix-m">Siemens · EC00929</span></li>
+      <li><a href="repuestos/ec00934-logo-230-rce-115-240-vac-ethernet-siemens.html">Logo 230 RCE 115/240 VAC Ethernet</a> <span class="ix-m">Siemens · EC00934</span></li>
+      <li><a href="repuestos/ec00931-logo-am2-siemens.html">Logo AM2</a> <span class="ix-m">Siemens · EC00931</span></li>
+      <li><a href="repuestos/ec00930-logo-dm8-mod-exp-115-230-vac-4di-4d0-siemens.html">Logo DM8 MOD exp 115/230 vac 4DI/4D0</a> <span class="ix-m">Siemens · EC00930</span></li>
+      <li><a href="repuestos/ec01730-luz-piloto-led-220vsc-vdc-verde-siemens.html">Luz Piloto led 220VSC/VDC Verde</a> <span class="ix-m">Siemens · EC01730</span></li>
+      <li><a href="repuestos/ec03426-manguera-refflex-con-acoples-recto-y-curvo-armada.html">Manguera refflex con acoples recto y curvo armada</a> <span class="ix-m">Refflex · EC03426</span></li>
+      <li><a href="repuestos/ec03882-modulo-de-proteccion-115-230v-50-60hz-bitzer.html">Modulo de PROTECCIÓN, 115/230V, 50/60HZ W/ Mounting Screws</a> <span class="ix-m">Bitzer · EC03882</span></li>
+      <li><a href="repuestos/ec00889-motor-ventilador-1-eje-1-2hp-22-smartelectric-se3730-se188.html">Motor ventilador 1 eje 1/2HP-22 SmartElectric SE3730</a> <span class="ix-m">SE188 · EC00889</span></li>
+      <li><a href="repuestos/ec00890-motor-ventilador-1-eje-1-4-hp-smart-electric.html">Motor ventilador 1 eje 1/4 HP</a> <span class="ix-m">Smart Electric · EC00890</span></li>
+      <li><a href="repuestos/ec02417-motor-ventilador-1-3-hp-amps-1-9-60hz-smart-electric.html">Motor Ventilador 1/3 HP Amps 1.9 60Hz</a> <span class="ix-m">Smart Electric · EC02417</span></li>
+      <li><a href="repuestos/ec01345-motor-ventilador-1-3hp-emerson.html">Motor ventilador 1/3HP</a> <span class="ix-m">Emerson · EC01345</span></li>
+      <li><a href="repuestos/ec03584-motor-ventilador-10-46w-110-127v-50-elco.html">Motor ventilador 10/46w 110/127v 50/60hz 10/53w - 0.35a 1300 a 1550 RPM</a> <span class="ix-m">Elco · EC03584</span></li>
+      <li><a href="repuestos/ec00887-motor-ventilador-10w-220v-1550-elco-n-10-20-1788.html">Motor ventilador 10W-220V 1550 ELCO N-10-20/1788</a> <span class="ix-m">Elco · EC00887</span></li>
+      <li><a href="repuestos/ec00273-motor-ventilador-110-127v-60hz-elco.html">Motor Ventilador 110/127V 60HZ</a> <span class="ix-m">Elco · EC00273</span></li>
+      <li><a href="repuestos/ec03173-motor-ventilador-18-73w-208-230v-50-elco.html">Motor ventilador 18/73w 208/230v 50/60hz 18/73w - 0.52a 1/40hp 1300 a 1550 RPM</a> <span class="ix-m">Elco · EC03173</span></li>
+      <li><a href="repuestos/ec00267-motor-ventilador-230-50-60hz-elco.html">Motor Ventilador 230 50/60HZ</a> <span class="ix-m">Elco · EC00267</span></li>
+      <li><a href="repuestos/ec00888-motor-ventilador-34w-220v-1550-emi.html">Motor ventilador 34W-220V 1550</a> <span class="ix-m">EMI · EC00888</span></li>
+      <li><a href="repuestos/ec01272-motor-ventilador-con-filtro-leipold.html">Motor ventilador con filtro</a> <span class="ix-m">Leipold · EC01272</span></li>
+      <li><a href="repuestos/ec03150-motor-ventilador-con-rejilla-ziehl-abegg.html">Motor Ventilador con Rejilla</a> <span class="ix-m">ZIEHL ABEGG · EC03150</span></li>
+      <li><a href="repuestos/ec01956-o-ring-empaque-372021-08-bitzer.html">O-ring empaque 372021-08</a> <span class="ix-m">Bitzer · EC01956</span></li>
+      <li><a href="repuestos/ec01136-o-ring-hs-64-screw-bitzer.html">O-ring HS '64 Screw</a> <span class="ix-m">Bitzer · EC01136</span></li>
+      <li><a href="repuestos/ec01502-ocv-20-check-valve-sporlan-products.html">OCV-20 Check Valve</a> <span class="ix-m">SPORLAN PRODUCTS · EC01502</span></li>
+      <li><a href="repuestos/ec02471-pata-de-cabra-pequena-sin-marca.html">Pata de cabra pequeña</a> <span class="ix-m">EC02471</span></li>
+      <li><a href="repuestos/ec01424-peso-de-balanza-bitzer.html">Peso de Balanza</a> <span class="ix-m">Bitzer · EC01424</span></li>
+      <li><a href="repuestos/ec03886-piston-assy-pstn-rod-d70-lh-4nes12-bitzer.html">Pistón ASSY, PSTN/ROD, D70, LH, 4NES12/20 R134A Optimized Pistón Assy</a> <span class="ix-m">Bitzer · EC03886</span></li>
+      <li><a href="repuestos/ec03477-piston-con-biela-copeland-copeland.html">Pistón con biela Copeland</a> <span class="ix-m">Copeland · EC03477</span></li>
+      <li><a href="repuestos/ec01304-pistoc-copeland.html">Pistón Copeland</a> <span class="ix-m">Copeland · EC01304</span></li>
+      <li><a href="repuestos/ec03883-piston-rod-d50-4de-bitzer.html">Pistón ROD, D50, 4DE</a> <span class="ix-m">Bitzer · EC03883</span></li>
+      <li><a href="repuestos/ec03884-piston-y-biela-bitzer.html">Pistón y Biela</a> <span class="ix-m">Bitzer · EC03884</span></li>
+      <li><a href="repuestos/ec01537-piston-y-biela-izquierdo-bitzer.html">Pistón y Biela - Izquierdo</a> <span class="ix-m">Bitzer · EC01537</span></li>
+      <li><a href="repuestos/ec03155-piston-y-biela-302238-40-y-302238-bitzer.html">Pistón y Biela 302238-40 y 302238-19</a> <span class="ix-m">Bitzer · EC03155</span></li>
+      <li><a href="repuestos/ec03888-piston-y-biela-assy-pstn-rod-d65-lh-4pes10-15-r134a-bitzer.html">Pistón y Biela ASSY, PSTN/ROD, D65, LH, 4PES10/15 R134A Optimized Pistón Assy</a> <span class="ix-m">Bitzer · EC03888</span></li>
+      <li><a href="repuestos/ec01532-piston-y-biela-derecho-bitzer.html">Pistón y Biela Derecho</a> <span class="ix-m">Bitzer · EC01532</span></li>
+      <li><a href="repuestos/ec01536-piston-y-biela-derecho-bitzer.html">Pistón y Biela Derecho</a> <span class="ix-m">Bitzer · EC01536</span></li>
+      <li><a href="repuestos/ec01533-piston-y-biela-derecho-bitzer.html">Pistón y Biela Izquierdo</a> <span class="ix-m">Bitzer · EC01533</span></li>
+      <li><a href="repuestos/ec03894-piston-y-biela-para-bitzer-4he-6he-bitzer.html">Pistón y Biela para Bitzer 4HE-6HE</a> <span class="ix-m">Bitzer · EC03894</span></li>
+      <li><a href="repuestos/ec03893-piston-y-biela-para-bitzer-4je-6je-bitzer.html">Pistón y Biela para Bitzer 4JE- 6JE</a> <span class="ix-m">Bitzer · EC03893</span></li>
+      <li><a href="repuestos/ec03896-piston-y-biela-para-bitzer-6fe.html">Pistón y Biela para Bitzer 6FE</a> <span class="ix-m">Bitzer · EC03896</span></li>
+      <li><a href="repuestos/ec03887-piston-y-biela-para-compresor-4pes10-15-r134a-optimized-bitzer.html">Pistón y Biela para Compresor 4PES10/15 R134A Optimized Pistón Assy</a> <span class="ix-m">Bitzer · EC03887</span></li>
+      <li><a href="repuestos/ec03885-piston-pstn-rod-d70-rh-4nes12-20-bitzer.html">Pistón, PSTN/ROD, D70, RH, 4NES12/20 R134A Optimized Pistón Assy</a> <span class="ix-m">Bitzer · EC03885</span></li>
+      <li><a href="repuestos/ec03970-plato-de-v-alvula-para-compresor-4he-bitzer.html">Plato de válvula para compresor, 4HE, 6HE</a> <span class="ix-m">Bitzer · EC03970</span></li>
+      <li><a href="repuestos/ec03717-portafiltro-soldable-1-1-8-sporlan.html">Portafiltro Soldable 1 1/8</a> <span class="ix-m">Sporlan · EC03717</span></li>
+      <li><a href="repuestos/ec03697-presostato-de-baja-reset-automatico-danfoss.html">Presostato de baja reset automático</a> <span class="ix-m">Danfoss · EC03697</span></li>
+      <li><a href="repuestos/ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca.html">Presostato de condensadora FLEX500X6C-04D</a> <span class="ix-m">EC03140</span></li>
+      <li><a href="repuestos/ec01344-presostato-dual-alta-baja-ranco.html">Presostato dual Alta/baja</a> <span class="ix-m">Ranco · EC01344</span></li>
+      <li><a href="repuestos/ec04061-propilenglicol-chino-4kg-sin-marca.html">Propilenglicol Chino 4KG</a> <span class="ix-m">EC04061</span></li>
+      <li><a href="repuestos/ec03653-prueba-de-acidez-kmp.html">Prueba de acidez</a> <span class="ix-m">KMP · EC03653</span></li>
+      <li><a href="repuestos/ec03075-prueba-de-acidez-test-de-acidez-sin-marca.html">Prueba de Acidez - Test de Acidez</a> <span class="ix-m">EC03075</span></li>
+      <li><a href="repuestos/ec02027-realy-potencial-66-395v-sin-marca.html">Relay Potencial 66-395V</a> <span class="ix-m">EC02027</span></li>
+      <li><a href="repuestos/ec03695-resistencia-de-carter-bitzer.html">Resistencia de Carter</a> <span class="ix-m">Bitzer · EC03695</span></li>
+      <li><a href="repuestos/ec04023-resistencia-de-carter-140w-230v-bitzer.html">Resistencia de Carter 140W 230V</a> <span class="ix-m">Bitzer · EC04023</span></li>
+      <li><a href="repuestos/ec00955-resistencia-de-puerta-cooltech.html">Resistencia de Puerta</a> <span class="ix-m">Cooltech · EC00955</span></li>
+      <li><a href="repuestos/ec02654-scr-shc-m8x12-8-8-din-912ba-bitzer.html">Scr, Shc, M8X12-8.8 DIN 912BA</a> <span class="ix-m">Bitzer · EC02654</span></li>
+      <li><a href="repuestos/ec03741-sistema-de-monitoreo-plantwatchpro-3-carel.html">Sistema de Monitoreo PlantWatchPRO 3</a> <span class="ix-m">Carel · EC03741</span></li>
+      <li><a href="repuestos/ec01726-swich-de-flujo-f61mb-1c-johnson-crontols.html">Swich de Flujo F61MB-1C</a> <span class="ix-m">Johnson Crontols · EC01726</span></li>
+      <li><a href="repuestos/ec03825-salida-triac-doble-con-enchufe-servicio-trane.html">Tablero De Control, Salida Triac Dual</a> <span class="ix-m">Trane · EC03825</span></li>
+      <li><a href="repuestos/ec01959-tapa-para-bastago-bitzer.html">Tapa para bastago</a> <span class="ix-m">Bitzer · EC01959</span></li>
+      <li><a href="repuestos/ec03832-dual-placa-de-entrada-binaria-de-alto-trane.html">Tarjeta; entrada binaria doble, con conectores enchufables, requiere programación. Tablero De Control, Entrada Bianaria Doble</a> <span class="ix-m">Trane · EC03832</span></li>
+      <li><a href="repuestos/ec02008-temporizador-retardador-de-arranque-18-a-240v-smart-electric.html">Temporizador retardador de arranque 18 a 240v</a> <span class="ix-m">Smart electric / quality · EC02008</span></li>
+      <li><a href="repuestos/ec02592-termometro-qtr-47d-quality.html">Termómetro QTR-47D</a> <span class="ix-m">Quality · EC02592</span></li>
+      <li><a href="repuestos/ec01728-thinner-1-galon-condor.html">Thinner 1 Galon</a> <span class="ix-m">Condor · EC01728</span></li>
+      <li><a href="repuestos/ec01422-tornillo-allen-m8x30-10-9-din-912-ba-bitzer.html">Tornillo Allen M8X30-10.9, DIN 912, BA</a> <span class="ix-m">Bitzer · EC01422</span></li>
+      <li><a href="repuestos/ec02774-transformador-240-24-vac-carel.html">Transformador 240/24 VAC</a> <span class="ix-m">Carel · EC02774</span></li>
+      <li><a href="repuestos/ec03427-ultra-probless-dry-ice-monitor-cold-chain.html">Ultra Probless DRY ICE Monitor</a> <span class="ix-m">COLD CHAIN · EC03427</span></li>
+      <li><a href="repuestos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin.html">Unidad Condensadora alta y baja 220V</a> <span class="ix-m">ELGIN · EC03099</span></li>
+      <li><a href="repuestos/ec00920-arrancador-suave-sinamics-g110-siemens.html">Variador de Frecuencia Sinamics G110</a> <span class="ix-m">Siemens · EC00920</span></li>
+      <li><a href="repuestos/ec03476-ventilador-axial-ebmpapst.html">Ventilador Axial</a> <span class="ix-m">ebmpapst · EC03476</span></li>
+      <li><a href="repuestos/ec02073-ventilador-bitzer-2.html">Ventilador Bitzer 415-2100-28</a> <span class="ix-m">Bitzer · EC02073</span></li>
+      <li><a href="repuestos/ec00848-visor-de-liquido-danfoss.html">Visor de líquido</a> <span class="ix-m">Danfoss · EC00848</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-valvulas-y-reguladores" aria-labelledby="h-cat-valvulas-y-reguladores">
+    <h3 id="h-cat-valvulas-y-reguladores">Válvulas y Reguladores <span class="ix-n">(114)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec03421-bobina-para-solenoide-sanhua.html">Bobina para solenoide</a> <span class="ix-m">Sanhua · EC03421</span></li>
+      <li><a href="repuestos/ec00240-bobina-para-valvula-solenoide-danfoss.html">Bobina para válvula Solenoide Danfoss</a> <span class="ix-m">Danfoss · EC00240</span></li>
+      <li><a href="repuestos/ec00886-bobina-para-valvula-solenoide-danfoss.html">Bobina para válvula Solenoide Danfoss</a> <span class="ix-m">Danfoss · EC00886</span></li>
+      <li><a href="repuestos/ec03093-bobina-solenoide-220-240v-sanhua.html">Bobina Solenoide 220-240V</a> <span class="ix-m">Sanhua · EC03093</span></li>
+      <li><a href="repuestos/ec01552-bobina-solenoide-para-descargador-danfoss.html">Bobina solenoide para descargador</a> <span class="ix-m">Danfoss · EC01552</span></li>
+      <li><a href="repuestos/ec02249-caja-din-plastica-para-valvula-roker.html">Caja din plastica para válvula</a> <span class="ix-m">Roker · EC02249</span></li>
+      <li><a href="repuestos/ec00875-cuerpo-de-valvula-de-expansion-0-danfos.html">Cuerpo de válvula de expansión #-0</a> <span class="ix-m">Danfoss · EC00875</span></li>
+      <li><a href="repuestos/ec00868-cuerpo-de-valvula-solenoide-1-4-soldable-emerson.html">Cuerpo de válvula solenoide 1/4 Soldable</a> <span class="ix-m">Emerson · EC00868</span></li>
+      <li><a href="repuestos/ec03223-filtro-de-felpa-sanhua.html">Filtro de felpa</a> <span class="ix-m">Sanhua · EC03223</span></li>
+      <li><a href="repuestos/ec02646-filtro-de-linea-liquido-7-8-emerson.html">Filtro de línea Líquido 7/8</a> <span class="ix-m">Emerson · EC02646</span></li>
+      <li><a href="repuestos/ec03080-filtro-de-piedra-sh48-a80-sanhua.html">Filtro de Piedra SH48-A80</a> <span class="ix-m">Sanhua · EC03080</span></li>
+      <li><a href="repuestos/ec03544-filtro-deshidratador-5-8-soldar-165-sanhua.html">Filtro Deshidratador 5/8 Soldar 165</a> <span class="ix-m">Sanhua · EC03544</span></li>
+      <li><a href="repuestos/ec02651-filtro-eliminador-dml-083s-danfoss.html">Filtro eliminador DML 083S</a> <span class="ix-m">Danfoss · EC02651</span></li>
+      <li><a href="repuestos/ec02580-filtro-grande-3-8-danfoss-danfoss.html">Filtro grande 3/8 DANFOSS</a> <span class="ix-m">Danfoss · EC02580</span></li>
+      <li><a href="repuestos/ec02656-filtro-para-amoniaco-st100-hansen.html">Filtro para Amoniaco St100</a> <span class="ix-m">Hansen · EC02656</span></li>
+      <li><a href="repuestos/ec03090-filtro-secador-1-2-rosca-164-sanhua.html">Filtro secador 1/2 rosca 164</a> <span class="ix-m">Sanhua · EC03090</span></li>
+      <li><a href="repuestos/ec03836-filtro-secador-1-2-soldar-164s-sanhua.html">Filtro Secador 1/2 Soldar 164S</a> <span class="ix-m">Sanhua · EC03836</span></li>
+      <li><a href="repuestos/ec03837-filtro-secador-3-8-rosca-083-sanhua.html">Filtro Secador 3/8 Rosca 083</a> <span class="ix-m">Sanhua · EC03837</span></li>
+      <li><a href="repuestos/ec03089-filtro-secador-3-8-rosca-163-sanhua.html">Filtro secador 3/8 rosca 163</a> <span class="ix-m">Sanhua · EC03089</span></li>
+      <li><a href="repuestos/ec03731-filtro-secador-3-8-rosca-163s-sanhua.html">Filtro secador 3/8 rosca 163s</a> <span class="ix-m">Sanhua · EC03731</span></li>
+      <li><a href="repuestos/ec03838-filtro-secador-5-8-rosca-165-sanhua.html">Filtro Secador 5/8 Rosca 165</a> <span class="ix-m">Sanhua · EC03838</span></li>
+      <li><a href="repuestos/ec03696-filtro-secador-soldable-3-8-4-5-danfoss.html">Filtro secador soldable 3/8&quot;, 4, 5 TR</a> <span class="ix-m">Danfoss · EC03696</span></li>
+      <li><a href="repuestos/ec02823-kit-filtro-linea-de-liquido-con-empaque-trane.html">Kit Filtro línea de líquido con empaque</a> <span class="ix-m">Trane · EC02823</span></li>
+      <li><a href="repuestos/ec03972-kit-plato-de-valvula-para-compresor-bitzer-bitzer.html">KIT Plato de Válvula para Compresor Bitzer 6FE-44</a> <span class="ix-m">Bitzer · EC03972</span></li>
+      <li><a href="repuestos/ec02832-llave-de-paso-1-3-8-danfoss.html">Llave de paso 1 3/8</a> <span class="ix-m">Danfoss · EC02832</span></li>
+      <li><a href="repuestos/ec03839-llave-de-paso-1-5-8-soldar-sanhua.html">Llave de Paso 1 5/8 Soldar</a> <span class="ix-m">Sanhua · EC03839</span></li>
+      <li><a href="repuestos/ec03840-llave-de-paso-2-1-8-soldar-sanhua.html">Llave de Paso 2 1/8 Soldar</a> <span class="ix-m">Sanhua · EC03840</span></li>
+      <li><a href="repuestos/ec03135-llave-de-paso-3-8-soldar-sanhua.html">Llave de Paso 3/8 soldar</a> <span class="ix-m">Sanhua · EC03135</span></li>
+      <li><a href="repuestos/ec03551-llave-de-paso-tipo-bola-1-1-sanhua.html">Llave de paso tipo bola 1 1/8 soldable</a> <span class="ix-m">Sanhua · EC03551</span></li>
+      <li><a href="repuestos/ec03553-llave-de-paso-tipo-bola-1-3-sanhua.html">Llave de paso tipo bola 1 3/8&quot; soldable</a> <span class="ix-m">Sanhua · EC03553</span></li>
+      <li><a href="repuestos/ec03552-llave-de-paso-tipo-bola-7-8-sanhua.html">Llave de paso tipo bola 7/8&quot; soldable</a> <span class="ix-m">Sanhua · EC03552</span></li>
+      <li><a href="repuestos/ec03843-llave-de-servicio-7-8-soldable-sanhua.html">Llave de Servicio 7/8&quot; Soldable</a> <span class="ix-m">Sanhua · EC03843</span></li>
+      <li><a href="repuestos/ec03707-manifold-digital-3-manguera-valvula-maleta-elitech.html">Manifold Digital + 3 Manguera + Válvula + Maleta</a> <span class="ix-m">Elitech · EC03707</span></li>
+      <li><a href="repuestos/ec03475-orificio-valvula-04-sanhua-sanhua.html">Orificio Válvula 04 SANHUA</a> <span class="ix-m">Sanhua · EC03475</span></li>
+      <li><a href="repuestos/ec00880-orificio-valvula-de-expancion-3-sin-marca.html">Orificio válvula de expansión # 3</a> <span class="ix-m">EC00880</span></li>
+      <li><a href="repuestos/ec00883-orificio-valvula-de-expansion-5-sin-marca.html">Orificio Válvula de expansión #-5</a> <span class="ix-m">EC00883</span></li>
+      <li><a href="repuestos/ec00882-orificio-valvula-de-expansion-6-sin-marca.html">Orificio Válvula de expansión #-6</a> <span class="ix-m">EC00882</span></li>
+      <li><a href="repuestos/ec00879-orificio-valvula-de-expansion-2-sin-marca.html">Orificio válvula de expansión #2</a> <span class="ix-m">EC00879</span></li>
+      <li><a href="repuestos/ec00881-orificio-valvula-expansion-4-danfoss.html">Orificio válvula expansión #-4 Danfoss</a> <span class="ix-m">Danfoss · EC00881</span></li>
+      <li><a href="repuestos/ec01484-plato-de-valvula-bitzer.html">Plato de Válvula Compresores 6GE</a> <span class="ix-m">Bitzer · EC01484</span></li>
+      <li><a href="repuestos/ec03898-plato-de-valvula-para-compresor-bitzer-2ces-bitzer.html">Plato de Válvula para Compresor 2CES/4CES NEW Ecoline</a> <span class="ix-m">Bitzer · EC03898</span></li>
+      <li><a href="repuestos/ec03897-plato-de-valvula-para-compresor-bitzer-2des-bitzer.html">Plato de Válvula para Compresor 2DES/4DES NEW Ecoline</a> <span class="ix-m">Bitzer · EC03897</span></li>
+      <li><a href="repuestos/ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer.html">Plato de válvula para compresor 4GE/6GE</a> <span class="ix-m">Bitzer · EC03154</span></li>
+      <li><a href="repuestos/ec03906-plato-de-valvula-para-compresor-bitzer-4fe-bitzer.html">Plato de Válvula para Compresor Bitzer 4FE/6FE NEW Ecoline</a> <span class="ix-m">Bitzer · EC03906</span></li>
+      <li><a href="repuestos/ec03969-plato-de-valvula-para-compresor-bitzer-4je-bitzer.html">Plato de Válvula para Compresor Bitzer 4JE-15/ 4JE-22/ 6JE-25/ 6JE-33</a> <span class="ix-m">Bitzer · EC03969</span></li>
+      <li><a href="repuestos/ec00981-plato-de-valvula-bitzer.html">Plato de Válvula para Compresores 4NES</a> <span class="ix-m">Bitzer · EC00981</span></li>
+      <li><a href="repuestos/ec01534-plato-de-valvula-bitzer.html">Plato de Válvula para Compresores 4TES</a> <span class="ix-m">Bitzer · EC01534</span></li>
+      <li><a href="repuestos/ec01535-plato-de-valvula-bitzer.html">Plato de Válvula para Compresores 4VES</a> <span class="ix-m">Bitzer · EC01535</span></li>
+      <li><a href="repuestos/ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer.html">Plato para Válvula de Compresor Bitzer 4JE/6JE NEW Ecoline</a> <span class="ix-m">Bitzer · EC03903</span></li>
+      <li><a href="repuestos/ec03899-plato-para-valvula-de-compresor-bitzer-4ve-bitzer.html">Plato para Válvula de Compresor Bitzer 4VE(S) NEW Ecoline</a> <span class="ix-m">Bitzer · EC03899</span></li>
+      <li><a href="repuestos/ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer.html">Plato para Válvula de Compresor Bitzer, 4HE/6HE NEW Ecoline</a> <span class="ix-m">Bitzer · EC03904</span></li>
+      <li><a href="repuestos/ec03902-plato-para-valvula-de-compresor-bitzer-4ne-bitzer.html">Plato para Válvula de Compresor Bitzer, 4NE(S) NEW Ecoline</a> <span class="ix-m">Bitzer · EC03902</span></li>
+      <li><a href="repuestos/ec03901-plato-para-valvula-de-compresor-bitzer-4pe-bitzer.html">Plato para Válvula de Compresor Bitzer, 4PE(S) NEW Ecoline</a> <span class="ix-m">Bitzer · EC03901</span></li>
+      <li><a href="repuestos/ec03585-porta-filtro-sporlan.html">Porta filtro</a> <span class="ix-m">Sporlan · EC03585</span></li>
+      <li><a href="repuestos/ec03781-porta-filtro-7-8-solder-sanhua.html">Porta filtro 7/8 solder</a> <span class="ix-m">Sanhua · EC03781</span></li>
+      <li><a href="repuestos/ec03616-presostato-automatico-alta-presion-sanhua.html">Presostato Automático Alta Presión</a> <span class="ix-m">Sanhua · EC03616</span></li>
+      <li><a href="repuestos/ec03714-presostato-automatico-baja-presion-sanhua.html">Presostato Automático Baja Presión</a> <span class="ix-m">Sanhua · EC03714</span></li>
+      <li><a href="repuestos/ec03811-presostato-de-alta-automatico-sanhua.html">Presostato de alta automático</a> <span class="ix-m">Sanhua · EC03811</span></li>
+      <li><a href="repuestos/ec02819-presostato-de-cartucho-de-alta-presi-n-trane.html">Presostato de Cartucho de Alta Presión Repuesto (para Chiller)</a> <span class="ix-m">Trane · EC02819</span></li>
+      <li><a href="repuestos/ec03595-presostato-dual-alta-y-baja-reset-automatico-danfoss.html">Presostato DUAL Alta y Baja reset automático KP-15</a> <span class="ix-m">Danfoss · EC03595</span></li>
+      <li><a href="repuestos/ec01333-regulador-de-presion-1-3-8-danfoss.html">Regulador de presión 1 3/8</a> <span class="ix-m">Danfoss · EC01333</span></li>
+      <li><a href="repuestos/ec01336-regulador-de-presion-7-8-danfoss.html">Regulador de presión 7/8</a> <span class="ix-m">Danfoss · EC01336</span></li>
+      <li><a href="repuestos/ec02664-valvula-7-8-mueller.html">Válvula 7/8</a> <span class="ix-m">Mueller · EC02664</span></li>
+      <li><a href="repuestos/ec03590-valvula-check-1-2-roscada-skut.html">Válvula check 1/2 roscada</a> <span class="ix-m">SKUT · EC03590</span></li>
+      <li><a href="repuestos/ec01297-valvula-check-7-8-emerson.html">Válvula check. 7/8 Emerson</a> <span class="ix-m">Emerson · EC01297</span></li>
+      <li><a href="repuestos/ec03489-valvula-de-alivio-helb-100-psi-11-helbert.html">Válvula de Alivio HELB.100 PSI 11/2</a> <span class="ix-m">HELBERT · EC03489</span></li>
+      <li><a href="repuestos/ec02663-valvula-de-bola-1-5-8-mueller.html">Válvula de Bola 1 5/8</a> <span class="ix-m">Mueller · EC02663</span></li>
+      <li><a href="repuestos/ec02650-valvula-de-bola-2-5-8-danfoss.html">Válvula de Bola 2 5/8</a> <span class="ix-m">Danfoss · EC02650</span></li>
+      <li><a href="repuestos/ec00874-valvula-de-bola-soldable-1-3-8-sporlan.html">Válvula de bola soldable 1 3/8</a> <span class="ix-m">Sporlan · EC00874</span></li>
+      <li><a href="repuestos/ec01289-valvula-de-bola-1-3-8-emerson.html">Válvula de bola. 1-3/8</a> <span class="ix-m">Emerson · EC01289</span></li>
+      <li><a href="repuestos/ec03728-valvula-de-expansion-sporlan.html">Válvula de expansión</a> <span class="ix-m">Sporlan · EC03728</span></li>
+      <li><a href="repuestos/ec01222-valvula-de-expansion-7ton-danfoss.html">Válvula de expansión 7ton</a> <span class="ix-m">Danfoss · EC01222</span></li>
+      <li><a href="repuestos/ec03020-valvula-de-expansion-de-1-2-para-sanhua.html">Válvula de expansión de 1/2 para R404/R507</a> <span class="ix-m">Sanhua · EC03020</span></li>
+      <li><a href="repuestos/ec03030-valvula-de-expansion-termostatica-oem-trane.html">Válvula de expansión termostática OEM TRANE</a> <span class="ix-m">Trane · EC03030</span></li>
+      <li><a href="repuestos/ec02130-valvula-de-paso-danfos.html">Válvula de paso</a> <span class="ix-m">Danfoss · EC02130</span></li>
+      <li><a href="repuestos/ec01120-valvula-de-paso-cierre-tipo-bola-1-5-8-700psig-48-bar-henry.html">Válvula de paso / cierre tipo bola 1-5/8 700PSIG (48 bar)</a> <span class="ix-m">Henry · EC01120</span></li>
+      <li><a href="repuestos/ec01123-valvula-de-paso-cierre-tipo-globo-1-1-8-qvg.html">Válvula de paso / cierre tipo globo 1-1/8</a> <span class="ix-m">QVG · EC01123</span></li>
+      <li><a href="repuestos/ec03989-valvula-de-paso-1-bv21c100nfm07-refrigera.html">Válvula de Paso 1 BV21C100NFM07</a> <span class="ix-m">EC03989</span></li>
+      <li><a href="repuestos/ec03713-valvula-de-paso-tipo-bola-3-8-soldable-danfoss.html">Válvula de paso tipo bola 3/8 Soldable</a> <span class="ix-m">Danfoss · EC03713</span></li>
+      <li><a href="repuestos/ec04043-valvula-de-regulacion-electrica-ccmt-16-027h7231-danfoss.html">Válvula de regulación eléctrica, CCMT 16 027H7231</a> <span class="ix-m">Danfoss · EC04043</span></li>
+      <li><a href="repuestos/ec04042-valvula-de-regulacion-electrica-ccmt-4-027h7201-danfoss.html">Válvula de regulación eléctrica, CCMT 4 027H7201</a> <span class="ix-m">Danfoss · EC04042</span></li>
+      <li><a href="repuestos/ec02649-valvula-de-retencion-1-3-8-danfos.html">Válvula de retención 1 3/8</a> <span class="ix-m">Danfoss · EC02649</span></li>
+      <li><a href="repuestos/ec01284-valvula-de-seguridad-1-2-x3-4-sin-marca.html">Válvula de seguridad. 1/2 x3/4</a> <span class="ix-m">EC01284</span></li>
+      <li><a href="repuestos/ec03930-valvula-de-servicio-1-2-35-5c-bitzer.html">Válvula de Servicio (1/2&quot;), 35.5C-C</a> <span class="ix-m">Bitzer · EC03930</span></li>
+      <li><a href="repuestos/ec03928-valvula-de-servicio-7-8-42c-c-bitzer.html">Válvula de Servicio (7/8&quot;), 42C-C Oval Flange Valve</a> <span class="ix-m">Bitzer · EC03928</span></li>
+      <li><a href="repuestos/ec03925-valvula-de-servicio-1-3-8-rota-bitzer.html">Válvula de Servicio 1-3/8&quot;, ROTA 1-3/4&quot;-12 Rota Connection</a> <span class="ix-m">Bitzer · EC03925</span></li>
+      <li><a href="repuestos/ec03849-valvula-rotalock-trane.html">Válvula de Servicio 1/2&quot;</a> <span class="ix-m">Trane · EC03849</span></li>
+      <li><a href="repuestos/ec03927-valvula-de-servico-d54-2-1-8-bitzer.html">Válvula de Servicio D54 (2-1/8&quot;)</a> <span class="ix-m">Bitzer · EC03927</span></li>
+      <li><a href="repuestos/ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer.html">Válvula de Servicio Descarga (5/8&quot;), 42C-C Oval Flange Valve</a> <span class="ix-m">Bitzer · EC03929</span></li>
+      <li><a href="repuestos/ec03641-valvula-de-servicio-succi-n-1-5-bitzer.html">Válvula de Servicio Succión 1 5/8</a> <span class="ix-m">Bitzer · EC03641</span></li>
+      <li><a href="repuestos/ec03733-valvula-exp-danfoss-tex2-r-22-407c.html">Válvula EXP. Danfoss TEX2 R 22 / 407C</a> <span class="ix-m">Danfoss · EC03733</span></li>
+      <li><a href="repuestos/ec03752-valvula-exp-danfoss-ts-2-rosca-r-404-507c.html">Válvula EXP. Danfoss TS 2 Rosca R 404 / 507C</a> <span class="ix-m">Danfoss · EC03752</span></li>
+      <li><a href="repuestos/ec03098-valvula-expansion-erse-6-c-r-404-sporlan.html">Válvula Expansión ERSE-6-C R-404</a> <span class="ix-m">Sporlan · EC03098</span></li>
+      <li><a href="repuestos/ec01619-valvula-filtro-de-bronce-de-2-sin-marca.html">Válvula Filtro de Bronce de 2&quot;</a> <span class="ix-m">EC01619</span></li>
+      <li><a href="repuestos/ec01414-valvula-moduladora-de-control-misol.html">Válvula Moduladora de Control MISOL</a> <span class="ix-m">MISOL · EC01414</span></li>
+      <li><a href="repuestos/ec01334-valvula-reguladora-de-presion-1-1-8-danfoss.html">Válvula Reguladora de presión 1 1/8</a> <span class="ix-m">Danfoss · EC01334</span></li>
+      <li><a href="repuestos/ec03987-valvula-seg-castel-3030-88-45bar-refrigera.html">Válvula SEG. Castel 3030/88 45BAR</a> <span class="ix-m">Castel · EC03987</span></li>
+      <li><a href="repuestos/ec02869-v-alvula-solenoide-1-1-2-asco.html">Válvula solenoide 1 1/2</a> <span class="ix-m">ASCO · EC02869</span></li>
+      <li><a href="repuestos/ec01282-valvula-solenoide-1-1-8-bobina-220v-sporlan.html">Válvula Solenoide 1 1/8 + Bobina 220V</a> <span class="ix-m">Sporlan · EC01282</span></li>
+      <li><a href="repuestos/ec00242-valvula-solenoide-1-1-8-evr-20-danfoss.html">Válvula Solenoide 1 1/8 EVR-20</a> <span class="ix-m">Danfoss · EC00242</span></li>
+      <li><a href="repuestos/ec02652-valvula-selenoide-1-2-danfoss.html">Válvula Solenoide 1/2</a> <span class="ix-m">Danfoss · EC02652</span></li>
+      <li><a href="repuestos/ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua.html">Válvula Solenoide 1/2 rosca MDF-A03-06</a> <span class="ix-m">Sanhua · EC03091</span></li>
+      <li><a href="repuestos/ec02461-valvula-solenoide-1-2-soldable-sanhua.html">Válvula Solenoide 1/2 soldable</a> <span class="ix-m">Sanhua · EC02461</span></li>
+      <li><a href="repuestos/ec02087-valvula-selenoide-1-4-emerson.html">Válvula solenoide 1/4</a> <span class="ix-m">Emerson · EC02087</span></li>
+      <li><a href="repuestos/ec02131-valvula-solenoide-3-8-soldable-danfos.html">Válvula solenoide 3/8 soldable</a> <span class="ix-m">Danfoss · EC02131</span></li>
+      <li><a href="repuestos/ec03844-valvula-selenoide-5-8-rosca-mdf-a03-sanhua.html">Válvula Solenoide 5/8 Rosca MDF-A03-15</a> <span class="ix-m">Sanhua · EC03844</span></li>
+      <li><a href="repuestos/ec00872-valvula-solenoide-7-8-soldable-danfoss-032f1225.html">Válvula Solenoide 7/8 Soldable Danfoss 032F1225</a> <span class="ix-m">Danfoss · EC00872</span></li>
+      <li><a href="repuestos/ec03420-valvula-solenoide-soldable-5-8-sanhua.html">Válvula solenoide soldable 5/8</a> <span class="ix-m">Sanhua · EC03420</span></li>
+      <li><a href="repuestos/ec03422-valvula-solenoide-soldable-7-8-sanhua.html">Válvula solenoide soldable 7/8</a> <span class="ix-m">Sanhua · EC03422</span></li>
+      <li><a href="repuestos/ec01296-valvula-solenoide-7-8-emerson.html">Válvula Solenoide. 7/8</a> <span class="ix-m">Emerson · EC01296</span></li>
+      <li><a href="repuestos/ec03474-valvula-termostatica-danfoss.html">Válvula Termostatica</a> <span class="ix-m">Danfoss · EC03474</span></li>
+      <li><a href="repuestos/ec02841-valvula-tipo-bola-2-1-8-danfoss.html">Válvula tipo bola 2 1/8</a> <span class="ix-m">Danfoss · EC02841</span></li>
+      <li><a href="repuestos/ec03094-visor-1-2-rosca-sanhua.html">Visor 1/2 Rosca</a> <span class="ix-m">Sanhua · EC03094</span></li>
+      <li><a href="repuestos/ec03021-visor-3-8-solar-sanhua.html">Visor 3/8 solar</a> <span class="ix-m">Sanhua · EC03021</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-componentes-electricos" aria-labelledby="h-cat-componentes-electricos">
+    <h3 id="h-cat-componentes-electricos">Componentes Eléctricos <span class="ix-n">(60)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec01185-bornera-12-puntos-terminales-para-cable-14-sin-marca.html">Bornera 12 puntos - terminales para cable #14</a> <span class="ix-m">EC01185</span></li>
+      <li><a href="repuestos/ec00979-breaker-1p-20amp-para-caja-sin-marca.html">Breaker 1P 20AMP para caja</a> <span class="ix-m">EC00979</span></li>
+      <li><a href="repuestos/ec00953-breaker-1p-30-para-caja-ge.html">Breaker 1P 30 para Caja</a> <span class="ix-m">GE · EC00953</span></li>
+      <li><a href="repuestos/ec00989-breaker-2p-2amp-p-riel-ebasee.html">Breaker 2p 2amp p/riel</a> <span class="ix-m">EBASEE · EC00989</span></li>
+      <li><a href="repuestos/ec00980-breaker-2p-2amp-p-riel-esx-1202-7-siemens-sin-marca.html">Breaker 2p 2amp p/riel esx 1202-7 siemens</a> <span class="ix-m">EC00980</span></li>
+      <li><a href="repuestos/ec01072-breaker-2p-40a-siemens.html">Breaker 2P 40A</a> <span class="ix-m">Siemens · EC01072</span></li>
+      <li><a href="repuestos/ec00982-breaker-3p-16-amp-p-riel-siemens.html">Breaker 3P 16 AMP p/riel</a> <span class="ix-m">Siemens · EC00982</span></li>
+      <li><a href="repuestos/ec00984-breaker-3p-25-amp-siemens.html">Breaker 3p 25 amp</a> <span class="ix-m">Siemens · EC00984</span></li>
+      <li><a href="repuestos/ec00952-breaker-3p-32-40-amp-3vt1704-2dc36-0aa0-siemens.html">Breaker 3P 32-40 AMP 3VT1704-2DC36 -0AA0</a> <span class="ix-m">Siemens · EC00952</span></li>
+      <li><a href="repuestos/ec00988-breaker-3p-32amp-p-riel-esx-1332-7-siemens.html">Breaker 3P 32AMP P/ riel ESX 1332 - 7</a> <span class="ix-m">Siemens · EC00988</span></li>
+      <li><a href="repuestos/ec01724-bushin-galvanizado-de-2-1-2-roscable-sin-marca.html">Bushing Galvanizado de 2 1/2 roscable</a> <span class="ix-m">EC01724</span></li>
+      <li><a href="repuestos/ec04041-cable-034g2323-4-pos-26-2-ft-de-longitud-cable-para-ets100-danfoss.html">Cable 034G2323 4 POS, 26.2 ft de longitud, cable, para ETS100/ETS25/ETS50, conector recto hembra M12</a> <span class="ix-m">Danfoss · EC04041</span></li>
+      <li><a href="repuestos/ec03112-alambre-cable-para-sensor-de-flujo-para-trane.html">Cable De Conexión Rápida, En Ángulo Recto, Con Led.</a> <span class="ix-m">Trane · EC03112</span></li>
+      <li><a href="repuestos/ec03650-cable-de-empalme-1-hembra-a-1-macho-de-tablero-trane.html">Cable de Empalme 1 Hembra a 1 Macho de Tablero</a> <span class="ix-m">Trane · EC03650</span></li>
+      <li><a href="repuestos/ec00751-cable-de-empalme-1-hembra-con-plug-12-posicion-trane.html">Cable de empalme 1 hembra con PLUG 12 POSICION</a> <span class="ix-m">Trane · EC00751</span></li>
+      <li><a href="repuestos/ec03033-cable-de-empalme-1-macho-1-hembra-trane.html">Cable de empalme 1 macho 1 hembra</a> <span class="ix-m">Trane · EC03033</span></li>
+      <li><a href="repuestos/ec03649-cable-de-empalme-1-macho-a-1-trane.html">Cable de Empalme 1 Macho a 1 Hembra</a> <span class="ix-m">Trane · EC03649</span></li>
+      <li><a href="repuestos/ec03648-cable-de-empalme-1-macho-a-3-hembra-x-trane.html">Cable de Empalme 1 Macho a 3 Hembra X</a> <span class="ix-m">Trane · EC03648</span></li>
+      <li><a href="repuestos/ec03032-cable-de-empalme-de-1-macho-a-2-hembras-trane.html">Cable de Empalme de 1 macho a 2 hembras</a> <span class="ix-m">Trane · EC03032</span></li>
+      <li><a href="repuestos/ec03638-cable-de-empalme-macho-a-2-hembra-x-100cm-de-largo-trane.html">Cable de empalme macho a 2 hembra x 100cm de largo</a> <span class="ix-m">Trane · EC03638</span></li>
+      <li><a href="repuestos/ec02539-cable-para-motor-de-v-alvula-de-carel.html">Cable para motor de válvula de expansión electrónica serie E2V</a> <span class="ix-m">Carel · EC02539</span></li>
+      <li><a href="repuestos/ec02029-capacitor-de-arranque-145-17mfd-330v-quality.html">Capacitor de Arranque 145-17MFD 330V</a> <span class="ix-m">Quality · EC02029</span></li>
+      <li><a href="repuestos/ec02836-contactor-16a-1n0-nc220v-siemens.html">Contactor 16A 1N0+NC220V</a> <span class="ix-m">Siemens · EC02836</span></li>
+      <li><a href="repuestos/ec00921-contactor-240vac-sin-marca.html">Contactor 240vac</a> <span class="ix-m">EC00921</span></li>
+      <li><a href="repuestos/ec00966-contactor-25a-ino-inc-220v-siemens.html">Contactor 25A INO+INC 220V</a> <span class="ix-m">Siemens · EC00966</span></li>
+      <li><a href="repuestos/ec01427-contactor-7a-1no-220v-siemens.html">Contactor 7A 1NO. 220V</a> <span class="ix-m">Siemens · EC01427</span></li>
+      <li><a href="repuestos/ec02132-contactor-auxiliar-frontal-siemens.html">Contactor auxiliar frontal</a> <span class="ix-m">Siemens · EC02132</span></li>
+      <li><a href="repuestos/ec01276-controldor-de-presion-relequick.html">Controlador de Presión</a> <span class="ix-m">Relequick · EC01276</span></li>
+      <li><a href="repuestos/ec03822-entrada-binaria-del-rele-doble-de-la-tarjeta-de-alto-voltaje-service-first.html">Entrada Binaria del Relé Doble de la Tarjeta de Alto Voltaje</a> <span class="ix-m">SERVICE FIRST · EC03822</span></li>
+      <li><a href="repuestos/ec02278-filtro-danfoss-303-3-8-roscable-danfoss.html">Filtro Danfoss 303 3/8 roscable</a> <span class="ix-m">Danfoss · EC02278</span></li>
+      <li><a href="repuestos/ec00754-fuente-de-alimentacion-entrada-27-vac-salida-24-vdc-trane.html">Fuente de Alimentación, Entrada 27 VAC, Salida 24 VDC</a> <span class="ix-m">Trane · EC00754</span></li>
+      <li><a href="repuestos/ec02380-juego-de-conectores-de-tornillo-desmontables-carel.html">Juego de Conectores de Tornillo Desmontables</a> <span class="ix-m">Carel · EC02380</span></li>
+      <li><a href="repuestos/ec03918-kit-de-borneras-4ces-6-4ces-9-bitzer.html">KIT de Borneras 4CES-6 / 4CES-9, 3-LEAD Mtrs</a> <span class="ix-m">Bitzer · EC03918</span></li>
+      <li><a href="repuestos/ec03484-kit-de-conectores-y-cable-para-controlador-carel.html">Kit de Conectores y Cable para Controlador uChiller</a> <span class="ix-m">Carel · EC03484</span></li>
+      <li><a href="repuestos/ec03920-kit-terminal-bornera-electrica-plt-cplt-c4-6-lead-4c1480-bitzer.html">KIT Terminal Bornera Eléctrica PLT, CPLT, C4, 6 Lead 4C1480..4C2397</a> <span class="ix-m">Bitzer · EC03920</span></li>
+      <li><a href="repuestos/ec03921-kit-terminal-bornera-electrica-cplt-c4-9-bitzer.html">KIT Terminal Bornera Eléctrica, CPLT, C4, 9 Lead 4C1480..4C2397 Compresor CO2</a> <span class="ix-m">Bitzer · EC03921</span></li>
+      <li><a href="repuestos/ec03905-kit-valvula-de-descarga-con-salida-roscable-1-1-8-bitzer.html">KIT Válvula de Descarga con Salida Roscable 1 1/8&quot;</a> <span class="ix-m">Bitzer · EC03905</span></li>
+      <li><a href="repuestos/ec01776-llave-de-paso-roscable-3-4-para-agua-sin-marca.html">Llave de paso roscable 3/4 PARA AGUA</a> <span class="ix-m">EC01776</span></li>
+      <li><a href="repuestos/ec01766-llave-de-paso-tipo-mariposa-1-2-roscable-sin-marca.html">Llave de paso tipo mariposa 1/2 roscable</a> <span class="ix-m">EC01766</span></li>
+      <li><a href="repuestos/ec01772-llave-de-paso-tipo-mariposa-3-8-roscable-sin-marca.html">Llave de paso tipo mariposa 3/8 roscable</a> <span class="ix-m">EC01772</span></li>
+      <li><a href="repuestos/ec02658-logo-12-24rce-plc-siemens.html">Logo 12/24RCE / PLC</a> <span class="ix-m">Siemens · EC02658</span></li>
+      <li><a href="repuestos/ec03031-modulo-cable-adaptador-para-valvula-de-expansion-oem-trane.html">Modulo Cable Adaptador para Válvula de Expansión OEM VAL11997</a> <span class="ix-m">Trane · EC03031</span></li>
+      <li><a href="repuestos/ec02840-motores-ventiladores-de-3-4-hp-1-eje-1-vel-220v-con-emerson.html">Motores ventiladores de 3/4 HP 1 eje 1 vel. 220V con capacitor</a> <span class="ix-m">Emerson · EC02840</span></li>
+      <li><a href="repuestos/ec03719-plug-12-position-conector-para-modulo-posici-trane.html">Placa de Salida de Relés Conector Plug; 12 Position</a> <span class="ix-m">Trane · EC03719</span></li>
+      <li><a href="repuestos/ec01178-protector-de-fase-electronico-220v-3-pte-30-000btu-breakermatick.html">Protector de fase electrónico 220v-3- PTE 30.000BTU</a> <span class="ix-m">Breakermatick · EC01178</span></li>
+      <li><a href="repuestos/ec00730-protector-electronico-para-aires-acondicionados-de-220v-max-breakermatic.html">Protector Electrónico para Aires Acondicionados de 220V MAX 42.000BTU</a> <span class="ix-m">BREAKERMATIC · EC00730</span></li>
+      <li><a href="repuestos/ec02261-rele-con-base-6a-250vac-siemens.html">Relé con base 6A/250VAC</a> <span class="ix-m">Siemens · EC02261</span></li>
+      <li><a href="repuestos/ec01010-rele-de-tiempo-on-delay-1-100h-7pv1518-1aw30-siemens.html">Relé de tiempo on delay 1 100H 7PV1518-1AW30</a> <span class="ix-m">Siemens · EC01010</span></li>
+      <li><a href="repuestos/ec00946-rele-termico-10-13-3f-220v-abb.html">Relé térmico 10-13 3F 220V</a> <span class="ix-m">ABB · EC00946</span></li>
+      <li><a href="repuestos/ec01426-rele-termico-2-2a3-2-a-3ru2116-1dbo-siemens.html">Relé térmico 2.2a3.2 A 3RU2116-1DBO</a> <span class="ix-m">Siemens · EC01426</span></li>
+      <li><a href="repuestos/ec00949-rele-termico-27-32-a-3ru-2126-1-ebo-siemens.html">Relé térmico 27-32 a 3RU 2126-1-EBO</a> <span class="ix-m">Siemens · EC00949</span></li>
+      <li><a href="repuestos/ec00928-rele-termico-27-32a-3ru2126-4eb0-siemens.html">Relé térmico 27-32A 3RU2126 - 4EB0</a> <span class="ix-m">Siemens · EC00928</span></li>
+      <li><a href="repuestos/ec00942-rele-termico-4-5-6-3-amp-3ru2126-1gb0-siemens.html">Relé térmico 4.5 - 6.3 amp 3RU2126-1GB0</a> <span class="ix-m">Siemens · EC00942</span></li>
+      <li><a href="repuestos/ec00943-rele-termico-7-6-10a-3f-220v-abb.html">Relé térmico 7.6 - 10A 3F // 220V</a> <span class="ix-m">ABB · EC00943</span></li>
+      <li><a href="repuestos/ec03826-salida-de-rel-doble-con-conectores-enchufables-trane.html">Tarjeta; salida de relé doble, con conectores enchufables, requiere programación. Placa De Salida De Relé Doble, Con Conectores Enchufables, Requiere Programación</a> <span class="ix-m">Trane · EC03826</span></li>
+      <li><a href="repuestos/ec03913-transductor-de-presi-on-electr-onico-4-carel.html">Transductor de presión electrónico (4 a 20 mA) en acero inoxidable serie D, conexíon hembra SAE de 1/4&quot;con deflector, 7/16&quot;-20 UNF conector PACKARD, 0 a 18, 2 bar (0 a 260 PSI)</a> <span class="ix-m">Carel · EC03913</span></li>
+      <li><a href="repuestos/ec02058-transformador-de-corriente-100-5a-camsco.html">TRansformador de Corriente 100/5A</a> <span class="ix-m">Camsco · EC02058</span></li>
+      <li><a href="repuestos/ec03683-valvula-de-expansion-electronica-sporlan-trane.html">Válvula de expansión electrónica</a> <span class="ix-m">Sporlan / TRANE · EC03683</span></li>
+      <li><a href="repuestos/ec00869-valvula-solenoide-3-8-roscable-4-danfoss-032f8072.html">Válvula Solenoide 3/8 Roscable 4 Danfoss 032F8072</a> <span class="ix-m">Danfoss · EC00869</span></li>
+      <li><a href="repuestos/ec02304-variador-de-frecuencia-230v-siemens.html">Variador de Frecuencia 230V</a> <span class="ix-m">Siemens · EC02304</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-controles-y-electronica" aria-labelledby="h-cat-controles-y-electronica">
+    <h3 id="h-cat-controles-y-electronica">Controles y Electrónica <span class="ix-n">(49)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec01910-cable-para-transductor-de-presion-color-gris-claro-cable-carel.html">Cable para transductor de presión color gris claro, CABLE AWG 3 WIRES L=5M FOR SPKT PACKARD VULCANIZED CONNECTOR IP67</a> <span class="ix-m">Carel · EC01910</span></li>
+      <li><a href="repuestos/ec03994-caja-transparente-para-control-full-gauge-full-gauge.html">Caja transparente para control full gauge</a> <span class="ix-m">Full Gauge · EC03994</span></li>
+      <li><a href="repuestos/ec03436-control-de-flujo-de-agua-1-penn.html">Control de Flujo de Agua 1&quot;</a> <span class="ix-m">PENN · EC03436</span></li>
+      <li><a href="repuestos/ec02842-control-de-flujo-de-liquido-switch-de-flujo-penn.html">Control de flujo de líquido - Switch de flujo</a> <span class="ix-m">PENN · EC02842</span></li>
+      <li><a href="repuestos/ec03856-control-de-temperatura-congelador-tiempo-real-full-gauge.html">Control de temperatura (congelador tiempo real)</a> <span class="ix-m">Full Gauge · EC03856</span></li>
+      <li><a href="repuestos/ec02377-control-de-temperatura-electr-onico-ir33-carel.html">Control de temperatura electrónico IR33</a> <span class="ix-m">Carel · EC02377</span></li>
+      <li><a href="repuestos/ec03708-control-para-sistema-de-congelados-2-sensores-elitech.html">Control para Sistema de Congelados 2 Sensores 3 Salidas</a> <span class="ix-m">Elitech · EC03708</span></li>
+      <li><a href="repuestos/ec01737-controlador-de-temperatura-mpxpro-carel.html">Controlador de Temperatura MPXpro</a> <span class="ix-m">Carel · EC01737</span></li>
+      <li><a href="repuestos/ec02457-controlador-evd-twin-para-2-v-alvulas-carel.html">Controlador EVD TWIN para 2 válvulas de expansión electrónicas CAREL, para gestión de 2 válvulas Carel</a> <span class="ix-m">Carel · EC02457</span></li>
+      <li><a href="repuestos/ec03478-controlador-para-rack-de-compresores-carel.html">Controlador para Rack de Compresores</a> <span class="ix-m">Carel · EC03478</span></li>
+      <li><a href="repuestos/ec02372-controlador-programable-carel-pco5-small-con-pantalla-carel.html">Controlador Programable CAREL pCO5+ SMALL con pantalla PGD1 integrada, USB, FB/BMS No Opto</a> <span class="ix-m">Carel · EC02372</span></li>
+      <li><a href="repuestos/ec03483-controlador-uchiller-process-carel.html">Controlador uChiller Process</a> <span class="ix-m">Carel · EC03483</span></li>
+      <li><a href="repuestos/ec01912-convertidor-para-plantvisor-usb-rs485-con-conector-de-carel.html">Convertidor para PlantVisor USB/RS485 con conector de tornillo de 3 pines.</a> <span class="ix-m">Carel · EC01912</span></li>
+      <li><a href="repuestos/ec03555-display-touch-pantalla-dynaview-dynaview-trane.html">Display Touch pantalla DYNAVIEW</a> <span class="ix-m">Trane · EC03555</span></li>
+      <li><a href="repuestos/ec02770-emeter-medidor-energia-carel.html">EMeter - Medidor energía</a> <span class="ix-m">Carel · EC02770</span></li>
+      <li><a href="repuestos/ec02781-enrutador-wireless-con-fuente-de-alimentaci-on-carel.html">Enrutador Wireless con Fuente de Alimentación CAREL</a> <span class="ix-m">Carel · EC02781</span></li>
+      <li><a href="repuestos/ec02838-interfaz-de-comunicaci-on-rs485-para-ir33-carel.html">Interfaz de Comunicación RS485 para IR33 CAREL</a> <span class="ix-m">Carel · EC02838</span></li>
+      <li><a href="repuestos/ec02645-mastercella-controlador-de-temperatura-carel.html">MasterCella - Controlador de temperatura</a> <span class="ix-m">Carel · EC02645</span></li>
+      <li><a href="repuestos/ec03556-modulo-de-control-de-dynaview-trane.html">Módulo De Control De Dynaview</a> <span class="ix-m">Trane · EC03556</span></li>
+      <li><a href="repuestos/ec03946-modulo-de-proteccion-int-se-b5-110-240v-50-60hz-ul-replaces-bitzer.html">Modulo de Protección INT, SE-B5, 110/240V, 50/60HZ, UL Replaces 347035-01</a> <span class="ix-m">Bitzer · EC03946</span></li>
+      <li><a href="repuestos/ec01735-modulo-ultracap-carel-para-evd-evolution.html">Módulo Ultracap Carel para EVD Evolution</a> <span class="ix-m">Carel · EC01735</span></li>
+      <li><a href="repuestos/ec01909-pantalla-display-para-evd-evolution-idioma-espanol-carel.html">Pantalla DISPLAY para EVD Evolution, idioma español</a> <span class="ix-m">Carel · EC01909</span></li>
+      <li><a href="repuestos/ec02768-pantalla-para-emeter-carel-carel.html">Pantalla para eMETER CAREL</a> <span class="ix-m">Carel · EC02768</span></li>
+      <li><a href="repuestos/ec02974-punto-de-acceso-inal-ambrico-para-sensores-carel.html">Punto de Acceso Inalámbrico para Sensores 12 puntos</a> <span class="ix-m">Carel · EC02974</span></li>
+      <li><a href="repuestos/ec03006-sensor-de-flujo-de-dispersi-on-t-trane.html">Sensor de flujo de dispersión térmica</a> <span class="ix-m">Trane · EC03006</span></li>
+      <li><a href="repuestos/ec02818-sensor-de-temperatura-de-respuesta-rapida-fast-trane.html">Sensor de Temperatura de Respuesta Rapida (fast Response)</a> <span class="ix-m">Trane · EC02818</span></li>
+      <li><a href="repuestos/ec02817-sensor-temperature-sensor-overmolded-programming-required-sensor-trane.html">Sensor de Temperatura Overmolded, Programming Required - Sensor Temp Agua</a> <span class="ix-m">Trane · EC02817</span></li>
+      <li><a href="repuestos/ec03729-sensor-de-temperatura-carrier-trane.html">Sensor de temperatura/termistor</a> <span class="ix-m">Carrier // TRANE · EC03729</span></li>
+      <li><a href="repuestos/ec02783-sistema-de-monitoreo-boss-mini-carel-alimentacion-de-24-vdc.html">Sistema de Monitoreo BOSS-Mini CAREL alimentacion de 24 VDC, WiFi, HDMI, hasta 50 dispositivos</a> <span class="ix-m">Carel · EC02783</span></li>
+      <li><a href="repuestos/ec01739-sonda-de-temperatura-ntc-carel-10-k-25-c-para-control-y.html">Sonda de temperatura NTC Carel, 10 kΩ @25 °C, para control y deshielo en refrigeración y HVAC.</a> <span class="ix-m">Carel · EC01739</span></li>
+      <li><a href="repuestos/ec02775-sonda-de-temperatura-ntc-hasta-105-c-carel.html">Sonda de Temperatura NTC hasta +105°C</a> <span class="ix-m">Carel · EC02775</span></li>
+      <li><a href="repuestos/ec04044-sonda-de-temperatura-ntc-para-alta-temperatura-para-carel.html">Sonda de temperatura NTC para alta temperatura para regulación, para aire, IP55, 0 a 150°C, L = 1, 5 m</a> <span class="ix-m">Carel · EC04044</span></li>
+      <li><a href="repuestos/ec02535-sonda-de-temperatura-sobrecalentamiento-ntc-hf-ip67-carel.html">Sonda de temperatura sobrecalentamiento NTC HF IP67, con correa, -50 a +90 °C</a> <span class="ix-m">Carel · EC02535</span></li>
+      <li><a href="repuestos/ec03598-sonda-sb19-full-gauge.html">Sonda SB19</a> <span class="ix-m">Full Gauge · EC03598</span></li>
+      <li><a href="repuestos/ec01798-sonda-temperatura-sobrecalentamiento-y-termperatura-externa-carel.html">Sonda temperatura sobrecalentamiento y termperatura externa, Sonda de temperatura NTC de lectura rápida para regulación y deshielo, para aire, IP67, -50 a 105°C, L = 6 m, con punta en acero inoxidable Ø 4 mm x 40 mm</a> <span class="ix-m">Carel · EC01798</span></li>
+      <li><a href="repuestos/ec02672-sondas-de-rosca-50-a-105-full-gauge.html">Sondas de Rosca -50° a 105°</a> <span class="ix-m">Full Gauge · EC02672</span></li>
+      <li><a href="repuestos/ec03827-td7-display-trane.html">TD7 Display</a> <span class="ix-m">Trane · EC03827</span></li>
+      <li><a href="repuestos/ec02821-transductor-sensor-de-presion-700psi-coneccion-1-trane.html">Transductor / Sensor de presión 700PSI CONEXIÓN 1/4 FLARE HEMBRA UNF (repuesto chiller)</a> <span class="ix-m">Trane · EC02821</span></li>
+      <li><a href="repuestos/ec02820-transductor-sensor-de-presion-nptf-700psia-coneccion-trane-servicefirst-oem.html">Transductor / Sensor de presión NPTF 700PSIA CONEXIÓN 0.25-18 (REPUESTO CHILLER)</a> <span class="ix-m">(TRANE) SERVICEFIRST OEM · EC02820</span></li>
+      <li><a href="repuestos/ec03823-transductor-de-presion-0-17-3-barg-0-250-psig-salida-0-5-v-carel.html">Transductor de Presión 0–17, 3 barg (0–250 PSIG), Salida 0–5 V – Para Succión</a> <span class="ix-m">Carel · EC03823</span></li>
+      <li><a href="repuestos/ec03103-transductor-de-presion-0-435-psig-carel.html">Transductor de Presión 0–435 PSIG</a> <span class="ix-m">Carel · EC03103</span></li>
+      <li><a href="repuestos/ec02373-transductor-de-presion-0-650-psig-carel.html">Transductor de Presión 0...650 PSIG</a> <span class="ix-m">Carel · EC02373</span></li>
+      <li><a href="repuestos/ec02315-transductor-de-presion-para-reutilizar-sentronic-bitzer.html">Transductor de presión para reutilizar Sentronic)</a> <span class="ix-m">Bitzer · EC02315</span></li>
+      <li><a href="repuestos/ec04037-transductor-de-presion-ratiometrico-0-a-5-v-serie-p-carel.html">Transductor de presión ratiométrico (0 a 5 V) serie P, conexión hembra SAE de 1/4&quot; con deflector, 7/16&quot;-20 UNF conector PACKARD, 0 a 45 bar (0 a 650 PSI)</a> <span class="ix-m">Carel · EC04037</span></li>
+      <li><a href="repuestos/ec01799-transductor-de-presion-rango-1-9-3-barg-15-135-psig-salida-carel.html">Transductor de presión, rango -1…9, 3 barg (-15…135 psig), salida 0…5 V, para presión de succión</a> <span class="ix-m">Carel · EC01799</span></li>
+      <li><a href="repuestos/ec02371-transductor-de-presi-on-rango-0-a-carel.html">Transductor de presión, rango 0 a 500 PSI</a> <span class="ix-m">Carel · EC02371</span></li>
+      <li><a href="repuestos/ec04005-transductor-presion-0-5-3-5v-0-sanhua.html">Transductor presión 0, 5 - 3, 5V / 0 - 20 bar</a> <span class="ix-m">Sanhua · EC04005</span></li>
+      <li><a href="repuestos/ec02782-transformador-de-alimentacion-230-12-vac-3-va-para-antena-carel.html">Transformador de Alimentación 230/12 VAC 3 VA para Antena</a> <span class="ix-m">Carel · EC02782</span></li>
+      <li><a href="repuestos/ec01905-transformador-de-alimentacion-230-24-vac-35-va-carel.html">Transformador de Alimentación 230/24 VAC, 35 VA</a> <span class="ix-m">Carel · EC01905</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-refrigerantes-y-lubricantes" aria-labelledby="h-cat-refrigerantes-y-lubricantes">
+    <h3 id="h-cat-refrigerantes-y-lubricantes">Refrigerantes y Lubricantes <span class="ix-n">(42)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec01688-aceite-bitzer-poe85k.html">Aceite Bitzer POE85K</a> <span class="ix-m">Bitzer · EC01688</span></li>
+      <li><a href="repuestos/ec00752-aceite-oil00048-iso-68-trane.html">Aceite OIL00048, ISO 68</a> <span class="ix-m">Trane · EC00752</span></li>
+      <li><a href="repuestos/ec01986-aceite-para-bomba-de-vacio-bva.html">Aceite para bomba de vacio</a> <span class="ix-m">BVA · EC01986</span></li>
+      <li><a href="repuestos/ec03480-aceite-poe-32-bva.html">Aceite POE 32</a> <span class="ix-m">BVA · EC03480</span></li>
+      <li><a href="repuestos/ec03580-aceite-poliolester-rpo-32-supercool.html">Aceite Poliolester RPO-32</a> <span class="ix-m">SUPERCOOL · EC03580</span></li>
+      <li><a href="repuestos/ec00312-aceite-polyolester-refrigerante-oil-32-bitzer.html">Aceite Polyolester Refrigerante OIL 32</a> <span class="ix-m">Bitzer · EC00312</span></li>
+      <li><a href="repuestos/ec00799-aceite-sintetico-iso-32-1-gl-bva-poe-32g-sin-marca.html">Aceite Sintetico ISO-32 1 GL BVA POE-32G</a> <span class="ix-m">EC00799</span></li>
+      <li><a href="repuestos/ec03730-aceite-sintetico-poe-68-xaerus.html">Aceite Sintetico POE 68</a> <span class="ix-m">Xaerus · EC03730</span></li>
+      <li><a href="repuestos/ec01674-aceite-tornillo-bse170-10-lts-915115-05-793-1170-34-x-gl-bitzer.html">Aceite Tornillo - BSE170 10 LTS 915115-05 (793-1170-34 X Gl )</a> <span class="ix-m">Bitzer · EC01674</span></li>
+      <li><a href="repuestos/ec00753-aceite-trane-oil-00080-rl32h-poe.html">Aceite Trane OIL 00080 RL32H, POE</a> <span class="ix-m">Trane · EC00753</span></li>
+      <li><a href="repuestos/ec04069-aceite-trane-oil-00315-poe.html">Aceite Trane OIL 00315 POE</a> <span class="ix-m">Trane · EC04069</span></li>
+      <li><a href="repuestos/ec03949-anillo-para-valvula-de-aceite-o-ring-bitzer.html">Anillo para Válvula de Aceite O-RING, ID74 X 2</a> <span class="ix-m">Bitzer · EC03949</span></li>
+      <li><a href="repuestos/ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.html">Anillo salpicador de aceite RING, OIL, SPLASH, C2, 2EC..2CC</a> <span class="ix-m">Bitzer · EC03917</span></li>
+      <li><a href="repuestos/ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.html">Anillo salpicador de aceite RING, OIL, SPLASH, C3</a> <span class="ix-m">Bitzer · EC03916</span></li>
+      <li><a href="repuestos/ec01651-cilindro-gas-refigerante-r22-refrigerant.html">Cilindro gas refigerante R22</a> <span class="ix-m">EC01651</span></li>
+      <li><a href="repuestos/ec01420-control-de-nivel-de-aceite-awa-bitzer.html">Control de nivel de aceite // AWA</a> <span class="ix-m">Bitzer · EC01420</span></li>
+      <li><a href="repuestos/ec00275-control-nivel-de-aceite-bitzer.html">Control Nivel de Aceite</a> <span class="ix-m">Bitzer · EC00275</span></li>
+      <li><a href="repuestos/ec01470-control-nivel-de-aceite-bitzer.html">Control Nivel de Aceite</a> <span class="ix-m">Bitzer · EC01470</span></li>
+      <li><a href="repuestos/ec02831-control-nivel-de-aceite-52s581p071-tracx-oil-bitzer.html">Control Nivel de aceite 52S581P071 - - Tracx Oil</a> <span class="ix-m">Bitzer · EC02831</span></li>
+      <li><a href="repuestos/ec02629-filltro-de-aceite-bitzer.html">Filltro de Aceite</a> <span class="ix-m">Bitzer · EC02629</span></li>
+      <li><a href="repuestos/ec00747-filtro-de-aceite-de-compresor-trane.html">Filtro de Aceite de Compresor</a> <span class="ix-m">Trane · EC00747</span></li>
+      <li><a href="repuestos/ec03857-gas-refrigerante-r-507-izetrom.html">GAS Refrigerante R 507</a> <span class="ix-m">IZETROM · EC03857</span></li>
+      <li><a href="repuestos/ec02072-interruptor-proteccion-presion-diferencial-de-aceite-delta-bitzer.html">Interruptor Protección/Presión diferencial de aceite Delta P-II dual 120V/230V</a> <span class="ix-m">Bitzer · EC02072</span></li>
+      <li><a href="repuestos/ec02318-kit-bomba-de-aceite-bitzer.html">KIT Bomba de Aceite</a> <span class="ix-m">Bitzer · EC02318</span></li>
+      <li><a href="repuestos/ec02077-kit-bomba-de-aceite-6ge-bitzer.html">KIT Bomba de aceite 6GE</a> <span class="ix-m">Bitzer · EC02077</span></li>
+      <li><a href="repuestos/ec03546-kit-de-analisis-de-aceite-trane.html">Kit de analisis de aceite</a> <span class="ix-m">Trane · EC03546</span></li>
+      <li><a href="repuestos/ec04002-presostato-de-aceite-90-seg-danfoss.html">Presostato de aceite 90 seg</a> <span class="ix-m">Danfoss · EC04002</span></li>
+      <li><a href="repuestos/ec03755-refrigerante-508-b-9-07-kilos-genetron.html">Refrigerante 508 B 9, 07 Kilos</a> <span class="ix-m">GENETRON · EC03755</span></li>
+      <li><a href="repuestos/ec03467-refrigerante-r507-global.html">Refrigerante R507</a> <span class="ix-m">GLOBAL · EC03467</span></li>
+      <li><a href="repuestos/ec03973-sensor-de-aceite-c3-c4s-olc-k1-bitzer.html">Sensor de Aceite C3/C4S, OLC-K1, 115V, 42 BAR, M20 FOR C3/C4 Slinger Types</a> <span class="ix-m">Bitzer · EC03973</span></li>
+      <li><a href="repuestos/ec02647-sistema-de-gestion-de-aceite-emerson.html">Sistema de gestión de aceite</a> <span class="ix-m">Emerson · EC02647</span></li>
+      <li><a href="repuestos/ec03976-tanque-de-gas-refrigerante-407c-izetrom.html">Tanque de GAS Refrigerante 407C</a> <span class="ix-m">IZETROM · EC03976</span></li>
+      <li><a href="repuestos/ec03670-tanque-de-gas-refrigerante-r-507-gas-cool.html">Tanque de GAS Refrigerante R-507</a> <span class="ix-m">GAS COOL · EC03670</span></li>
+      <li><a href="repuestos/ec03771-tanque-de-gas-refrigerante-r-507-gascool.html">Tanque de GAS Refrigerante R-507</a> <span class="ix-m">GASCOOL · EC03771</span></li>
+      <li><a href="repuestos/ec03847-tanque-de-gas-refrigerante-r134a-iceloong.html">Tanque de GAS Refrigerante R134A</a> <span class="ix-m">ICELOONG · EC03847</span></li>
+      <li><a href="repuestos/ec02381-tanque-gas-refrigerante-410a.html">Tanque Gas Refrigerante 410A</a> <span class="ix-m">EC02381</span></li>
+      <li><a href="repuestos/ec02449-tanque-gas-refrigerante-r22-de-30-lbs.html">Tanque Gas Refrigerante R22 DE 30 LBS</a> <span class="ix-m">EC02449</span></li>
+      <li><a href="repuestos/ec01539-tanque-gas-refrigerante-r22-de-50lb-genetron-refrigerant.html">Tanque Gas refrigerante R22 de 50Lb</a> <span class="ix-m">GENETRON/ REFRIGERANT · EC01539</span></li>
+      <li><a href="repuestos/ec00793-tanque-gas-refrigerante-r404-de-24lb-sin-marca.html">Tanque Gas Refrigerante R404 de 24Lb</a> <span class="ix-m">EC00793</span></li>
+      <li><a href="repuestos/ec02694-tanque-gas-refrigerante-r407c-icelong.html">Tanque Gas Refrigerante R407C</a> <span class="ix-m">ICELONG · EC02694</span></li>
+      <li><a href="repuestos/ec01938-tanque-gas-refrigerante-r422-d-dupont.html">Tanque Gas Refrigerante R422 D</a> <span class="ix-m">DuPont · EC01938</span></li>
+      <li><a href="repuestos/ec02089-tanque-gas-refrigerante-r507-de-25lb.html">Tanque Gas Refrigerante R507 de 25Lb</a> <span class="ix-m">EC02089</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-tuberia-y-conexiones" aria-labelledby="h-cat-tuberia-y-conexiones">
+    <h3 id="h-cat-tuberia-y-conexiones">Tubería y Conexiones <span class="ix-n">(29)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec03148-alambre-cable-para-unidades-rtac-desconexion-rapida-trane.html">Alambre/cable para unidades RTAC Desconexión Rápida</a> <span class="ix-m">Trane · EC03148</span></li>
+      <li><a href="repuestos/ec00720-filtro-secador-tuerca-3-8-163-danfos.html">Filtro secador tuerca 3/8 163</a> <span class="ix-m">Danfoss · EC00720</span></li>
+      <li><a href="repuestos/ec00722-filtro-secador-tuerca-tamiz-molecular-1-2-x-1-2-2-1-2-ton-appliparts.html">Filtro Secador Tuerca Tamiz Molecular 1/2” X 1/2&quot; 2-1/2 TON Soldable</a> <span class="ix-m">APPLIPARTS · EC00722</span></li>
+      <li><a href="repuestos/ec01622-neplo-galvanizado-de-1-1-2-x-20ml-roscable-sin-marca.html">Niple Galvanizado de 1 1/2 X 20ML, Roscable</a> <span class="ix-m">EC01622</span></li>
+      <li><a href="repuestos/ec00803-tuberia-cobre-1-2-flexible.html">Tubería cobre 1/2 flexible</a> <span class="ix-m">EC00803</span></li>
+      <li><a href="repuestos/ec00808-tuberia-cobre-flexible-5-8-metro.html">Tubería cobre FLEXIBLE 5/8 metro</a> <span class="ix-m">EC00808</span></li>
+      <li><a href="repuestos/ec01290-tuberia-cobre-rigido-7-8-sin-marca.html">Tubería cobre rigido 7/8</a> <span class="ix-m">EC01290</span></li>
+      <li><a href="repuestos/ec02917-tuberia-de-1-2-rigido-sin-marca.html">Tubería de 1/2 rígido</a> <span class="ix-m">EC02917</span></li>
+      <li><a href="repuestos/ec02878-tuberia-de-cobre-1-1-4-sin-marca.html">Tubería de cobre 1 1/4</a> <span class="ix-m">EC02878</span></li>
+      <li><a href="repuestos/ec03466-tuberia-de-cobre-1-sin-marca.html">Tubería de cobre 1&quot;</a> <span class="ix-m">EC03466</span></li>
+      <li><a href="repuestos/ec02879-tuberia-de-cobre-2-1-2.html">Tubería de cobre 2 1/2</a> <span class="ix-m">EC02879</span></li>
+      <li><a href="repuestos/ec02442-tuberia-de-cobre-2-1-8-sin-marca.html">Tubería de cobre 2 1/8</a> <span class="ix-m">EC02442</span></li>
+      <li><a href="repuestos/ec00876-tuberia-de-cobre-2-5-8-producto.html">Tubería de cobre 2 5/8</a> <span class="ix-m">EC00876</span></li>
+      <li><a href="repuestos/ec01449-tuberia-de-cobre-rigida-1-1-8-sin-marca.html">Tubería de cobre RIGIDA 1 1/8</a> <span class="ix-m">EC01449</span></li>
+      <li><a href="repuestos/ec01410-tuberia-de-cobre-rigida-1-3-8-sin-marca.html">Tubería de Cobre RIGIDA 1 3/8</a> <span class="ix-m">EC01410</span></li>
+      <li><a href="repuestos/ec01722-tuberia-de-cobre-rigida-5-8-sin-marca.html">Tubería de cobre rigida 5/8</a> <span class="ix-m">EC01722</span></li>
+      <li><a href="repuestos/ec03165-tuberia-flexible-7-8-metro-servicat.html">Tubería flexible 7/8 [metro]</a> <span class="ix-m">SERVICAT · EC03165</span></li>
+      <li><a href="repuestos/ec00904-tuberia-flexible-7-8-metro-megafrio.html">Tubería flexible 7/8 [metro]</a> <span class="ix-m">MEGAFRIO · EC00904</span></li>
+      <li><a href="repuestos/ec00805-tuberia-flexible-cobre-1-4.html">Tubería FLEXIBLE cobre 1/4</a> <span class="ix-m">EC00805</span></li>
+      <li><a href="repuestos/ec00806-tuberia-flexible-cobre-3-8-metro.html">Tubería FLEXIBLE cobre 3/8 metro</a> <span class="ix-m">EC00806</span></li>
+      <li><a href="repuestos/ec03500-tuberia-pvcp-blanca-1-sin-marca.html">Tubería PVCP Blanca 1&quot;</a> <span class="ix-m">EC03500</span></li>
+      <li><a href="repuestos/ec00177-tuberia-rigida-1-5-8.html">Tubería rigida 1 5/8</a> <span class="ix-m">EC00177</span></li>
+      <li><a href="repuestos/ec02877-tuberia-rigida-de-cobre-2-sin-marca.html">Tubería RIGIDA de cobre 2&quot;</a> <span class="ix-m">EC02877</span></li>
+      <li><a href="repuestos/ec02443-tuberia-rigida-de-cobre-3-sin-marca.html">Tubería rigida de cobre 3¨</a> <span class="ix-m">EC02443</span></li>
+      <li><a href="repuestos/ec02880-tuberia-rigida-de-cobre-4-sin-marca.html">Tubería RIGIDA de cobre 4¨</a> <span class="ix-m">EC02880</span></li>
+      <li><a href="repuestos/ec00863-valvula-de-expansion-tuerca-r-22-danfoss.html">Válvula de expansión tuerca R-22</a> <span class="ix-m">Danfoss · EC00863</span></li>
+      <li><a href="repuestos/ec01270-valvula-de-expansion-tuerca-r-22-danfoss.html">Válvula de expansión tuerca R-22</a> <span class="ix-m">Danfoss · EC01270</span></li>
+      <li><a href="repuestos/ec00866-valvula-pincha-para-nevera-tuberia-pequena-quality.html">Válvula pincha para nevera, tubería pequeña</a> <span class="ix-m">quality · EC00866</span></li>
+      <li><a href="repuestos/ec00847-visor-de-liquido-tuerca-3-8-danfoss.html">Visor de Líquido Tuerca 3/8”</a> <span class="ix-m">Danfoss · EC00847</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-controles-full-gauge" aria-labelledby="h-cat-controles-full-gauge">
+    <h3 id="h-cat-controles-full-gauge">Controles Full Gauge <span class="ix-n">(27)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec00780-caja-para-control-de-temp-full-gauge.html">Caja para control de temp. full gauge</a> <span class="ix-m">Full Gauge · EC00780</span></li>
+      <li><a href="repuestos/ec01119-control-de-presion-pct-100ri-04-full-gauge.html">Control de presión PCT 100ri / 04</a> <span class="ix-m">Full Gauge · EC01119</span></li>
+      <li><a href="repuestos/ec03634-control-de-presion-pct-410e-plus-full-gauge.html">Control de presión PCT-410E plus</a> <span class="ix-m">Full Gauge · EC03634</span></li>
+      <li><a href="repuestos/ec02791-control-de-temperatura-congelador-tiempo-real-fullgauge.html">Control de temperatura (congelador tiempo real)</a> <span class="ix-m">Full Gauge · EC02791</span></li>
+      <li><a href="repuestos/ec03990-control-digital-mt-543e-log-03-04-full-gauge.html">Control digital MT-543E Log /03 /04</a> <span class="ix-m">Full Gauge · EC03990</span></li>
+      <li><a href="repuestos/ec00768-control-temp-humedad-c-so-mt-530-super-03-full-gauge.html">Control Temp. Humedad c/so MT-530 Super /03</a> <span class="ix-m">Full Gauge · EC00768</span></li>
+      <li><a href="repuestos/ec03554-control-transmisor-90-264vac-full-gauge.html">Control transmisor 90-264Vac</a> <span class="ix-m">Full Gauge · EC03554</span></li>
+      <li><a href="repuestos/ec02113-controlador-congelador-tc-900-elog-full-gauge.html">Controlador Congelador TC-900 Elog</a> <span class="ix-m">Full Gauge · EC02113</span></li>
+      <li><a href="repuestos/ec01472-controlador-tc-900e-power-07-115-o-230vac-full-gauge.html">Controlador TC-900E-Power/07 115 o 230VAC</a> <span class="ix-m">Full Gauge · EC01472</span></li>
+      <li><a href="repuestos/ec03024-controlador-temperatura-precision-plus-02-90-264vac-full-gauge.html">Controlador Temperatura Precision plus/02 90-264Vac</a> <span class="ix-m">Full Gauge · EC03024</span></li>
+      <li><a href="repuestos/ec00769-convertidor-de-datos-controlador-computadora-full-gauge.html">Convertidor de datos controlador/computadora</a> <span class="ix-m">Full Gauge · EC00769</span></li>
+      <li><a href="repuestos/ec01281-convertidor-tcp-485-full-gauge.html">Convertidor TCP-485</a> <span class="ix-m">Full Gauge · EC01281</span></li>
+      <li><a href="repuestos/ec02118-gabinete-de-sobrepor-full-gauge.html">Gabinete de sobrepor</a> <span class="ix-m">Full Gauge · EC02118</span></li>
+      <li><a href="repuestos/ec02260-mt-512e-2hp-13-controlador-de-refrigeracion-110v-220v-1-full-gauge.html">MT-512E 2HP/13, Controlador de refrigeración 110V/220V (1 sonda)</a> <span class="ix-m">Full Gauge · EC02260</span></li>
+      <li><a href="repuestos/ec01657-mt-530e-super-05-115or230vac-full-gauge.html">MT-530E Super/05 115or230Vac</a> <span class="ix-m">Full Gauge · EC01657</span></li>
+      <li><a href="repuestos/ec00731-protector-monitor-de-voltaje-fullgauge-phase-log-full-gauge.html">Protector Monitor de voltaje Fullgauge Phase Log.</a> <span class="ix-m">Full Gauge · EC00731</span></li>
+      <li><a href="repuestos/ec00740-sensor-transductor-de-presion-0-500psi-4-a-20a-full-gauge.html">Sensor transductor de presión 0 - 500PSI / 4 A 20A</a> <span class="ix-m">Full Gauge · EC00740</span></li>
+      <li><a href="repuestos/ec01633-sonda-de-penetracion-sb32-full-gauge.html">Sonda de penetración SB32</a> <span class="ix-m">Full Gauge · EC01633</span></li>
+      <li><a href="repuestos/ec00954-sonda-de-temperatura-full-gauge.html">Sonda de Temperatura</a> <span class="ix-m">Full Gauge · EC00954</span></li>
+      <li><a href="repuestos/ec01849-sonda-de-temperatura-sonda-sb41-full-gauge.html">Sonda de temperatura - Sonda SB41</a> <span class="ix-m">Full Gauge · EC01849</span></li>
+      <li><a href="repuestos/ec01920-sonda-de-temperatura-color-ploma-2-5m-full-gauge.html">Sonda de Temperatura color ploma(2, 5m)</a> <span class="ix-m">Full Gauge · EC01920</span></li>
+      <li><a href="repuestos/ec00775-sonda-de-temperatura-sb70-2-5m-full-gauge.html">Sonda de temperatura SB70 2.5M</a> <span class="ix-m">Full Gauge · EC00775</span></li>
+      <li><a href="repuestos/ec02766-sonda-de-temperatura-y-humedad-full-gauge.html">Sonda de temperatura Y humedad</a> <span class="ix-m">Full Gauge · EC02766</span></li>
+      <li><a href="repuestos/ec01528-sonda-sensor-sb69-500a-de-0-a-500-psi-full-gauge.html">Sonda/sensor SB69-500A de 0 a 500 PSI</a> <span class="ix-m">Full Gauge · EC01528</span></li>
+      <li><a href="repuestos/ec03473-sonda-transductor-sensor-sb69-200v-full-gauge.html">Sonda/transductor Sensor SB69-200V</a> <span class="ix-m">Full Gauge · EC03473</span></li>
+      <li><a href="repuestos/ec01561-sonda-transductor-sensor-sb69-500v-full-gauge.html">Sonda/transductor Sensor SB69-500V</a> <span class="ix-m">Full Gauge · EC01561</span></li>
+      <li><a href="repuestos/ec00777-termometro-digital-1-sonda-50c-105c-115-o-230vac-full-gauge.html">Termómetro digital 1 sonda -50c +105c 115 o 230vac</a> <span class="ix-m">Full Gauge · EC00777</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-chiller-cgam" aria-labelledby="h-cat-chiller-cgam">
+    <h3 id="h-cat-chiller-cgam">Chiller CGAM <span class="ix-n">(19)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ch-cgam100.html">Chiller Trane CGAM100</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam110.html">Chiller Trane CGAM110</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam120.html">Chiller Trane CGAM120</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam140.html">Chiller Trane CGAM140</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam150.html">Chiller Trane CGAM150</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam160.html">Chiller Trane CGAM160</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam170.html">Chiller Trane CGAM170</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam20.html">Chiller Trane CGAM20</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam23.html">Chiller Trane CGAM23</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam26.html">Chiller Trane CGAM26</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam30.html">Chiller Trane CGAM30</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam35.html">Chiller Trane CGAM35</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam39.html">Chiller Trane CGAM39</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam45.html">Chiller Trane CGAM45</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam50.html">Chiller Trane CGAM50</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam60.html">Chiller Trane CGAM60</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam70.html">Chiller Trane CGAM70</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam80.html">Chiller Trane CGAM80</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-cgam90.html">Chiller Trane CGAM90</a> <span class="ix-m">Trane</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-intercambiadores-swep" aria-labelledby="h-cat-intercambiadores-swep">
+    <h3 id="h-cat-intercambiadores-swep">Intercambiadores SWEP <span class="ix-n">(15)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec03831-intercambiador-de-40tn-swep.html">Intercambiador de 40TN</a> <span class="ix-m">SWEP · EC03831</span></li>
+      <li><a href="repuestos/ec00243-intercambiador-de-calor-10-tn-swep.html">Intercambiador de Calor 10 TN</a> <span class="ix-m">SWEP · EC00243</span></li>
+      <li><a href="repuestos/ec01663-intercambiador-de-calor-10ton-swep.html">Intercambiador de Calor 10TON</a> <span class="ix-m">SWEP · EC01663</span></li>
+      <li><a href="repuestos/ec04073-intercambiador-de-calor-10ton-swep.html">Intercambiador de Calor 10TON</a> <span class="ix-m">SWEP · EC04073</span></li>
+      <li><a href="repuestos/ec01144-intercambiador-de-calor-15ton-swep.html">Intercambiador de Calor 15TON</a> <span class="ix-m">SWEP · EC01144</span></li>
+      <li><a href="repuestos/ec02342-intercambiador-de-calor-15ton-swep.html">Intercambiador de Calor 15TON</a> <span class="ix-m">SWEP · EC02342</span></li>
+      <li><a href="repuestos/ec03636-intercambiador-de-calor-15ton-swep.html">Intercambiador de Calor 15TON</a> <span class="ix-m">SWEP · EC03636</span></li>
+      <li><a href="repuestos/ec02343-intercambiador-de-calor-20ton-swep.html">Intercambiador de Calor 20TON</a> <span class="ix-m">SWEP · EC02343</span></li>
+      <li><a href="repuestos/ec02339-intercambiador-de-calor-2ton-swep.html">Intercambiador de Calor 2TON</a> <span class="ix-m">SWEP · EC02339</span></li>
+      <li><a href="repuestos/ec04072-intercambiador-de-calor-2ton-swep.html">Intercambiador de Calor 2TON</a> <span class="ix-m">SWEP · EC04072</span></li>
+      <li><a href="repuestos/ec03200-intercambiador-de-calor-30ton-swep.html">Intercambiador de Calor 30TON</a> <span class="ix-m">SWEP · EC03200</span></li>
+      <li><a href="repuestos/ec02341-intercambiador-de-calor-7-5ton-swep.html">Intercambiador de Calor 7.5TON</a> <span class="ix-m">SWEP · EC02341</span></li>
+      <li><a href="repuestos/ec03159-intercambiador-de-calor-7-5ton-swep.html">Intercambiador de Calor 7.5TON</a> <span class="ix-m">SWEP · EC03159</span></li>
+      <li><a href="repuestos/ec04071-intercambiador-de-calor-7-5ton-swep.html">Intercambiador de Calor 7.5TON</a> <span class="ix-m">SWEP · EC04071</span></li>
+      <li><a href="repuestos/ec01668-intercambiador-de-calor-desarmable-con-juntas-swep.html">Intercambiador de Calor Desarmable (con Juntas)</a> <span class="ix-m">SWEP · EC01668</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-valvulas-carel" aria-labelledby="h-cat-valvulas-carel">
+    <h3 id="h-cat-valvulas-carel">Válvulas CAREL <span class="ix-n">(14)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec03084-bobina-de-repuesto-para-valvula-e7v-carel.html">Bobina de repuesto para válvula E7V</a> <span class="ix-m">Carel · EC03084</span></li>
+      <li><a href="repuestos/ec00095-bornera-para-valvulas-electronicas-carel.html">Bornera para válvulas electrónicas</a> <span class="ix-m">Carel · EC00095</span></li>
+      <li><a href="repuestos/ec01362-cable-de-conexion-para-valvula-de-presion-serie-spkc-color-carel.html">Cable de conexión para válvula de presión [serie SPKC] COLOR GRIS</a> <span class="ix-m">Carel · EC01362</span></li>
+      <li><a href="repuestos/ec03698-controlador-evd-para-valvulas-de-expansion-electronica-carel.html">Controlador EVD para Válvulas de Expansión Electrónica Universal</a> <span class="ix-m">Carel · EC03698</span></li>
+      <li><a href="repuestos/ec01906-controlador-driver-evd-para-valvula-electronica-de-carel.html">Controlador/Driver EVD para válvula electrónica de expansión CAREL</a> <span class="ix-m">Carel · EC01906</span></li>
+      <li><a href="repuestos/ec02537-e2v-repuesto-bobina-para-valvula-de-expansion-electronica-carel.html">E2V - Repuesto (bobina) para válvula de expansión electrónica</a> <span class="ix-m">Carel · EC02537</span></li>
+      <li><a href="repuestos/ec02973-e2v11-valvula-de-expansion-electronica-carel.html">E2V11 Válvula de expansión electrónica</a> <span class="ix-m">Carel · EC02973</span></li>
+      <li><a href="repuestos/ec02972-e2v14-valvula-de-expansion-electronica-carel.html">E2V14 Válvula de expansión electrónica</a> <span class="ix-m">Carel · EC02972</span></li>
+      <li><a href="repuestos/ec02971-e2v18-valvula-de-expansion-electronica-carel.html">E2V18 Válvula de expansión electrónica</a> <span class="ix-m">Carel · EC02971</span></li>
+      <li><a href="repuestos/ec02534-e2v35z-valvula-de-expansion-electronica-conexiones-5-8-odf-carel.html">E2V35Z - Válvula de expansión electrónica, conexiones 5/8&quot; ODF, con mirilla</a> <span class="ix-m">Carel · EC02534</span></li>
+      <li><a href="repuestos/ec01908-e3v45-valvula-de-expansion-electronica-carel.html">E3V45 Válvula de expansión electrónica Carel</a> <span class="ix-m">Carel · EC01908</span></li>
+      <li><a href="repuestos/ec02078-e4v95-valvula-de-expansion-electronica-30-a-70-tr-con-carel.html">E4V95 Válvula de expansión electrónica 30 a 70 TR con mirilla</a> <span class="ix-m">Carel · EC02078</span></li>
+      <li><a href="repuestos/ec02378-modulo-de-expansion-de-entradas-salidas-para-controlador-carel.html">Módulo de expansión de entradas/salidas para controlador programable</a> <span class="ix-m">Carel · EC02378</span></li>
+      <li><a href="repuestos/ec01736-pantalla-para-controlador-carel-mpx-pro-y-valvula-de.html">Pantalla para Controlador CAREL MPX PRO</a> <span class="ix-m">Carel · EC01736</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-chiller-rtac" aria-labelledby="h-cat-chiller-rtac">
+    <h3 id="h-cat-chiller-rtac">Chiller RTAC <span class="ix-n">(13)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ch-rtac140.html">Chiller Trane RTAC140</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac155.html">Chiller Trane RTAC155</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac170.html">Chiller Trane RTAC170</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac185.html">Chiller Trane RTAC185</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac200.html">Chiller Trane RTAC200</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac225.html">Chiller Trane RTAC225</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac250.html">Chiller Trane RTAC250</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac275.html">Chiller Trane RTAC275</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac300.html">Chiller Trane RTAC300</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac350.html">Chiller Trane RTAC350</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac400.html">Chiller Trane RTAC400</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac450.html">Chiller Trane RTAC450</a> <span class="ix-m">Trane</span></li>
+      <li><a href="repuestos/ch-rtac500.html">Chiller Trane RTAC500</a> <span class="ix-m">Trane</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-sensores" aria-labelledby="h-cat-sensores">
+    <h3 id="h-cat-sensores">Sensores <span class="ix-n">(11)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec00699-sensor-de-alta-temperatura-24-vdc-20ma-max-trane.html">Sensor de Alta Temperatura 24 VDC @ 20MA MAX</a> <span class="ix-m">Trane · EC00699</span></li>
+      <li><a href="repuestos/ec03573-sensor-de-nivel-de-liquido-trane.html">Sensor de Nivel de Líquido</a> <span class="ix-m">Trane · EC03573</span></li>
+      <li><a href="repuestos/ec03833-sensor-de-nivel-de-liquido-de-refrigerante-trane.html">Sensor de Nivel de Líquido de Refrigerante</a> <span class="ix-m">Trane · EC03833</span></li>
+      <li><a href="repuestos/ec00347-sensor-de-temperatura-con-cable-sonda-termistor-trane.html">Sensor de Temperatura con Cable Sonda Termistor</a> <span class="ix-m">Trane · EC00347</span></li>
+      <li><a href="repuestos/ec02071-sensor-optico-de-nivel-aceite-monitor-de-nivel-de-aceite-bitzer.html">Sensor optico de nivel aceite / MONITOR DE NIVEL DE ACEITE</a> <span class="ix-m">Bitzer · EC02071</span></li>
+      <li><a href="repuestos/ec03975-sensor-2-piece-optical-sensor-assembly-24-vdc-3-66-meter-12-trane.html">Sensor; 2 Piece Optical Sensor Assembly 24 VDC (3.66 Meter) (12 FT) Cable</a> <span class="ix-m">Trane · EC03975</span></li>
+      <li><a href="repuestos/ec01146-sonda-de-presion-open-p-350psi-close-p-250psi-quality.html">Sonda de presión open p 350PSI close p 250PSI</a> <span class="ix-m">Quality · EC01146</span></li>
+      <li><a href="repuestos/ec02326-sonda-de-temperatura-negra-con-punta-metalica-danfoss.html">Sonda de temperatura negra con punta metalica</a> <span class="ix-m">Danfoss · EC02326</span></li>
+      <li><a href="repuestos/ec03035-sonda-sensor-temperatura-ntc.html">Sonda sensor temperatura</a> <span class="ix-m">NTC · EC03035</span></li>
+      <li><a href="repuestos/ec01762-sonda-tipo-pt1000-danfoss.html">Sonda tipo PT1000</a> <span class="ix-m">Danfoss · EC01762</span></li>
+      <li><a href="repuestos/ec01343-termostato-mecanico-kp61-danfoss.html">Termostato mecánico KP61</a> <span class="ix-m">Danfoss · EC01343</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-valvulas-sanhua" aria-labelledby="h-cat-valvulas-sanhua">
+    <h3 id="h-cat-valvulas-sanhua">Válvulas Sanhua <span class="ix-n">(11)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec03835-bobina-selenoide-110v-220v-mq-a03-sanhua.html">Bobina Solenoide 110V-220V MQ-A03</a> <span class="ix-m">Sanhua · EC03835</span></li>
+      <li><a href="repuestos/ec04000-filtro-deshidratador-1-4-soldar-032s-sanhua.html">Filtro Deshidratador 1/4 Soldar 032S</a> <span class="ix-m">Sanhua · EC04000</span></li>
+      <li><a href="repuestos/ec03841-llave-de-paso-5-8-soldar-sanhua.html">Llave de Paso 5/8 Soldar</a> <span class="ix-m">Sanhua · EC03841</span></li>
+      <li><a href="repuestos/ec03842-llave-de-servicio-3-8-soldable-sanhua.html">Llave de Servicio 3/8&quot; Soldable</a> <span class="ix-m">Sanhua · EC03842</span></li>
+      <li><a href="repuestos/ec03022-orificio-valvula-06-sanhua.html">Orificio válvula 06</a> <span class="ix-m">Sanhua · EC03022</span></li>
+      <li><a href="repuestos/ec03722-valvula-check-resorte-1-3-8-soldar-sanhua.html">Válvula Check Resorte 1-3/8&quot; Soldar</a> <span class="ix-m">Sanhua · EC03722</span></li>
+      <li><a href="repuestos/ec00853-valvula-de-expansion-termostatica-roscada-salida-de-1-2-sanhua.html">Válvula de expansión termostatica roscada, salida de 1/2&quot; entrada 3/8&quot; R404A/R507</a> <span class="ix-m">Sanhua · EC00853</span></li>
+      <li><a href="repuestos/ec03092-valvula-solenoide-3-8-soldable-sanhua.html">Válvula solenoide 3/8 soldable</a> <span class="ix-m">Sanhua · EC03092</span></li>
+      <li><a href="repuestos/ec03845-visor-5-8-soldar-sanhua.html">Visor 5/8 Soldar</a> <span class="ix-m">Sanhua · EC03845</span></li>
+      <li><a href="repuestos/ec03846-visor-7-8-soldar-sanhua.html">Visor 7/8 Soldar</a> <span class="ix-m">Sanhua · EC03846</span></li>
+      <li><a href="repuestos/ec03684-visor-de-liquido-rosca-3-8-h-m-sanhua.html">Visor de Líquido Rosca 3/8 H/M</a> <span class="ix-m">Sanhua · EC03684</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-intercambiadores-de-calor" aria-labelledby="h-cat-intercambiadores-de-calor">
+    <h3 id="h-cat-intercambiadores-de-calor">Intercambiadores de Calor <span class="ix-n">(5)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec03202-intercambiador-de-calor-20-tn-swep.html">Intercambiador de Calor 20TON</a> <span class="ix-m">SWEP · EC03202</span></li>
+      <li><a href="repuestos/ec02787-intercambiador-de-calor-2ton-swep.html">Intercambiador de Calor 2ton</a> <span class="ix-m">SWEP · EC02787</span></li>
+      <li><a href="repuestos/ec02344-intercambiador-de-calor-30ton-swep.html">Intercambiador de Calor 30Ton</a> <span class="ix-m">SWEP · EC02344</span></li>
+      <li><a href="repuestos/ec02510-intercambiador-de-calor-3ton-swep.html">Intercambiador de Calor 3TON</a> <span class="ix-m">SWEP · EC02510</span></li>
+      <li><a href="repuestos/ec02693-intercambiador-de-calor-5ton-swep.html">Intercambiador de Calor 5TON</a> <span class="ix-m">SWEP · EC02693</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-herramientas-y-consumibles" aria-labelledby="h-cat-herramientas-y-consumibles">
+    <h3 id="h-cat-herramientas-y-consumibles">Herramientas y Consumibles <span class="ix-n">(2)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/ec03705-manometro-digital-de-alta-smg-1-elitech.html">Manómetro Digital de Alta SMG-1</a> <span class="ix-m">Elitech · EC03705</span></li>
+      <li><a href="repuestos/ec04058-teflon-de-hilo-loctite.html">Teflon de Hilo</a> <span class="ix-m">Loctite · EC04058</span></li>
+    </ul>
+  </section>
+  <h2 class="ix-sec" id="ixSec2">Equipos de climatización EcuclimaTechvac</h2>
+  <section class="pl-card ix-cat" id="cat-evaporadoras-multisplit-y-u-match-ecuclimatechvac" aria-labelledby="h-cat-evaporadoras-multisplit-y-u-match-ecuclimatechvac">
+    <h3 id="h-cat-evaporadoras-multisplit-y-u-match-ecuclimatechvac">Evaporadoras Multisplit y U-Match EcuclimaTechvac <span class="ix-n">(31)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4mxe2309bf0w0aa.html">Cassette 1 vía, Solo Multisplit, SEER hasta 25, 9000 Btu/h, R-410A (4MXE2309BF0W0AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxe2312bf0w0aa.html">Cassette 1 vía, U-Match y Multisplit, SEER hasta 25, 12000 Btu/h, R-410A (4MXE2312BF0W0AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxc2309bf0w0aa.html">Cassette de 4 Vías Compacto, Solo Multisplit, SEER hasta 25, 9000 Btu/h, R-410A (4MXC2309BF0W0AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxc6518g1000aa.html">Cassette de 4 Vías Compacto, U-Match y Multisplit, SEER hasta 20, 18000 Btu/h, R-410A (4MXC6518G1000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxc2312bf0w0aa.html">Cassette de 4 Vías Compacto, U-Match y Multisplit, SEER hasta 25, 12000 Btu/h, R-410A (4MXC2312BF0W0AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxc2318bf0w0aa.html">Cassette de 4 Vías Compacto, U-Match y Multisplit, SEER hasta 25, 18000 Btu/h, R-410A (4MXC2318BF0W0AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxc6524g1000aa.html">Cassette de 4 Vías, U-Match y Multisplit, SEER hasta 20, 24000 Btu/h, R-410A (4MXC6524G1000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxc6536g1000aa.html">Cassette de 4 Vías, U-Match y Multisplit, SEER hasta 20, 36000 Btu/h, R-410A (4MXC6536G1000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxc6548g1000aa.html">Cassette de 4 Vías, U-Match y Multisplit, SEER hasta 20, 48000 Btu/h, R-410A (4MXC6548G1000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxc6560g1000aa.html">Cassette de 4 Vías, U-Match y Multisplit, SEER hasta 20, 60000 Btu/h, R-410A (4MXC6560G1000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxc2324bf0w0aa.html">Cassette de 4 Vías, U-Match y Multisplit, SEER hasta 25, 24000 Btu/h, R-410A (4MXC2324BF0W0AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxw2307bf0w0aa.html">Decorativa de Pared, Solo Multisplit, SEER hasta 25, 7000 Btu/h, R-410A (4MXW2307BF0W0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxw2309bf0w0aa.html">Decorativa de Pared, Solo Multisplit, SEER hasta 25, 9000 Btu/h, R-410A (4MXW2309BF0W0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxw2312bf0w0aa.html">Decorativa de Pared, U-Match y Multisplit, SEER hasta 25, 12000 Btu/h, R-410A (4MXW2312BF0W0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxw2318bf0w0aa.html">Decorativa de Pared, U-Match y Multisplit, SEER hasta 25, 18000 Btu/h, R-410A (4MXW2318BF0W0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxw2324bf0w0aa.html">Decorativa de Pared, U-Match y Multisplit, SEER hasta 25, 24000 Btu/h, R-410A (4MXW2324BF0W0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxd2309bf0r0aa.html">Fancoil, Solo Multisplit, SEER hasta 25, 9000 Btu/h, Bomba de condensador integrada, R-410A (4MXD2309BF0R0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxd6512g1000aa.html">Fancoil, U-Match y Multisplit, SEER hasta 20, 12000 Btu/h, R-410A (4MXD6512G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxd6518g1000aa.html">Fancoil, U-Match y Multisplit, SEER hasta 20, 18000 Btu/h, Bomba de condensador integrada, R-410A (4MXD6518G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxd6524g1000aa.html">Fancoil, U-Match y Multisplit, SEER hasta 20, 24000 Btu/h, R-410A (4MXD6524G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxd6536g1000ba.html">Fancoil, U-Match y Multisplit, SEER hasta 20, 36000 Btu/h, R-410A (4MXD6536G1000BA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxd6548g1000ba.html">Fancoil, U-Match y Multisplit, SEER hasta 20, 48000 Btu/h, R-410A (4MXD6548G1000BA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxd6560g1000ba.html">Fancoil, U-Match y Multisplit, SEER hasta 20, 60000 Btu/h, R-410A (4MXD6560G1000BA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxd2312bf0r0aa.html">Fancoil, U-Match y Multisplit, SEER hasta 25, 12000 Btu/h, Bomba de condensador integrada, R-410A (4MXD2312BF0R0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxd2318bf0r0aa.html">Fancoil, U-Match y Multisplit, SEER hasta 25, 18000 Btu/h, Bomba de condensador integrada, R-410A (4MXD2318BF0R0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxd2324bf0r0aa.html">Fancoil, U-Match y Multisplit, SEER hasta 25, 24000 Btu/h, Bomba de condensador integrada, R-410A (4MXD2324BF0R0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxx6536g1000aa.html">Piso Techo, Solo U-Match, SEER hasta 20, 36000 Btu/h, R-410A (4MXX6536G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxx6548g1000aa.html">Piso Techo, Solo U-Match, SEER hasta 20, 48000 Btu/h, R-410A (4MXX6548G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxx6560g1000aa.html">Piso Techo, Solo U-Match, SEER hasta 20, 60000 Btu/h, R-410A (4MXX6560G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxx6518g1000aa.html">Piso Techo, U-Match y Multisplit, SEER hasta 20, 18000 Btu/h, R-410A (4MXX6518G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxx6524g1000aa.html">Piso Techo, U-Match y Multisplit, SEER hasta 20, 24000 Btu/h, R-410A (4MXX6524G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-bomba-de-calor-ecuclimatechvac" aria-labelledby="h-cat-bomba-de-calor-ecuclimatechvac">
+    <h3 id="h-cat-bomba-de-calor-ecuclimatechvac">Bomba de calor EcuclimaTechvac <span class="ix-n">(19)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tvhs115r8000aa.html">Condensadora, Bomba de Calor, Descarga Lateral, VRF, TVR Smart, 114300 Btu/h, R-410A (4TVHS115R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvhs140r8000aa.html">Condensadora, Bomba de Calor, Descarga Lateral, VRF, TVR Smart, 136500 Btu/h, R-410A (4TVHS140R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvhs155r8000aa.html">Condensadora, Bomba de Calor, Descarga Lateral, VRF, TVR Smart, 153500 Btu/h, R-410A (4TVHS155R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvhs170r8000aa.html">Condensadora, Bomba de Calor, Descarga Lateral, VRF, TVR Smart, 172000 Btu/h, R-410A (4TVHS170R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvhs076r8000aa.html">Condensadora, Bomba de Calor, Descarga Lateral, VRF, TVR Smart, 76400 Btu/h, R-410A (4TVHS076R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvhs096r8000aa.html">Condensadora, Bomba de Calor, Descarga Lateral, VRF, TVR Smart, 95500 Btu/h, R-410A (4TVHS096R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0115r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 114300 Btu/h, R-410A (4TVH0115R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0140r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 136500 Btu/h, R-410A (4TVH0140R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0155r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 153500 Btu/h, R-410A (4TVH0155R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0170r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 172000 Btu/h, R-410A (4TVH0170R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0192r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 191100 Btu/h, R-410A (4TVH0192R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0210r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 209900 Btu/h, R-410A (4TVH0210R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0229r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 232000 Btu/h, R-410A (4TVH0229R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0249r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 250800 Btu/h, R-410A (4TVH0249R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0270r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 273000 Btu/h, R-410A (4TVH0270R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0290r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 290000 Btu/h, R-410A (4TVH0290R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0307r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 307100 Btu/h, R-410A (4TVH0307R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0086r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 86000 Btu/h, R-410A (4TVH0086R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvh0096r8000aa.html">Condensadora, Bomba de Calor, VRF, TVR Smart, 95500 Btu/h, R-410A (4TVH0096R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-accesorios-ecuclimatechvac" aria-labelledby="h-cat-accesorios-ecuclimatechvac">
+    <h3 id="h-cat-accesorios-ecuclimatechvac">Accesorios EcuclimaTechvac <span class="ix-n">(16)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-todk02smhp.html">Branch, Junta de derivación, 2 unidades condensadoras, VRF, TVR Smart (TODK02SMHP)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-todk03smhp.html">Branch, Junta de derivación, 3 unidades condensadoras, VRF, TVR Smart (TODK03SMHP)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-trdk02smhp.html">Branch, Junta de derivación, de 115000 hasta menos de 170000 Btu/h, VRF, TVR Smart (TRDK02SMHP)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-trdk03smhp.html">Branch, Junta de derivación, de 170000 hasta menos de 249000 Btu/h, VRF, TVR Smart (TRDK03SMHP)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-trdk04smhp.html">Branch, Junta de derivación, de 249000 hasta menos de 459000 Btu/h, VRF, TVR Smart (TRDK04SMHP)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-trdk01smhp.html">Branch, Junta de derivación, menos de 115000 Btu/h, VRF, TVR Smart (TRDK01SMHP)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-trdk05smhp.html">Branch, Junta de derivación, superiores a 459000 Btu/h, VRF, TVR Smart (TRDK05SMHP)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-fiasmonewaypnl2e.html">Panel, Cassette 1 vía, de 18000 a 24000 Btu/h, VRF, TVR Smart (FIASMONEWAYPNL2E)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-fiasmonewaypnl1e.html">Panel, Cassette 1 vía, de 5000 a 15000 Btu/h, VRF, TVR Smart (FIASMONEWAYPNL1E)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxm2312bf0w0aa.html">Panel, Cassette 1 vía, U-Match y Multisplit (4MXM2312BF0W0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-fiasmtwowaypnl2a.html">Panel, Cassette 2 vías, de 27000 a 48000 Btu/h, VRF, TVR Smart (FIASMTWOWAYPNL2A)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-fiasmtwowaypnl1a.html">Panel, Cassette 2 vías, de 7000 a 24000 Btu/h, VRF, TVR Smart (FIASMTWOWAYPNL1A)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxl2318bf0w0aa.html">Panel, Cassette 4 vías compacto, U-Match y Multisplit (4MXL2318BF0W0AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-fiasmcomppnl01.html">Panel, Cassette 4 vías compacto, VRF, TVR Smart (FIASMCOMPPNL01)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4mxl2324bf0w0ba.html">Panel, Cassette 4 vías, U-Match y Multisplit (4MXL2324BF0W0BA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-fiasmfourpnl01.html">Panel, Cassette 4 vías, VRF, TVR Smart (FIASMFOURPNL01)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-presion-diferencial-teren-ecuclimatechvac" aria-labelledby="h-cat-presion-diferencial-teren-ecuclimatechvac">
+    <h3 id="h-cat-presion-diferencial-teren-ecuclimatechvac">Presión diferencial Teren EcuclimaTechvac <span class="ix-n">(14)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-1004.html">Kit de instalación para medición de presión de aire en ductos (Tubos de Pitot) (1004)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-a2000-1kpa.html">Manómetro analógico de presión diferencial de aire, rango 0–1 kPa (0–1000 Pa) (A2000-1KPa)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-c2000-1kpa.html">Manómetro analógico de presión diferencial de aire, rango 0–1 kPa (0–1000 Pa) (C2000-1KPa)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-a2000-250pa.html">Manómetro analógico de presión diferencial de aire, rango 0–250 Pa (A2000-250Pa)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-c2000-250pa.html">Manómetro analógico de presión diferencial de aire, rango 0–250 Pa (C2000-250Pa)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-a2000-500pa.html">Manómetro analógico de presión diferencial de aire, rango 0–500 Pa (A2000-500Pa)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-c2000-500pa.html">Manómetro analógico de presión diferencial de aire, rango 0–500 Pa (C2000-500Pa)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-a2000-750pa.html">Manómetro analógico de presión diferencial de aire, rango 0–750 Pa (A2000-750Pa)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-c2000-750pa.html">Manómetro analógico de presión diferencial de aire, rango 0–750 Pa (C2000-750Pa)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-dptd310.html">Sensor transmisor de presión diferencial de aire para ductos (DPTD310)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-dptn181.html">Sensor transmisor de presión diferencial de aire, rangos seleccionables 0–25 / 0–60 / 0–125 Pa (DPTN181)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-606-0201-1004.html">Switch de presión diferencial de aire ajustable de 100–1000 Pa (606.0201+1004)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-606-0001-1004.html">Switch de presión diferencial de aire ajustable de 20–300 Pa (606.0001+1004)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-606-0101-1004.html">Switch de presión diferencial de aire ajustable de 50–500 Pa (606.0101+1004)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-solo-frio-ecuclimatechvac" aria-labelledby="h-cat-solo-frio-ecuclimatechvac">
+    <h3 id="h-cat-solo-frio-ecuclimatechvac">Solo frío EcuclimaTechvac <span class="ix-n">(13)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tvy0115r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 114300 Btu/h, R-410A (4TVY0115R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0140r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 136500 Btu/h, R-410A (4TVY0140R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0155r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 153600 Btu/h, R-410A (4TVY0155R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0170r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 172000 Btu/h, R-410A (4TVY0170R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0192r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 191100 Btu/h, R-410A (4TVY0192R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0210r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 209900 Btu/h, R-410A (4TVY0210R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0229r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 232000 Btu/h, R-410A (4TVY0229R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0249r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 250800 Btu/h, R-410A (4TVY0249R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0270r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 273000 Btu/h, R-410A (4TVY0270R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0290r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 290000 Btu/h, R-410A (4TVY0290R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0307r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 307100 Btu/h, R-410A (4TVY0307R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0086r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 86000 Btu/h, R-410A (4TVY0086R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvy0096r8000aa.html">Condensadora, Solo Frío, VRF, TVR Smart, 95600 Btu/h, R-410A (4TVY0096R8000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-fancoil-media-presion-ecuclimatechvac" aria-labelledby="h-cat-fancoil-media-presion-ecuclimatechvac">
+    <h3 id="h-cat-fancoil-media-presion-ecuclimatechvac">Fancoil media presión EcuclimaTechvac <span class="ix-n">(12)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tvd0012rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 12300 Btu/h, R-410A (4TVD0012RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0015rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 15300 Btu/h, R-410A (4TVD0015RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0018rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 19100 Btu/h, R-410A (4TVD0018RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0024rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 24200 Btu/h, R-410A (4TVD0024RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0027rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVD0027RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0030rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVD0030RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0038rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 38200 Btu/h, R-410A (4TVD0038RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0048rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 47800 Btu/h, R-410A (4TVD0048RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0005rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 5100 Btu/h, R-410A (4TVD0005RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0055rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 54600 Btu/h, R-410A (4TVD0055RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0007rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVD0007RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvd0009rf000aa.html">Fancoil de media presión, VRF, TVR Smart, 9500 Btu/h, R-410A (4TVD0009RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-cassette-4-vias-ecuclimatechvac" aria-labelledby="h-cat-cassette-4-vias-ecuclimatechvac">
+    <h3 id="h-cat-cassette-4-vias-ecuclimatechvac">Cassette 4 vías EcuclimaTechvac <span class="ix-n">(11)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tvc0012rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 12300 Btu/h, R-410A (4TVC0012RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvc0015rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 15300 Btu/h, R-410A (4TVC0015RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvc0018rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 19100 Btu/h, R-410A (4TVC0018RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvc0024rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 24200 Btu/h, R-410A (4TVC0024RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvc0027rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVC0027RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvc0030rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVC0030RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvc0038rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 38200 Btu/h, R-410A (4TVC0038RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvc0048rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 47800 Btu/h, R-410A (4TVC0048RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvc0055rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 54600 Btu/h, R-410A (4TVC0055RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvc0007rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVC0007RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvc0009rf000aa.html">Cassette de 4 vías, VRF, TVR Smart, 9500 Btu/h, R-410A (4TVC0009RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-condensadoras-multisplit-y-u-match-ecuclimatechvac" aria-labelledby="h-cat-condensadoras-multisplit-y-u-match-ecuclimatechvac">
+    <h3 id="h-cat-condensadoras-multisplit-y-u-match-ecuclimatechvac">Condensadoras Multisplit y U-Match EcuclimaTechvac <span class="ix-n">(11)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4txk6512g1000aa.html">Condensadora universal, 1 a 1, Bomba de calor, Inverter, SEER 20, U-Match, 12000 Btu/h, R-410A (4TXK6512G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4txk6518g1000aa.html">Condensadora universal, 1 a 1, Bomba de calor, Inverter, SEER 20, U-Match, 18000 Btu/h, R-410A (4TXK6518G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4txk6524g1000aa.html">Condensadora universal, 1 a 1, Bomba de calor, Inverter, SEER 20, U-Match, 24000 Btu/h, R-410A (4TXK6524G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4txk6536g1000aa.html">Condensadora universal, 1 a 1, Bomba de calor, Inverter, SEER 20, U-Match, 36000 Btu/h, R-410A (4TXK6536G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4txk6548g1000aa.html">Condensadora universal, 1 a 1, Bomba de calor, Inverter, SEER 20, U-Match, 48000 Btu/h, R-410A (4TXK6548G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4txk6560g1000aa.html">Condensadora universal, 1 a 1, Bomba de calor, Inverter, SEER 20, U-Match, 60000 Btu/h, R-410A (4TXK6560G1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4txm2318bf300aa.html">Condensadora, Multisplit, Bomba de calor, Inverter, SEER 23, Hasta 3 unidades interiores, 18000 Btu/h, R-410A (4TXM2318BF300AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4txm2324bf300aa.html">Condensadora, Multisplit, Bomba de calor, Inverter, SEER 23, Hasta 3 unidades interiores, 24000 Btu/h, R-410A (4TXM2324BF300AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4txm2330bf400aa.html">Condensadora, Multisplit, Bomba de calor, Inverter, SEER 23, Hasta 4 unidades interiores, 30000 Btu/h, R-410A (4TXM2330BF400AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4txm2336bf500aa.html">Condensadora, Multisplit, Bomba de calor, Inverter, SEER 23, Hasta 5 unidades interiores, 36000 Btu/h, R-410A (4TXM2336BF500AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4txm2348bf500aa.html">Condensadora, Multisplit, Bomba de calor, Inverter, SEER 23, Hasta 5 unidades interiores, 48000 Btu/h, R-410A (4TXM2348BF500AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-fancoil-alta-presion-ecuclimatechvac" aria-labelledby="h-cat-fancoil-alta-presion-ecuclimatechvac">
+    <h3 id="h-cat-fancoil-alta-presion-ecuclimatechvac">Fancoil alta presión EcuclimaTechvac <span class="ix-n">(11)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tva0136rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 136000 Btu/h, R-410A (4TVA0136RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tva0154rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 154000 Btu/h, R-410A (4TVA0154RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tva0018rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 18000 Btu/h, R-410A (4TVA0018RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tva0192rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 192000 Btu/h, R-410A (4TVA0192RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tva0024rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 24000 Btu/h, R-410A (4TVA0024RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tva0030rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 30000 Btu/h, R-410A (4TVA0030RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tva0038rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 38000 Btu/h, R-410A (4TVA0038RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tva0048rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 48000 Btu/h, R-410A (4TVA0048RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tva0055rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 55000 Btu/h, R-410A (4TVA0055RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tva0076rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 76000 Btu/h, R-410A (4TVA0076RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tva0095rf000aa.html">Fancoil de alta presión, VRF, TVR Smart, 95000 Btu/h, R-410A (4TVA0095RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-cassette-2-vias-ecuclimatechvac" aria-labelledby="h-cat-cassette-2-vias-ecuclimatechvac">
+    <h3 id="h-cat-cassette-2-vias-ecuclimatechvac">Cassette 2 vías EcuclimaTechvac <span class="ix-n">(10)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tvg0012rf000aa.html">Cassette de 2 Vías, VRF, TVR Smart, 12300 Btu/h, R-410A (4TVG0012RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvg0015rf000aa.html">Cassette de 2 Vías, VRF, TVR Smart, 15400 Btu/h, R-410A (4TVG0015RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvg0018rf000aa.html">Cassette de 2 Vías, VRF, TVR Smart, 19100 Btu/h, R-410A (4TVG0018RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvg0024rf000aa.html">Cassette de 2 Vías, VRF, TVR Smart, 24200 Btu/h, R-410A (4TVG0024RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvg0027rf000aa.html">Cassette de 2 Vías, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVG0027RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvg0030rf000aa.html">Cassette de 2 Vías, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVG0030RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvg0038rf000aa.html">Cassette de 2 Vías, VRF, TVR Smart, 38200 Btu/h, R-410A (4TVG0038RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvg0048rf000aa.html">Cassette de 2 Vías, VRF, TVR Smart, 47800 Btu/h, R-410A (4TVG0048RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvg0007rf000aa.html">Cassette de 2 Vías, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVG0007RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvg0009rf000aa.html">Cassette de 2 Vías, VRF, TVR Smart, 9600 Btu/h, R-410A (4TVG0009RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-piso-techo-ecuclimatechvac" aria-labelledby="h-cat-piso-techo-ecuclimatechvac">
+    <h3 id="h-cat-piso-techo-ecuclimatechvac">Piso techo EcuclimaTechvac <span class="ix-n">(10)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tvx0012rf000aa.html">Piso Techo, VRF, TVR Smart, 12300 Btu/h, R-410A (4TVX0012RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvx0015rf000aa.html">Piso Techo, VRF, TVR Smart, 15400 Btu/h, R-410A (4TVX0015RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvx0018rf000aa.html">Piso Techo, VRF, TVR Smart, 19100 Btu/h, R-410A (4TVX0018RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvx0024rf000aa.html">Piso Techo, VRF, TVR Smart, 24200 Btu/h, R-410A (4TVX0024RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvx0027rf000aa.html">Piso Techo, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVX0027RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvx0030rf000aa.html">Piso Techo, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVX0030RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvx0038rf000aa.html">Piso Techo, VRF, TVR Smart, 38200 Btu/h, R-410A (4TVX0038RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvx0048rf000aa.html">Piso Techo, VRF, TVR Smart, 47800 Btu/h, R-410A (4TVX0048RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvx0055rf000aa.html">Piso Techo, VRF, TVR Smart, 54600 Btu/h, R-410A (4TVX0055RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvx0009rf000aa.html">Piso Techo, VRF, TVR Smart, 9600 Btu/h, R-410A (4TVX0009RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-decorativa-de-pared-ecuclimatechvac" aria-labelledby="h-cat-decorativa-de-pared-ecuclimatechvac">
+    <h3 id="h-cat-decorativa-de-pared-ecuclimatechvac">Decorativa de pared EcuclimaTechvac <span class="ix-n">(9)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tvw0012rf000aa.html">Decorativa de Pared, VRF, TVR Smart, 12300 Btu/h, R-410A (4TVW0012RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvw0015rf000aa.html">Decorativa de Pared, VRF, TVR Smart, 15300 Btu/h, R-410A (4TVW0015RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvw0018rf000aa.html">Decorativa de Pared, VRF, TVR Smart, 19100 Btu/h, R-410A (4TVW0018RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvw0024rf000aa.html">Decorativa de Pared, VRF, TVR Smart, 24200 Btu/h, R-410A (4TVW0024RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvw0027rf000aa.html">Decorativa de Pared, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVW0027RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvw0030rf000aa.html">Decorativa de Pared, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVW0030RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvw0005rf000aa.html">Decorativa de Pared, VRF, TVR Smart, 5100 Btu/h, R-410A (4TVW0005RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvw0007rf000aa.html">Decorativa de Pared, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVW0007RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvw0009rf000aa.html">Decorativa de Pared, VRF, TVR Smart, 9500 Btu/h, R-410A (4TVW0009RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-cassette-1-via-ecuclimatechvac" aria-labelledby="h-cat-cassette-1-via-ecuclimatechvac">
+    <h3 id="h-cat-cassette-1-via-ecuclimatechvac">Cassette 1 vía EcuclimaTechvac <span class="ix-n">(7)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tve0012rf000aa.html">Cassette de 1 Vía, VRF, TVR Smart, 12300 Btu/h, R-410A (4TVE0012RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tve0015rf000aa.html">Cassette de 1 Vía, VRF, TVR Smart, 15400 Btu/h, R-410A (4TVE0015RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tve0018rf000aa.html">Cassette de 1 Vía, VRF, TVR Smart, 19100 Btu/h, R-410A (4TVE0018RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tve0024rf000aa.html">Cassette de 1 Vía, VRF, TVR Smart, 24200 Btu/h, R-410A (4TVE0024RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tve0005rf000aa.html">Cassette de 1 Vía, VRF, TVR Smart, 5100 Btu/h, R-410A (4TVE0005RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tve0007rf000aa.html">Cassette de 1 Vía, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVE0007RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tve0009rf000aa.html">Cassette de 1 Vía, VRF, TVR Smart, 9600 Btu/h, R-410A (4TVE0009RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-cassette-4-vias-compacto-ecuclimatechvac" aria-labelledby="h-cat-cassette-4-vias-compacto-ecuclimatechvac">
+    <h3 id="h-cat-cassette-4-vias-compacto-ecuclimatechvac">Cassette 4 vías compacto EcuclimaTechvac <span class="ix-n">(7)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tvb0012rf000aa.html">Cassette 4 vías compacto, VRF, TVR Smart, 12000 Btu/h, R-410A (4TVB0012RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvb0015rf000aa.html">Cassette 4 vías compacto, VRF, TVR Smart, 15000 Btu/h, R-410A (4TVB0015RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvb0018rf000aa.html">Cassette 4 vías compacto, VRF, TVR Smart, 18000 Btu/h, R-410A (4TVB0018RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvb0024rf000aa.html">Cassette 4 vías compacto, VRF, TVR Smart, 24000 Btu/h, R-410A (4TVB0024RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvb0005rf000aa.html">Cassette 4 vías compacto, VRF, TVR Smart, 5000 Btu/h, R-410A (4TVB0005RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvb0007rf000aa.html">Cassette 4 vías compacto, VRF, TVR Smart, 7000 Btu/h, R-410A (4TVB0007RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvb0009rf000aa.html">Cassette 4 vías compacto, VRF, TVR Smart, 9000 Btu/h, R-410A (4TVB0009RF000AA) — rejilla se vende por separado</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-controles-ecuclimatechvac" aria-labelledby="h-cat-controles-ecuclimatechvac">
+    <h3 id="h-cat-controles-ecuclimatechvac">Controles EcuclimaTechvac <span class="ix-n">(7)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-tcontccmycz256.html">Control centralizado hasta 256 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMYCZ256)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-tcontccmsa164.html">Control centralizado hasta 64 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMSA164)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-tcontsm101afk.html">Control de pared, hasta 16 unidades interiores, touch, premium, Wifi, VRF, TVR Smart (TCONTSM101AFK)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-tcontsm301afk.html">Control de pared, hasta16 unidades interiores, touch, estándar, VRF, TVR Smart (TCONTSM301AFK)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-tcontccmhcm04a.html">Gateway Bacnet, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMHCM04A)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-tcontadpycja2a.html">Modulo de comunicación RS-485, U-Match y Multisplit (TCONTADPYCJA2A)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-treceiv5aha0da.html">Receptor inalámbrico para fancoils, U-Match y Multisplit (TRECEIV5AHA0DA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-fancoil-baja-presion-ecuclimatechvac" aria-labelledby="h-cat-fancoil-baja-presion-ecuclimatechvac">
+    <h3 id="h-cat-fancoil-baja-presion-ecuclimatechvac">Fancoil baja presión EcuclimaTechvac <span class="ix-n">(7)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tvl0012rf000aa.html">Fancoil de baja presión, VRF, TVR Smart, 12300 Btu/h, R-410A (4TVL0012RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvl0015rf000aa.html">Fancoil de baja presión, VRF, TVR Smart, 15300 Btu/h, R-410A (4TVL0015RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvl0018rf000aa.html">Fancoil de baja presión, VRF, TVR Smart, 19100 Btu/h, R-410A (4TVL0018RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvl0024rf000aa.html">Fancoil de baja presión, VRF, TVR Smart, 24200 Btu/h, R-410A (4TVL0024RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvl0005rf000aa.html">Fancoil de baja presión, VRF, TVR Smart, 5100 Btu/h, R-410A (4TVL0005RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvl0007rf000aa.html">Fancoil de baja presión, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVL0007RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvl0010rf000aa.html">Fancoil de baja presión, VRF, TVR Smart, 9500 Btu/h, R-410A (4TVL0010RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-ventiladores-sodeca-ecuclimatechvac" aria-labelledby="h-cat-ventiladores-sodeca-ecuclimatechvac">
+    <h3 id="h-cat-ventiladores-sodeca-ecuclimatechvac">Ventiladores Sodeca EcuclimaTechvac <span class="ix-n">(6)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-ci-co-lp-ac-220v.html">Jet fans, bajo perfil, 1483Cfm, 11N, 0, 5Kw, 220V/60Hz/2ph (CI-CO LP/AC 220V)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-neolineo-315-v-60hz.html">Ventilador Helicocentrífugo, cuerpo extraíble, 1570/2050 m3/h, 0.18Kw, 110V/60Hz/1ph (NEOLINEO 315/V 60HZ)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-hch-71-4t-3-pl-60hz.html">Ventilador Helicoidal, Axial, 2, 2Kw/3hp, 220V/60Hz/3ph (HCH-71-4T-3/PL 60HZ)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-hch-100-4t-7-5-pl-60hz.html">Ventilador Helicoidal, Axial, 5.5Kw/7.5hp, 220V/60Hz/3ph (HCH-100-4T-7.5/PL 60HZ)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-hch-80-4t-5-5-al-60hz.html">Ventilador Helicoidal, Axial, 5Kw/5.5hp, 220V/60Hz/3ph (HCH-80-4T-5.5/AL 60HZ)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-cjhch-71-4t-4-60hz.html">Ventilador Helicoidal, Axial, con caja aislada acústicamente, 3Kw/4hp, 220V/60Hz/3ph (CJHCH-71-4T-4 60HZ)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-mini-vrf-ecuclimatechvac" aria-labelledby="h-cat-mini-vrf-ecuclimatechvac">
+    <h3 id="h-cat-mini-vrf-ecuclimatechvac">Mini VRF EcuclimaTechvac <span class="ix-n">(5)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-4tvhs027rf000aa.html">Condensadora, Bomba de Calor, Mini VRF, TVR Smart, 27300 Btu/h, R-410A (4TVHS027RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvhs042rf000aa.html">Condensadora, Bomba de Calor, Mini VRF, TVR Smart, 41300 Btu/h, R-410A (4TVHS042RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvhs048rf000aa.html">Condensadora, Bomba de Calor, Mini VRF, TVR Smart, 47800 Btu/h, R-410A (4TVHS048RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvhs052rf000aa.html">Condensadora, Bomba de Calor, Mini VRF, TVR Smart, 52900 Btu/h, R-410A (4TVHS052RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-4tvhs060rf000aa.html">Condensadora, Bomba de Calor, Mini VRF, TVR Smart, 61400 Btu/h, R-410A (4TVHS060RF000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-condensadoras-minisplit-ecuclimatechvac" aria-labelledby="h-cat-condensadoras-minisplit-ecuclimatechvac">
+    <h3 id="h-cat-condensadoras-minisplit-ecuclimatechvac">Condensadoras Minisplit EcuclimaTechvac <span class="ix-n">(4)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-3txk1612a1000aa.html">Condensadora, 1 a 1, Inverter, Bomba de calor, SEER 16, 12000 Btu/h, R-32 (3TXK1612A1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-3txk1618a1000aa.html">Condensadora, 1 a 1, Inverter, Bomba de calor, SEER 16, 18000 Btu/h, R-32 (3TXK1618A1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-3txk1624a1000aa.html">Condensadora, 1 a 1, Inverter, Bomba de calor, SEER 16, 24000 Btu/h, R-32 (3TXK1624A1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-3txk1636a1000aa.html">Condensadora, 1 a 1, Inverter, Bomba de calor, SEER 16, 36000 Btu/h, R-32 (3TXK1636A1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-evaporadoras-minisplit-ecuclimatechvac" aria-labelledby="h-cat-evaporadoras-minisplit-ecuclimatechvac">
+    <h3 id="h-cat-evaporadoras-minisplit-ecuclimatechvac">Evaporadoras Minisplit EcuclimaTechvac <span class="ix-n">(4)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-3mxw1612a1000aa.html">Decorativa de Pared, 1 A 1, Inverter, Bomba de Calor, SEER 16, 12000 Btu/h, R-32 (3MXW1612A1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-3mxw1618a1000aa.html">Decorativa de Pared, 1 A 1, Inverter, Bomba de Calor, SEER 16, 18000 Btu/h, R-32 (3MXW1618A1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-3mxw1624a1000aa.html">Decorativa de Pared, 1 A 1, Inverter, Bomba de Calor, SEER 16, 24000 Btu/h, R-32 (3MXW1624A1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-3mxw1636a1000aa.html">Decorativa de Pared, 1 A 1, Inverter, Bomba de Calor, SEER 16, 36000 Btu/h, R-32 (3MXW1636A1000AA)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-sensores-de-temperatura-y-humedad-teren-ecuclimatechvac" aria-labelledby="h-cat-sensores-de-temperatura-y-humedad-teren-ecuclimatechvac">
+    <h3 id="h-cat-sensores-de-temperatura-y-humedad-teren-ecuclimatechvac">Sensores de temperatura y humedad Teren EcuclimaTechvac <span class="ix-n">(3)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-tt1n810.html">Sensor transmisor de temperatura ambiente, rango 0–50 °C, comunicación Modbus RS485 (TT1N810)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-tt1n811.html">Sensor transmisor de temperatura ambiente, rango 0–50 °C, comunicación Modbus RS485 (TT1N811)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-h1n388001.html">Sensor transmisor de temperatura y humedad ambiente, rangos 0–50 °C y 0–100 % HR (H1N388001)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card ix-cat" id="cat-sensores-de-co-teren-ecuclimatechvac" aria-labelledby="h-cat-sensores-de-co-teren-ecuclimatechvac">
+    <h3 id="h-cat-sensores-de-co-teren-ecuclimatechvac">Sensores de CO Teren EcuclimaTechvac <span class="ix-n">(2)</span></h3>
+    <ul class="ix-lista">
+      <li><a href="repuestos/et-cmw80.html">Sensor transmisor de monóxido de carbono (CO), rango 0–100 ppm, comunicación Modbus RS485 (CMW80)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+      <li><a href="repuestos/et-cmwl800.html">Sensor transmisor de monóxido de carbono (CO), rango 0–100 ppm, comunicación Modbus RS485 (CMWL800)</a> <span class="ix-m">EcuclimaTechvac</span></li>
+    </ul>
+  </section>
+  <section class="pl-card" aria-labelledby="ixFalta">
+    <h2 id="ixFalta">¿No encuentra el repuesto?</h2>
+    <p>Conseguimos repuestos bajo pedido, con tiempo de entrega confirmado antes de cotizar. Escríbanos por WhatsApp al <a href="https://wa.me/593959805696" target="_blank" rel="noopener">+593 95 980 5696</a> o a <a href="mailto:info@ecuclima.com">info@ecuclima.com</a> con la marca, el modelo o el número de parte.</p>
+  </section>
+</div></main>
+
+<footer>
+  <p><strong>ECUCLIMA</strong> — Refrigeración industrial en Ecuador</p>
+  <p>Conocoto, Quito | Lunes a viernes de 8:30 a 17:30 | Emergencias 24/7</p>
+  <p style="margin-top:1rem"><a href="mailto:info@ecuclima.com">info@ecuclima.com</a> | <a href="tel:+593959805696">+593 95 980 5696</a> | <a href="https://www.linkedin.com/company/81553973/" target="_blank" rel="noopener me" onclick="if(typeof gtag==='function')gtag('event','click_linkedin',{pagina:location.pathname})">LinkedIn</a> | <a href="https://www.facebook.com/profile.php?id=61580520650635" target="_blank" rel="noopener me" onclick="if(typeof gtag==='function')gtag('event','click_facebook',{pagina:location.pathname})">Facebook</a> | <a href="https://www.instagram.com/ecuclimamarco/" target="_blank" rel="noopener me" onclick="if(typeof gtag==='function')gtag('event','click_instagram',{pagina:location.pathname})">Instagram</a> | <a href="https://www.tiktok.com/@ecuclima_2025_ec" target="_blank" rel="noopener me" onclick="if(typeof gtag==='function')gtag('event','click_tiktok',{pagina:location.pathname})">TikTok</a></p>
+  <p style="margin-top:1rem"><a href="ofertas.html">Ofertas</a> | <a href="envios-y-devoluciones.html">Envíos, devoluciones y garantía</a> | <a href="terminos-y-condiciones.html">Términos y condiciones</a> | <a href="politica-de-privacidad.html">Política de privacidad</a></p>
+  <p style="margin-top:2rem;font-size:0.875rem;opacity:.7">&copy; 2026 Ecuclima Refrigeración Industrial &middot; Marco Rojas. Todos los derechos reservados.</p>
+</footer>
+<script src="icebot2.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+# Ecuclima Refrigeración Industrial
+
+> Empresa ecuatoriana de refrigeración industrial, con oficinas en Conocoto (Quito) y taller propio en Quito. Distribuidor autorizado en Ecuador de Trane (chillers y aire acondicionado HVAC), Bitzer, Carel y SWEP, y representante autorizado de Grandluck. Vende repuestos con stock en Quito y envío a todo el país, y da servicio técnico de chillers, cuartos fríos y compresores.
+
+Este archivo resume el sitio ecuclima.com para asistentes y buscadores de inteligencia artificial. Todo lo que dice está publicado en las páginas enlazadas; ante cualquier diferencia, vale lo que diga la página.
+
+- Sitio: https://ecuclima.com/
+- Correo: info@ecuclima.com
+- Teléfono y WhatsApp: +593 95 980 5696
+- Horario: lunes a viernes de 8:30 a 17:30; emergencias 24/7
+- Ubicación: Conocoto, Quito, Ecuador; atención en todo el país
+
+## Marcas
+
+- [Marcas que distribuimos](https://ecuclima.com/marcas-refrigeracion-industrial.html): distribuidor autorizado de Trane (chillers y HVAC), Bitzer, Carel y SWEP; representante autorizado de Grandluck. También Sanhua, Full Gauge y Snowkey, con enlaces a los sitios oficiales de cada fabricante.
+- [Chillers Trane](https://ecuclima.com/trane-chillers.html): series CGAM (55 a 460 kW), RTAC de tornillo (486 a 1.700 kW) y CenTraVac centrífugo; selección según la carga real y la altitud, instalación y servicio técnico desde Quito.
+- [Aire acondicionado Trane, línea EcuclimaTechvac](https://ecuclima.com/trane-hvac.html): VRF comercial e industrial: cassettes, fancoils, pisos-techo y condensadoras.
+- [Repuestos Trane originales](https://ecuclima.com/repuestos-trane.html): compresores, kits de servicio, tarjetas de control y sensores para chillers.
+- [Compresores Bitzer](https://ecuclima.com/compresores-bitzer.html): de tornillo, semiherméticos y Ecoline; repuestos originales y reparación en taller propio.
+- [Válvulas Carel](https://ecuclima.com/valvulas-industriales.html): válvulas de expansión electrónica E2V a E5V y controladores EVD para cámaras frigoríficas y chillers.
+- [Intercambiadores SWEP](https://ecuclima.com/swep-heat-exchangers-info.html): intercambiadores de placas soldadas de 2 a 30 toneladas, series B, V y M10NH.
+- [Grandluck](https://ecuclima.com/grandluck.html): túneles IQF, congeladores espirales y de placas, máquinas de hielo y equipos para camarón y pescado.
+- [Sanhua](https://ecuclima.com/sanhua.html): válvulas de expansión, solenoides, filtros secadores, visores y llaves de paso.
+- [Full Gauge](https://ecuclima.com/full-gauge.html): controladores de temperatura, sensores de presión 4-20 mA, sondas NTC e interfaces RS-485.
+- [Máquinas de hielo Snowkey](https://ecuclima.com/maquinas-hielo-comerciales-industriales.html): hielo en cubos, escamas y bloques para pesca, agroindustria y supermercados.
+
+## Repuestos y tienda
+
+- [Lista completa de repuestos](https://ecuclima.com/repuestos/): todos los repuestos y equipos del catálogo en una sola página, por categoría y marca, con enlace a la ficha técnica de cada uno.
+- [Catálogo con fotos y filtros](https://ecuclima.com/partes.html): repuestos con stock en Quito; cotización por WhatsApp.
+- [Ofertas](https://ecuclima.com/ofertas.html): repuestos con descuento, stock en Quito y pago en línea.
+- [Envíos, devoluciones y garantía](https://ecuclima.com/envios-y-devoluciones.html): despacho en menos de 24 horas a todo el país, cancelaciones y garantía.
+- [Términos y condiciones](https://ecuclima.com/terminos-y-condiciones.html)
+
+## Servicios
+
+- [Servicio técnico de chillers Trane](https://ecuclima.com/servicio-tecnico-chillers-trane.html): puesta en marcha, mantenimiento, diagnóstico y repuestos para chillers RTAC, CGAM, RTWD y RTHD; emergencias 24/7.
+- [Reparación de compresores](https://ecuclima.com/reparacion-compresores-refrigeracion.html): taller propio en Quito para compresores de pistón y de tornillo Bitzer y Copeland.
+- [Cuartos fríos](https://ecuclima.com/cuartos-frios-inema.html): diseño, construcción e instalación de cuartos fríos industriales, con cálculo térmico ASHRAE y paneles INEMA.
+- [Calculadora de carga térmica](https://ecuclima.com/calculador.html): gratuita, para cuartos fríos, con el método Emerson y ASHRAE; exporta a PDF.
+- [Proyectos](https://ecuclima.com/proyectos.html): cámara de −60 °C para vacunas, equipos de liofilización farmacéutica y de secado de alimentos, cuartos fríos y reparación de compresores.
+
+## Línea industrial Grandluck
+
+- [Túneles de congelación IQF](https://ecuclima.com/tunel-congelacion-iqf-camaron-pescado.html): para camarón y pescado; malla, banda sólida, Super-jet y espiral, de 150 a 2.000 kg/h.
+- [Máquinas de hielo Grandluck](https://ecuclima.com/maquinas-hielo-escamas-tubo-placa-bloque.html): escamas, tubo, placa y bloque, de 1.000 a 40.000 kg cada 24 h.
+- [Congeladores de placas](https://ecuclima.com/congeladores-placas-camaron-pescado.html): vertical (también a bordo), horizontal y tipo estante.
+- [Clasificadora de camarón y línea de cocido](https://ecuclima.com/procesamiento-camaron-clasificadora-linea-cocido.html): clasificación, cocción, enfriado, IQF y glaseado.
+
+## Empresa
+
+- [Quiénes somos](https://ecuclima.com/quienes-somos.html): servicio técnico, mantenimiento preventivo y correctivo, repuestos originales y asesoría.
+- [Contacto y ubicación](https://ecuclima.com/ubicacion.html): oficinas en Conocoto, Quito, y taller propio.
+- [Registro de instaladores](https://ecuclima.com/registro-instaladores.html): descuentos para instaladores en la línea EcuclimaTechvac.
+
+## Optional
+
+- [Mapa del sitio](https://ecuclima.com/sitemap.xml)
+- [Mapa de las fichas de repuestos](https://ecuclima.com/sitemap-repuestos.xml)
+- [Política de privacidad](https://ecuclima.com/politica-de-privacidad.html)
