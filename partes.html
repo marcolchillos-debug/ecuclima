@@ -116,6 +116,10 @@ nav a.nav-wa:hover{color:#1EBE5A;opacity:1}
 .grupos-rapidos a{color:#fff;text-decoration:none;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);padding:.2rem .9rem;border-radius:20px;transition:.2s}
 .grupos-rapidos a:hover{background:rgba(255,255,255,.22)}
 .grupos-rapidos a.activo{background:#FF8000;border-color:#FF8000}
+.btn-compartir-busq{font:700 .8rem/1.2 inherit;color:#004080;background:#fff;border:1px solid #fff;padding:.2rem .9rem;border-radius:20px;cursor:pointer;transition:.2s}
+.btn-compartir-busq:hover{background:#e8f0fb}
+.btn-compartir-busq:focus-visible{outline:3px solid #FF8000;outline-offset:2px}
+.btn-compartir-busq.ok{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .filtros{display:none}
 .filtro-select-wrap{display:block;max-width:600px;margin:0 auto;padding:0 0 0.15rem}
 .filtro-fila{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -285,6 +289,7 @@ html,body{overflow-x:clip;max-width:100vw}*{min-width:0}img,table,iframe{max-wid
   <a href="javascript:void(0)" id="grupoPartes" class="activo">🔧 Partes y repuestos</a>
   <a href="javascript:void(0)" id="grupoValvulas">⚙️ Válvulas</a>
   <a href="javascript:void(0)" id="grupoGrandluck">❄️ Industria IQF</a>
+  <button type="button" class="btn-compartir-busq" id="compartirBusqueda" title="Copia un enlace que abre esta misma búsqueda">🔗 Compartir búsqueda</button>
 </div>
 </div>
 </header>
@@ -1849,6 +1854,29 @@ document.getElementById("grupoValvulas").onclick = function(){
 
 const qUrl = new URLSearchParams(location.search).get("q");
 if (qUrl) document.getElementById("q").value = qUrl;
+/* Enlace de busqueda compartida (pedido de Marco, 2026-12-07): ?q=...&marca=...&tipo=... abre los mismos productos. */
+(function(){
+  var u = new URLSearchParams(location.search), m = u.get("marca"), t = u.get("tipo");
+  if (m && PRODUCTOS.some(function(p){ return marcasDe(p).indexOf(m) >= 0; })) marcaActiva = m;
+  if (t && PRODUCTOS.some(function(p){ return tipoDe(p) === t; })) tipoActivo = t;
+  if (marcaActiva !== "Todas" || tipoActivo !== "Todos" || qUrl) marcarGrupoActivo("");
+})();
+document.getElementById("compartirBusqueda").addEventListener("click", function(){
+  var b = this, txt0 = "🔗 Compartir búsqueda";
+  var p = new URLSearchParams(), q = document.getElementById("q").value.trim();
+  if (q) p.set("q", q);
+  if (marcaActiva !== "Todas") p.set("marca", marcaActiva);
+  if (tipoActivo !== "Todos") p.set("tipo", tipoActivo);
+  var base = "https://ecuclima.com/partes.html";   /* siempre la direccion publica: WhatsApp no reconoce localhost como enlace */
+  var url = base + (p.toString() ? "?" + p.toString() : "");
+  var titulo = "Repuestos Ecuclima" + (q ? ": " + q : "") + (marcaActiva !== "Todas" ? " — " + marcaActiva : "");
+  function aviso(m){ b.textContent = m; b.classList.add("ok"); setTimeout(function(){ b.textContent = txt0; b.classList.remove("ok"); }, 2200); }
+  function viejo(){ var t = document.createElement("textarea"); t.value = url; t.setAttribute("readonly",""); t.style.position="fixed"; t.style.opacity="0"; document.body.appendChild(t); t.select(); var ok=false; try{ ok = document.execCommand("copy"); }catch(e){} document.body.removeChild(t); aviso(ok ? "✓ Enlace copiado" : url); }
+  function copiar(){ if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(function(){ aviso("✓ Enlace copiado"); }, viejo); else viejo(); }
+  if (typeof gtag === "function") gtag("event", "share", { method: "busqueda", content_type: "catalogo", item_id: p.toString() || "todo" });
+  if (navigator.share && window.matchMedia("(pointer:coarse)").matches) navigator.share({ title: titulo, url: url }).catch(function(e){ if (e && e.name !== "AbortError") copiar(); });
+  else copiar();
+});
 
 pintarFiltros();
 pintar();

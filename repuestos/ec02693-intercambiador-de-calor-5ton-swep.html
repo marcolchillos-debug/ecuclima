@@ -94,6 +94,10 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 2rem 4rem}
 .barra-txt{width:140px;flex:none;text-align:center;font-size:0.875rem;font-weight:600;color:#8a94a3;letter-spacing:.02em}
 .cod-foto{position:absolute;top:12px;left:12px;background:rgba(0,64,128,.92);color:#fff;font-size:0.875rem;font-weight:700;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;z-index:2}
 .cod-foto:empty{display:none}
+.btn-compartir{position:absolute;top:56px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:.35rem;background:#fff;color:#004080;border:1.5px solid #004080;font:700 .875rem/1.2 inherit;padding:.4rem .75rem;border-radius:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btn-compartir:hover{background:#004080;color:#fff}
+.btn-compartir:focus-visible{outline:3px solid #FF8000;outline-offset:2px}
+.btn-compartir.ok{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .galeria-miniaturas{display:flex;gap:.5rem;padding:.8rem;overflow-x:auto}
 .galeria-miniaturas img{width:56px;height:56px;object-fit:contain;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;padding:.3rem}
 .galeria-miniaturas img.activa{border-color:#FF8000}
@@ -139,6 +143,8 @@ table.specs td:last-child{color:#1a2b42;font-weight:600}
 .doc-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:#f8f9fa;border-radius:10px;margin-bottom:.7rem}
 .doc-item .ico{font-size:1.4rem}
 .doc-item a{color:#004080;font-weight:600;text-decoration:none;font-size:.9rem}
+.similares{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid #e2e8f0}
+.similares h2{font-size:1.25rem;color:#003366;margin:0 0 1rem}
 .relacionados{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
 .rel-card{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem;text-decoration:none;text-align:center;transition:.25s}
 .rel-card:hover{border-color:#FF8000;transform:translateY(-3px)}
@@ -243,7 +249,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
 <main>
   <div class="ficha">
     <div class="galeria">
-      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC02693</span><img id="imgPrincipal" src="img/productos/ec02693-intercambiador-de-calor-5ton-swep.jpg" alt="Intercambiador de Calor 5TON" width="291" height="538" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
+      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC02693</span><button type="button" class="btn-compartir" id="btnCompartir" aria-label="Compartir el enlace de este producto">🔗 Compartir</button><img id="imgPrincipal" src="img/productos/ec02693-intercambiador-de-calor-5ton-swep.jpg" alt="Intercambiador de Calor 5TON" width="291" height="538" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
       <div class="galeria-miniaturas" id="miniaturas"><img src="img/productos/ec02693-intercambiador-de-calor-5ton-swep.jpg" alt="Intercambiador de Calor 5TON vista 1" class="activa"><img src="img/productos/ec02693-intercambiador-de-calor-5ton-swep-2.jpg" alt="Intercambiador de Calor 5TON vista 2"><img src="img/productos/ec02693-intercambiador-de-calor-5ton-swep-3.jpg" alt="Intercambiador de Calor 5TON vista 3"></div>
       <a id="instaladorCtaGaleria"></a>
     </div>
@@ -272,12 +278,12 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
     <button class="tab-btn activa" data-tab="desc">Descripción</button>
     <button class="tab-btn" data-tab="specs">Especificaciones</button>
     <button class="tab-btn" data-tab="doc">Documentación</button>
-    <button class="tab-btn" data-tab="rel">Productos relacionados</button>
   </div>
   <div class="tab-panel activa" id="panel-desc"><p id="pDescripcion">Intercambiador de calor de placas SWEP 5 TR. Transfiere calor entre dos fluidos de forma compacta. Aplicación: evaporadores, condensadores y economizadores en chillers, bombas de calor y refrigeración.</p></div>
   <div class="tab-panel" id="panel-specs"><table class="specs" id="tablaSpecs"><tr><td>Fabricante</td><td>SWEP</td></tr><tr><td>Modelo</td><td>B80Hx26/1P-SC-M 4x1 1/4¨&amp;25.75/ 2x1/2ÏNT NPT</td></tr><tr><td>N° de parte</td><td>0266191.0</td></tr><tr><td>Dimensiones</td><td>Conexiones: 4x1 1/4¨&amp;25.75/ 2x1/2ÏNT NPT</td></tr></table></div>
   <div class="tab-panel" id="panel-doc"><div id="docContenido"></div></div>
-  <div class="tab-panel" id="panel-rel"><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec02787-intercambiador-de-calor-2ton-swep.html"><img src="img/productos/ec02787-intercambiador-de-calor-2ton-swep.jpg" alt="Intercambiador de Calor 2ton" loading="lazy"><span>Intercambiador de Calor 2ton</span></a><a class="rel-card" href="repuestos/ec02510-intercambiador-de-calor-3ton-swep.html"><img src="img/productos/ec02510-intercambiador-de-calor-3ton-swep.jpg" alt="Intercambiador de Calor 3TON" loading="lazy"><span>Intercambiador de Calor 3TON</span></a><a class="rel-card" href="repuestos/ec03202-intercambiador-de-calor-20-tn-swep.html"><img src="img/productos/ec03202-intercambiador-de-calor-20-tn-swep.jpg" alt="Intercambiador de Calor 20TON" loading="lazy"><span>Intercambiador de Calor 20TON</span></a><a class="rel-card" href="repuestos/ec02344-intercambiador-de-calor-30ton-swep.html"><img src="img/productos/ec02344-intercambiador-de-calor-30ton-swep.jpg" alt="Intercambiador de Calor 30Ton" loading="lazy"><span>Intercambiador de Calor 30Ton</span></a><a class="rel-card" href="repuestos/ec00243-intercambiador-de-calor-10-tn-swep.html"><img src="img/productos/ec00243-intercambiador-de-calor-10-tn-swep.jpg" alt="Intercambiador de Calor 10 TN" loading="lazy"><span>Intercambiador de Calor 10 TN</span></a><a class="rel-card" href="repuestos/ec04073-intercambiador-de-calor-10ton-swep.html"><img src="img/productos/ec04073-intercambiador-de-calor-10ton-swep.jpg" alt="Intercambiador de Calor 10TON" loading="lazy"><span>Intercambiador de Calor 10TON</span></a></div></div>
+  <!-- Productos similares a la vista, debajo de la descripcion (pedido de Marco, 2026-12-07); antes estaban escondidos en una pestana. -->
+  <section class="similares" aria-labelledby="tSimilares"><h2 id="tSimilares">Productos similares</h2><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec02341-intercambiador-de-calor-7-5ton-swep.html"><img src="img/productos/ec02341-intercambiador-de-calor-7-5ton-swep.jpg" alt="Intercambiador de Calor 7.5TON" loading="lazy"><span>Intercambiador de Calor 7.5TON</span></a><a class="rel-card" href="repuestos/ec03159-intercambiador-de-calor-7-5ton-swep.html"><img src="img/productos/ec03159-intercambiador-de-calor-7-5ton-swep.jpg" alt="Intercambiador de Calor 7.5TON" loading="lazy"><span>Intercambiador de Calor 7.5TON</span></a><a class="rel-card" href="repuestos/ec04071-intercambiador-de-calor-7-5ton-swep.html"><img src="img/productos/ec04071-intercambiador-de-calor-7-5ton-swep.jpg" alt="Intercambiador de Calor 7.5TON" loading="lazy"><span>Intercambiador de Calor 7.5TON</span></a><a class="rel-card" href="repuestos/ec02344-intercambiador-de-calor-30ton-swep.html"><img src="img/productos/ec02344-intercambiador-de-calor-30ton-swep.jpg" alt="Intercambiador de Calor 30Ton" loading="lazy"><span>Intercambiador de Calor 30Ton</span></a><a class="rel-card" href="repuestos/ec02787-intercambiador-de-calor-2ton-swep.html"><img src="img/productos/ec02787-intercambiador-de-calor-2ton-swep.jpg" alt="Intercambiador de Calor 2ton" loading="lazy"><span>Intercambiador de Calor 2ton</span></a><a class="rel-card" href="repuestos/ec02510-intercambiador-de-calor-3ton-swep.html"><img src="img/productos/ec02510-intercambiador-de-calor-3ton-swep.jpg" alt="Intercambiador de Calor 3TON" loading="lazy"><span>Intercambiador de Calor 3TON</span></a><a class="rel-card" href="repuestos/ec03202-intercambiador-de-calor-20-tn-swep.html"><img src="img/productos/ec03202-intercambiador-de-calor-20-tn-swep.jpg" alt="Intercambiador de Calor 20TON" loading="lazy"><span>Intercambiador de Calor 20TON</span></a><a class="rel-card" href="repuestos/ec00243-intercambiador-de-calor-10-tn-swep.html"><img src="img/productos/ec00243-intercambiador-de-calor-10-tn-swep.jpg" alt="Intercambiador de Calor 10 TN" loading="lazy"><span>Intercambiador de Calor 10 TN</span></a></div></section>
 </main>
 
 <footer>
@@ -300,7 +306,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
    de la pagina simplemente no se muestra (ej. sin pdf, sin
    relacionados, una sola imagen en vez de varias).
    ============================================================ */
-const FICHAS = {"ec03969-plato-de-valvula-para-compresor-bitzer-4je-bitzer":{"nombre":"Plato de Válvula para Compresor Bitzer 4JE-15/ 4JE-22/ 6JE-25/ 6JE-33","imagenes":["img/productos/ec03969-plato-de-valvula-para-compresor-bitzer-4je-bitzer.jpg"]},"ec02693-intercambiador-de-calor-5ton-swep":{"marca":"SWEP","marcaLogo":"","nombre":"Intercambiador de Calor 5TON","sku":"EC02693","categoria":"Intercambiadores de Calor","precio":null,"iva":true,"stock":0,"imagenes":["img/productos/ec02693-intercambiador-de-calor-5ton-swep.jpg","img/productos/ec02693-intercambiador-de-calor-5ton-swep-2.jpg","img/productos/ec02693-intercambiador-de-calor-5ton-swep-3.jpg"],"descripcion":"Intercambiador de calor de placas SWEP 5 TR. Transfiere calor entre dos fluidos de forma compacta. Aplicación: evaporadores, condensadores y economizadores en chillers, bombas de calor y refrigeración.","especificaciones":[["Fabricante","SWEP"],["Modelo","B80Hx26/1P-SC-M 4x1 1/4¨&25.75/ 2x1/2ÏNT NPT"],["N° de parte","0266191.0"],["Dimensiones","Conexiones: 4x1 1/4¨&25.75/ 2x1/2ÏNT NPT"]],"pdf":null,"relacionados":["ec02787-intercambiador-de-calor-2ton-swep","ec02510-intercambiador-de-calor-3ton-swep","ec03202-intercambiador-de-calor-20-tn-swep","ec02344-intercambiador-de-calor-30ton-swep","ec00243-intercambiador-de-calor-10-tn-swep","ec04073-intercambiador-de-calor-10ton-swep"]},"ec03895-empaque-para-plato-de-compresor-d65-bitzer":{"nombre":"Empaque para Plato de Compresor D65","imagenes":["img/productos/ec03895-empaque-para-plato-de-compresor-d65-bitzer.jpg"]},"ec02787-intercambiador-de-calor-2ton-swep":{"nombre":"Intercambiador de Calor 2ton","imagenes":["img/productos/ec02787-intercambiador-de-calor-2ton-swep.jpg"],"oculto":true},"ec02510-intercambiador-de-calor-3ton-swep":{"nombre":"Intercambiador de Calor 3TON","imagenes":["img/productos/ec02510-intercambiador-de-calor-3ton-swep.jpg"],"oculto":true},"ec03202-intercambiador-de-calor-20-tn-swep":{"nombre":"Intercambiador de Calor 20TON","imagenes":["img/productos/ec03202-intercambiador-de-calor-20-tn-swep.jpg"],"oculto":true},"ec02344-intercambiador-de-calor-30ton-swep":{"nombre":"Intercambiador de Calor 30Ton","imagenes":["img/productos/ec02344-intercambiador-de-calor-30ton-swep.jpg"],"oculto":true},"ec00243-intercambiador-de-calor-10-tn-swep":{"nombre":"Intercambiador de Calor 10 TN","imagenes":["img/productos/ec00243-intercambiador-de-calor-10-tn-swep.jpg"],"oculto":true},"ec04073-intercambiador-de-calor-10ton-swep":{"nombre":"Intercambiador de Calor 10TON","imagenes":["img/productos/ec04073-intercambiador-de-calor-10ton-swep.jpg"],"oculto":true}};
+const FICHAS = {"ec03969-plato-de-valvula-para-compresor-bitzer-4je-bitzer":{"nombre":"Plato de Válvula para Compresor Bitzer 4JE-15/ 4JE-22/ 6JE-25/ 6JE-33","imagenes":["img/productos/ec03969-plato-de-valvula-para-compresor-bitzer-4je-bitzer.jpg"]},"ec02693-intercambiador-de-calor-5ton-swep":{"marca":"SWEP","marcaLogo":"","nombre":"Intercambiador de Calor 5TON","sku":"EC02693","categoria":"Intercambiadores de Calor","precio":null,"iva":true,"stock":0,"imagenes":["img/productos/ec02693-intercambiador-de-calor-5ton-swep.jpg","img/productos/ec02693-intercambiador-de-calor-5ton-swep-2.jpg","img/productos/ec02693-intercambiador-de-calor-5ton-swep-3.jpg"],"descripcion":"Intercambiador de calor de placas SWEP 5 TR. Transfiere calor entre dos fluidos de forma compacta. Aplicación: evaporadores, condensadores y economizadores en chillers, bombas de calor y refrigeración.","especificaciones":[["Fabricante","SWEP"],["Modelo","B80Hx26/1P-SC-M 4x1 1/4¨&25.75/ 2x1/2ÏNT NPT"],["N° de parte","0266191.0"],["Dimensiones","Conexiones: 4x1 1/4¨&25.75/ 2x1/2ÏNT NPT"]],"pdf":null,"relacionados":["ec02341-intercambiador-de-calor-7-5ton-swep","ec03159-intercambiador-de-calor-7-5ton-swep","ec04071-intercambiador-de-calor-7-5ton-swep","ec02344-intercambiador-de-calor-30ton-swep","ec02787-intercambiador-de-calor-2ton-swep","ec02510-intercambiador-de-calor-3ton-swep","ec03202-intercambiador-de-calor-20-tn-swep","ec00243-intercambiador-de-calor-10-tn-swep"]},"ec03895-empaque-para-plato-de-compresor-d65-bitzer":{"nombre":"Empaque para Plato de Compresor D65","imagenes":["img/productos/ec03895-empaque-para-plato-de-compresor-d65-bitzer.jpg"]},"ec02341-intercambiador-de-calor-7-5ton-swep":{"nombre":"Intercambiador de Calor 7.5TON","imagenes":["img/productos/ec02341-intercambiador-de-calor-7-5ton-swep.jpg"],"oculto":true},"ec03159-intercambiador-de-calor-7-5ton-swep":{"nombre":"Intercambiador de Calor 7.5TON","imagenes":["img/productos/ec03159-intercambiador-de-calor-7-5ton-swep.jpg"],"oculto":true},"ec04071-intercambiador-de-calor-7-5ton-swep":{"nombre":"Intercambiador de Calor 7.5TON","imagenes":["img/productos/ec04071-intercambiador-de-calor-7-5ton-swep.jpg"],"oculto":true},"ec02344-intercambiador-de-calor-30ton-swep":{"nombre":"Intercambiador de Calor 30Ton","imagenes":["img/productos/ec02344-intercambiador-de-calor-30ton-swep.jpg"],"oculto":true},"ec02787-intercambiador-de-calor-2ton-swep":{"nombre":"Intercambiador de Calor 2ton","imagenes":["img/productos/ec02787-intercambiador-de-calor-2ton-swep.jpg"],"oculto":true},"ec02510-intercambiador-de-calor-3ton-swep":{"nombre":"Intercambiador de Calor 3TON","imagenes":["img/productos/ec02510-intercambiador-de-calor-3ton-swep.jpg"],"oculto":true},"ec03202-intercambiador-de-calor-20-tn-swep":{"nombre":"Intercambiador de Calor 20TON","imagenes":["img/productos/ec03202-intercambiador-de-calor-20-tn-swep.jpg"],"oculto":true},"ec00243-intercambiador-de-calor-10-tn-swep":{"nombre":"Intercambiador de Calor 10 TN","imagenes":["img/productos/ec00243-intercambiador-de-calor-10-tn-swep.jpg"],"oculto":true}};
 
 // EcuclimaTechvac: precioBase ya es el precio final (ajuste 0); la visibilidad
 // de la linea se lee de techvac-config.js.
@@ -530,5 +536,34 @@ function volverAlCatalogo(){
 }
 </script>
 
+<script>
+/* Boton «Compartir» de la ficha (pedido de Marco, 2026-12-07): en el celular abre el menu de compartir (WhatsApp, correo...);
+   en la computadora copia el enlace de la ficha. Usa el enlace canonico (sin ?utm ni #). */
+(function(){
+  var b = document.getElementById("btnCompartir"); if (!b) return;
+  var txt0 = b.textContent;
+  function enlace(){ var c = document.querySelector('link[rel="canonical"]'); var u = c && c.href; return (u && u.indexOf("/producto.html") < 0) ? u : "https://ecuclima.com" + location.pathname + location.search; }
+  function aviso(t){ b.textContent = t; b.classList.add("ok"); setTimeout(function(){ b.textContent = txt0; b.classList.remove("ok"); }, 2200); }
+  function copiar(u){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(u).then(function(){ aviso("✓ Enlace copiado"); }, function(){ copiarViejo(u); });
+    copiarViejo(u);
+  }
+  function copiarViejo(u){
+    var t = document.createElement("textarea"); t.value = u; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); aviso(ok ? "✓ Enlace copiado" : u);
+  }
+  b.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    var u = enlace(), nombre = (document.getElementById("pNombre") || {}).textContent || document.title;
+    var cod = (document.getElementById("codFoto") || {}).textContent || "";
+    if (typeof gtag === "function") gtag("event", "share", { method: navigator.share ? "menu" : "copiar", content_type: "producto", item_id: cod || u });
+    var movil = window.matchMedia("(pointer:coarse)").matches;
+    if (navigator.share && movil) {
+      navigator.share({ title: nombre, text: nombre + (cod ? " (código " + cod + ")" : "") + " — Ecuclima", url: u }).catch(function(err){ if (err && err.name !== "AbortError") copiar(u); });
+    } else copiar(u);
+  });
+})();
+</script>
 <script src="icebot2.js" defer></script></body>
 </html>

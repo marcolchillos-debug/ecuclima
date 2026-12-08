@@ -94,6 +94,10 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 2rem 4rem}
 .barra-txt{width:140px;flex:none;text-align:center;font-size:0.875rem;font-weight:600;color:#8a94a3;letter-spacing:.02em}
 .cod-foto{position:absolute;top:12px;left:12px;background:rgba(0,64,128,.92);color:#fff;font-size:0.875rem;font-weight:700;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;z-index:2}
 .cod-foto:empty{display:none}
+.btn-compartir{position:absolute;top:56px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:.35rem;background:#fff;color:#004080;border:1.5px solid #004080;font:700 .875rem/1.2 inherit;padding:.4rem .75rem;border-radius:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btn-compartir:hover{background:#004080;color:#fff}
+.btn-compartir:focus-visible{outline:3px solid #FF8000;outline-offset:2px}
+.btn-compartir.ok{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .galeria-miniaturas{display:flex;gap:.5rem;padding:.8rem;overflow-x:auto}
 .galeria-miniaturas img{width:56px;height:56px;object-fit:contain;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;padding:.3rem}
 .galeria-miniaturas img.activa{border-color:#FF8000}
@@ -139,6 +143,8 @@ table.specs td:last-child{color:#1a2b42;font-weight:600}
 .doc-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:#f8f9fa;border-radius:10px;margin-bottom:.7rem}
 .doc-item .ico{font-size:1.4rem}
 .doc-item a{color:#004080;font-weight:600;text-decoration:none;font-size:.9rem}
+.similares{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid #e2e8f0}
+.similares h2{font-size:1.25rem;color:#003366;margin:0 0 1rem}
 .relacionados{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
 .rel-card{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem;text-decoration:none;text-align:center;transition:.25s}
 .rel-card:hover{border-color:#FF8000;transform:translateY(-3px)}
@@ -243,7 +249,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
 <main>
   <div class="ficha">
     <div class="galeria">
-      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC03781</span><img id="imgPrincipal" src="img/productos/ec03781-porta-filtro-7-8-solder-sanhua.jpg" alt="Porta filtro 7/8 solder" width="675" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
+      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC03781</span><button type="button" class="btn-compartir" id="btnCompartir" aria-label="Compartir el enlace de este producto">🔗 Compartir</button><img id="imgPrincipal" src="img/productos/ec03781-porta-filtro-7-8-solder-sanhua.jpg" alt="Porta filtro 7/8 solder" width="675" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
       <div class="galeria-miniaturas" id="miniaturas"></div>
       <a id="instaladorCtaGaleria"></a>
     </div>
@@ -272,12 +278,12 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
     <button class="tab-btn activa" data-tab="desc">Descripción</button>
     <button class="tab-btn" data-tab="specs">Especificaciones</button>
     <button class="tab-btn" data-tab="doc">Documentación</button>
-    <button class="tab-btn" data-tab="rel">Productos relacionados</button>
   </div>
   <div class="tab-panel activa" id="panel-desc"><p id="pDescripcion">Filtro de línea Sanhua 7/8. Retiene humedad, ácidos y partículas en la línea de refrigerante, protegiendo el sistema.</p></div>
   <div class="tab-panel" id="panel-specs"><table class="specs" id="tablaSpecs"><tr><td>Fabricante</td><td>Sanhua</td></tr><tr><td>Modelo</td><td>HTG 0487s</td></tr></table></div>
   <div class="tab-panel" id="panel-doc"><div id="docContenido"></div></div>
-  <div class="tab-panel" id="panel-rel"><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec03839-llave-de-paso-1-5-8-soldar-sanhua.html"><img src="img/productos/ec03839-llave-de-paso-1-5-8-soldar-sanhua.jpg" alt="Llave de Paso 1 5/8 Soldar" loading="lazy"><span>Llave de Paso 1 5/8 Soldar</span></a><a class="rel-card" href="repuestos/ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua.html"><img src="img/productos/ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua.jpg" alt="Válvula Solenoide 1/2 rosca MDF-A03-06" loading="lazy"><span>Válvula Solenoide 1/2 rosca MDF-A03-06</span></a><a class="rel-card" href="repuestos/ec03552-llave-de-paso-tipo-bola-7-8-sanhua.html"><img src="img/productos/ec03552-llave-de-paso-tipo-bola-7-8-sanhua.jpg" alt="Llave de paso tipo bola 7/8&quot; soldable" loading="lazy"><span>Llave de paso tipo bola 7/8&quot; soldable</span></a><a class="rel-card" href="repuestos/ec03811-presostato-de-alta-automatico-sanhua.html"><img src="img/productos/ec03811-presostato-de-alta-automatico-sanhua.jpg" alt="Presostato de alta automático" loading="lazy"><span>Presostato de alta automático</span></a><a class="rel-card" href="repuestos/ec03837-filtro-secador-3-8-rosca-083-sanhua.html"><img src="img/productos/ec03837-filtro-secador-3-8-rosca-083-sanhua.jpg" alt="Filtro Secador 3/8 Rosca 083" loading="lazy"><span>Filtro Secador 3/8 Rosca 083</span></a><a class="rel-card" href="repuestos/ec03089-filtro-secador-3-8-rosca-163-sanhua.html"><img src="img/productos/ec03089-filtro-secador-3-8-rosca-163-sanhua.jpg" alt="Filtro secador 3/8 rosca 163" loading="lazy"><span>Filtro secador 3/8 rosca 163</span></a></div></div>
+  <!-- Productos similares a la vista, debajo de la descripcion (pedido de Marco, 2026-12-07); antes estaban escondidos en una pestana. -->
+  <section class="similares" aria-labelledby="tSimilares"><h2 id="tSimilares">Productos similares</h2><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec03839-llave-de-paso-1-5-8-soldar-sanhua.html"><img src="img/productos/ec03839-llave-de-paso-1-5-8-soldar-sanhua.jpg" alt="Llave de Paso 1 5/8 Soldar" loading="lazy"><span>Llave de Paso 1 5/8 Soldar</span></a><a class="rel-card" href="repuestos/ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua.html"><img src="img/productos/ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua.jpg" alt="Válvula Solenoide 1/2 rosca MDF-A03-06" loading="lazy"><span>Válvula Solenoide 1/2 rosca MDF-A03-06</span></a><a class="rel-card" href="repuestos/ec03552-llave-de-paso-tipo-bola-7-8-sanhua.html"><img src="img/productos/ec03552-llave-de-paso-tipo-bola-7-8-sanhua.jpg" alt="Llave de paso tipo bola 7/8&quot; soldable" loading="lazy"><span>Llave de paso tipo bola 7/8&quot; soldable</span></a><a class="rel-card" href="repuestos/ec03811-presostato-de-alta-automatico-sanhua.html"><img src="img/productos/ec03811-presostato-de-alta-automatico-sanhua.jpg" alt="Presostato de alta automático" loading="lazy"><span>Presostato de alta automático</span></a><a class="rel-card" href="repuestos/ec03837-filtro-secador-3-8-rosca-083-sanhua.html"><img src="img/productos/ec03837-filtro-secador-3-8-rosca-083-sanhua.jpg" alt="Filtro Secador 3/8 Rosca 083" loading="lazy"><span>Filtro Secador 3/8 Rosca 083</span></a><a class="rel-card" href="repuestos/ec03089-filtro-secador-3-8-rosca-163-sanhua.html"><img src="img/productos/ec03089-filtro-secador-3-8-rosca-163-sanhua.jpg" alt="Filtro secador 3/8 rosca 163" loading="lazy"><span>Filtro secador 3/8 rosca 163</span></a><a class="rel-card" href="repuestos/ec03090-filtro-secador-1-2-rosca-164-sanhua.html"><img src="img/productos/ec03090-filtro-secador-1-2-rosca-164-sanhua.jpg" alt="Filtro secador 1/2 rosca 164" loading="lazy"><span>Filtro secador 1/2 rosca 164</span></a><a class="rel-card" href="repuestos/ec03093-bobina-solenoide-220-240v-sanhua.html"><img src="img/productos/ec03093-bobina-solenoide-220-240v-sanhua.jpg" alt="Bobina Solenoide 220-240V" loading="lazy"><span>Bobina Solenoide 220-240V</span></a></div></section>
 </main>
 
 <footer>
@@ -300,7 +306,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
    de la pagina simplemente no se muestra (ej. sin pdf, sin
    relacionados, una sola imagen en vez de varias).
    ============================================================ */
-const FICHAS = {"ec02651-filtro-eliminador-dml-083s-danfoss":{"nombre":"Filtro eliminador DML 083S","imagenes":["img/productos/ec02651-filtro-eliminador-dml-083s-danfoss.jpg"]},"ec03781-porta-filtro-7-8-solder-sanhua":{"marca":"Sanhua","marcaLogo":"img/marcas/sanhua.png","nombre":"Porta filtro 7/8 solder","sku":"HTG 0487s","categoria":"Válvulas y Reguladores","precio":null,"iva":true,"stock":0,"imagenes":["img/productos/ec03781-porta-filtro-7-8-solder-sanhua.jpg"],"descripcion":"Filtro de línea Sanhua 7/8. Retiene humedad, ácidos y partículas en la línea de refrigerante, protegiendo el sistema.","especificaciones":[["Fabricante","Sanhua"],["Modelo","HTG 0487s"]],"pdf":null,"relacionados":["ec03839-llave-de-paso-1-5-8-soldar-sanhua","ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua","ec03552-llave-de-paso-tipo-bola-7-8-sanhua","ec03811-presostato-de-alta-automatico-sanhua","ec03837-filtro-secador-3-8-rosca-083-sanhua","ec03089-filtro-secador-3-8-rosca-163-sanhua"]},"ec03932-jgo-de-empaques-kit-gskt-set-4b3139pl-bitzer":{"nombre":"JGO de Empaques KIT, GSKT, SET, 4B3139PL Complete Overhaul Gasket SET","imagenes":["img/productos/ec03932-jgo-de-empaques-kit-gskt-set-4b3139pl-bitzer.jpg"]},"ec03839-llave-de-paso-1-5-8-soldar-sanhua":{"nombre":"Llave de Paso 1 5/8 Soldar","imagenes":["img/productos/ec03839-llave-de-paso-1-5-8-soldar-sanhua.jpg"],"oculto":true},"ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua":{"nombre":"Válvula Solenoide 1/2 rosca MDF-A03-06","imagenes":["img/productos/ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua.jpg"],"oculto":true},"ec03552-llave-de-paso-tipo-bola-7-8-sanhua":{"nombre":"Llave de paso tipo bola 7/8\" soldable","imagenes":["img/productos/ec03552-llave-de-paso-tipo-bola-7-8-sanhua.jpg"],"oculto":true},"ec03811-presostato-de-alta-automatico-sanhua":{"nombre":"Presostato de alta automático","imagenes":["img/productos/ec03811-presostato-de-alta-automatico-sanhua.jpg"],"oculto":true},"ec03837-filtro-secador-3-8-rosca-083-sanhua":{"nombre":"Filtro Secador 3/8 Rosca 083","imagenes":["img/productos/ec03837-filtro-secador-3-8-rosca-083-sanhua.jpg"],"oculto":true},"ec03089-filtro-secador-3-8-rosca-163-sanhua":{"nombre":"Filtro secador 3/8 rosca 163","imagenes":["img/productos/ec03089-filtro-secador-3-8-rosca-163-sanhua.jpg"],"oculto":true}};
+const FICHAS = {"ec02651-filtro-eliminador-dml-083s-danfoss":{"nombre":"Filtro eliminador DML 083S","imagenes":["img/productos/ec02651-filtro-eliminador-dml-083s-danfoss.jpg"]},"ec03781-porta-filtro-7-8-solder-sanhua":{"marca":"Sanhua","marcaLogo":"img/marcas/sanhua.png","nombre":"Porta filtro 7/8 solder","sku":"HTG 0487s","categoria":"Válvulas y Reguladores","precio":null,"iva":true,"stock":0,"imagenes":["img/productos/ec03781-porta-filtro-7-8-solder-sanhua.jpg"],"descripcion":"Filtro de línea Sanhua 7/8. Retiene humedad, ácidos y partículas en la línea de refrigerante, protegiendo el sistema.","especificaciones":[["Fabricante","Sanhua"],["Modelo","HTG 0487s"]],"pdf":null,"relacionados":["ec03839-llave-de-paso-1-5-8-soldar-sanhua","ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua","ec03552-llave-de-paso-tipo-bola-7-8-sanhua","ec03811-presostato-de-alta-automatico-sanhua","ec03837-filtro-secador-3-8-rosca-083-sanhua","ec03089-filtro-secador-3-8-rosca-163-sanhua","ec03090-filtro-secador-1-2-rosca-164-sanhua","ec03093-bobina-solenoide-220-240v-sanhua"]},"ec03932-jgo-de-empaques-kit-gskt-set-4b3139pl-bitzer":{"nombre":"JGO de Empaques KIT, GSKT, SET, 4B3139PL Complete Overhaul Gasket SET","imagenes":["img/productos/ec03932-jgo-de-empaques-kit-gskt-set-4b3139pl-bitzer.jpg"]},"ec03839-llave-de-paso-1-5-8-soldar-sanhua":{"nombre":"Llave de Paso 1 5/8 Soldar","imagenes":["img/productos/ec03839-llave-de-paso-1-5-8-soldar-sanhua.jpg"],"oculto":true},"ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua":{"nombre":"Válvula Solenoide 1/2 rosca MDF-A03-06","imagenes":["img/productos/ec03091-valvula-solenoide-1-2-rosca-mdf-a03-sanhua.jpg"],"oculto":true},"ec03552-llave-de-paso-tipo-bola-7-8-sanhua":{"nombre":"Llave de paso tipo bola 7/8\" soldable","imagenes":["img/productos/ec03552-llave-de-paso-tipo-bola-7-8-sanhua.jpg"],"oculto":true},"ec03811-presostato-de-alta-automatico-sanhua":{"nombre":"Presostato de alta automático","imagenes":["img/productos/ec03811-presostato-de-alta-automatico-sanhua.jpg"],"oculto":true},"ec03837-filtro-secador-3-8-rosca-083-sanhua":{"nombre":"Filtro Secador 3/8 Rosca 083","imagenes":["img/productos/ec03837-filtro-secador-3-8-rosca-083-sanhua.jpg"],"oculto":true},"ec03089-filtro-secador-3-8-rosca-163-sanhua":{"nombre":"Filtro secador 3/8 rosca 163","imagenes":["img/productos/ec03089-filtro-secador-3-8-rosca-163-sanhua.jpg"],"oculto":true},"ec03090-filtro-secador-1-2-rosca-164-sanhua":{"nombre":"Filtro secador 1/2 rosca 164","imagenes":["img/productos/ec03090-filtro-secador-1-2-rosca-164-sanhua.jpg"],"oculto":true},"ec03093-bobina-solenoide-220-240v-sanhua":{"nombre":"Bobina Solenoide 220-240V","imagenes":["img/productos/ec03093-bobina-solenoide-220-240v-sanhua.jpg"],"oculto":true}};
 
 // EcuclimaTechvac: precioBase ya es el precio final (ajuste 0); la visibilidad
 // de la linea se lee de techvac-config.js.
@@ -530,5 +536,34 @@ function volverAlCatalogo(){
 }
 </script>
 
+<script>
+/* Boton «Compartir» de la ficha (pedido de Marco, 2026-12-07): en el celular abre el menu de compartir (WhatsApp, correo...);
+   en la computadora copia el enlace de la ficha. Usa el enlace canonico (sin ?utm ni #). */
+(function(){
+  var b = document.getElementById("btnCompartir"); if (!b) return;
+  var txt0 = b.textContent;
+  function enlace(){ var c = document.querySelector('link[rel="canonical"]'); var u = c && c.href; return (u && u.indexOf("/producto.html") < 0) ? u : "https://ecuclima.com" + location.pathname + location.search; }
+  function aviso(t){ b.textContent = t; b.classList.add("ok"); setTimeout(function(){ b.textContent = txt0; b.classList.remove("ok"); }, 2200); }
+  function copiar(u){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(u).then(function(){ aviso("✓ Enlace copiado"); }, function(){ copiarViejo(u); });
+    copiarViejo(u);
+  }
+  function copiarViejo(u){
+    var t = document.createElement("textarea"); t.value = u; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); aviso(ok ? "✓ Enlace copiado" : u);
+  }
+  b.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    var u = enlace(), nombre = (document.getElementById("pNombre") || {}).textContent || document.title;
+    var cod = (document.getElementById("codFoto") || {}).textContent || "";
+    if (typeof gtag === "function") gtag("event", "share", { method: navigator.share ? "menu" : "copiar", content_type: "producto", item_id: cod || u });
+    var movil = window.matchMedia("(pointer:coarse)").matches;
+    if (navigator.share && movil) {
+      navigator.share({ title: nombre, text: nombre + (cod ? " (código " + cod + ")" : "") + " — Ecuclima", url: u }).catch(function(err){ if (err && err.name !== "AbortError") copiar(u); });
+    } else copiar(u);
+  });
+})();
+</script>
 <script src="icebot2.js" defer></script></body>
 </html>

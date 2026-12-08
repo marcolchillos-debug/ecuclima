@@ -94,6 +94,10 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 2rem 4rem}
 .barra-txt{width:140px;flex:none;text-align:center;font-size:0.875rem;font-weight:600;color:#8a94a3;letter-spacing:.02em}
 .cod-foto{position:absolute;top:12px;left:12px;background:rgba(0,64,128,.92);color:#fff;font-size:0.875rem;font-weight:700;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;z-index:2}
 .cod-foto:empty{display:none}
+.btn-compartir{position:absolute;top:56px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:.35rem;background:#fff;color:#004080;border:1.5px solid #004080;font:700 .875rem/1.2 inherit;padding:.4rem .75rem;border-radius:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btn-compartir:hover{background:#004080;color:#fff}
+.btn-compartir:focus-visible{outline:3px solid #FF8000;outline-offset:2px}
+.btn-compartir.ok{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .galeria-miniaturas{display:flex;gap:.5rem;padding:.8rem;overflow-x:auto}
 .galeria-miniaturas img{width:56px;height:56px;object-fit:contain;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;padding:.3rem}
 .galeria-miniaturas img.activa{border-color:#FF8000}
@@ -139,6 +143,8 @@ table.specs td:last-child{color:#1a2b42;font-weight:600}
 .doc-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:#f8f9fa;border-radius:10px;margin-bottom:.7rem}
 .doc-item .ico{font-size:1.4rem}
 .doc-item a{color:#004080;font-weight:600;text-decoration:none;font-size:.9rem}
+.similares{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid #e2e8f0}
+.similares h2{font-size:1.25rem;color:#003366;margin:0 0 1rem}
 .relacionados{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
 .rel-card{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem;text-decoration:none;text-align:center;transition:.25s}
 .rel-card:hover{border-color:#FF8000;transform:translateY(-3px)}
@@ -243,7 +249,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
 <main>
   <div class="ficha">
     <div class="galeria">
-      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto"></span><img id="imgPrincipal" src="img/productos/tcontccmycz256-ecuclimatechvac.jpg" alt="Control centralizado hasta 256 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMYCZ256)" width="900" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
+      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto"></span><button type="button" class="btn-compartir" id="btnCompartir" aria-label="Compartir el enlace de este producto">🔗 Compartir</button><img id="imgPrincipal" src="img/productos/tcontccmycz256-ecuclimatechvac.jpg" alt="Control centralizado hasta 256 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMYCZ256)" width="900" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
       <div class="galeria-miniaturas" id="miniaturas"></div>
       <a id="instaladorCtaGaleria"></a>
     </div>
@@ -272,12 +278,12 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
     <button class="tab-btn activa" data-tab="desc">Descripción</button>
     <button class="tab-btn" data-tab="specs">Especificaciones</button>
     <button class="tab-btn" data-tab="doc">Documentación</button>
-    <button class="tab-btn" data-tab="rel">Productos relacionados</button>
   </div>
   <div class="tab-panel activa" id="panel-desc"><p id="pDescripcion">Aire acondicionado comercial e industrial EcuclimaTechvac. Control centralizado hasta 256 unidades interiores, U-Match, Multisplit, VRF, TVR Smart. Especificacion de fabrica: TVR™ Smart/U-Match/Multi Central Controller 256 units.</p></div>
   <div class="tab-panel" id="panel-specs"><table class="specs" id="tablaSpecs"><tr><td>Modelo</td><td>TCONTCCMYCZ256</td></tr><tr><td>Tipo</td><td>Controles</td></tr><tr><td>Especificacion de fabrica</td><td>TVR™ Smart/U-Match/Multi Central Controller 256 units</td></tr></table></div>
   <div class="tab-panel" id="panel-doc"><div id="docContenido"></div></div>
-  <div class="tab-panel" id="panel-rel"><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/et-tcontsm101afk.html"><img src="img/productos/tcontsm101afk-ecuclimatechvac.jpg" alt="Control de pared, hasta 16 unidades interiores, touch, premium, Wifi, VRF, TVR Smart (TCONTSM101AFK)" loading="lazy"><span>Control de pared, hasta 16 unidades interiores, touch, premium, Wifi, VRF, TVR Smart (TCONTSM101AFK)</span></a><a class="rel-card" href="repuestos/et-tcontccmsa164.html"><img src="img/productos/tcontccmsa164-ecuclimatechvac.jpg" alt="Control centralizado hasta 64 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMSA164)" loading="lazy"><span>Control centralizado hasta 64 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMSA164)</span></a><a class="rel-card" href="repuestos/et-tcontsm301afk.html"><img src="img/productos/tcontsm301afk-ecuclimatechvac.jpg" alt="Control de pared, hasta16 unidades interiores, touch, estándar, VRF, TVR Smart (TCONTSM301AFK)" loading="lazy"><span>Control de pared, hasta16 unidades interiores, touch, estándar, VRF, TVR Smart (TCONTSM301AFK)</span></a><a class="rel-card" href="repuestos/et-tcontccmhcm04a.html"><img src="img/productos/tcontccmhcm04a-ecuclimatechvac.jpg" alt="Gateway Bacnet, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMHCM04A)" loading="lazy"><span>Gateway Bacnet, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMHCM04A)</span></a><a class="rel-card" href="repuestos/et-treceiv5aha0da.html"><img src="img/productos/treceiv5aha0da-ecuclimatechvac.jpg" alt="Receptor inalámbrico para fancoils, U-Match y Multisplit (TRECEIV5AHA0DA)" loading="lazy"><span>Receptor inalámbrico para fancoils, U-Match y Multisplit (TRECEIV5AHA0DA)</span></a><a class="rel-card" href="repuestos/et-tcontadpycja2a.html"><img src="img/productos/tcontadpycja2a-ecuclimatechvac.jpg" alt="Modulo de comunicación RS-485, U-Match y Multisplit (TCONTADPYCJA2A)" loading="lazy"><span>Modulo de comunicación RS-485, U-Match y Multisplit (TCONTADPYCJA2A)</span></a></div></div>
+  <!-- Productos similares a la vista, debajo de la descripcion (pedido de Marco, 2026-12-07); antes estaban escondidos en una pestana. -->
+  <section class="similares" aria-labelledby="tSimilares"><h2 id="tSimilares">Productos similares</h2><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/et-tcontccmsa164.html"><img src="img/productos/tcontccmsa164-ecuclimatechvac.jpg" alt="Control centralizado hasta 64 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMSA164)" loading="lazy"><span>Control centralizado hasta 64 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMSA164)</span></a><a class="rel-card" href="repuestos/et-tcontsm101afk.html"><img src="img/productos/tcontsm101afk-ecuclimatechvac.jpg" alt="Control de pared, hasta 16 unidades interiores, touch, premium, Wifi, VRF, TVR Smart (TCONTSM101AFK)" loading="lazy"><span>Control de pared, hasta 16 unidades interiores, touch, premium, Wifi, VRF, TVR Smart (TCONTSM101AFK)</span></a><a class="rel-card" href="repuestos/et-tcontccmhcm04a.html"><img src="img/productos/tcontccmhcm04a-ecuclimatechvac.jpg" alt="Gateway Bacnet, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMHCM04A)" loading="lazy"><span>Gateway Bacnet, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMHCM04A)</span></a><a class="rel-card" href="repuestos/et-tcontsm301afk.html"><img src="img/productos/tcontsm301afk-ecuclimatechvac.jpg" alt="Control de pared, hasta16 unidades interiores, touch, estándar, VRF, TVR Smart (TCONTSM301AFK)" loading="lazy"><span>Control de pared, hasta16 unidades interiores, touch, estándar, VRF, TVR Smart (TCONTSM301AFK)</span></a><a class="rel-card" href="repuestos/et-treceiv5aha0da.html"><img src="img/productos/treceiv5aha0da-ecuclimatechvac.jpg" alt="Receptor inalámbrico para fancoils, U-Match y Multisplit (TRECEIV5AHA0DA)" loading="lazy"><span>Receptor inalámbrico para fancoils, U-Match y Multisplit (TRECEIV5AHA0DA)</span></a><a class="rel-card" href="repuestos/et-tcontadpycja2a.html"><img src="img/productos/tcontadpycja2a-ecuclimatechvac.jpg" alt="Modulo de comunicación RS-485, U-Match y Multisplit (TCONTADPYCJA2A)" loading="lazy"><span>Modulo de comunicación RS-485, U-Match y Multisplit (TCONTADPYCJA2A)</span></a><a class="rel-card" href="repuestos/et-todk02smhp.html"><img src="img/productos/todk02smhp-ecuclimatechvac.jpg" alt="Branch, Junta de derivación, 2 unidades condensadoras, VRF, TVR Smart (TODK02SMHP)" loading="lazy"><span>Branch, Junta de derivación, 2 unidades condensadoras, VRF, TVR Smart (TODK02SMHP)</span></a><a class="rel-card" href="repuestos/et-todk03smhp.html"><img src="img/productos/todk03smhp-ecuclimatechvac.jpg" alt="Branch, Junta de derivación, 3 unidades condensadoras, VRF, TVR Smart (TODK03SMHP)" loading="lazy"><span>Branch, Junta de derivación, 3 unidades condensadoras, VRF, TVR Smart (TODK03SMHP)</span></a></div></section>
 </main>
 
 <footer>
@@ -300,7 +306,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
    de la pagina simplemente no se muestra (ej. sin pdf, sin
    relacionados, una sola imagen en vez de varias).
    ============================================================ */
-const FICHAS = {"et-tcontccmsa164":{"nombre":"Control centralizado hasta 64 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMSA164)","imagenes":["img/productos/tcontccmsa164-ecuclimatechvac.jpg"]},"et-tcontccmycz256":{"marca":"EcuclimaTechvac","marcaLogo":"","nombre":"Control centralizado hasta 256 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMYCZ256)","sku":"TCONTCCMYCZ256","categoria":"Controles EcuclimaTechvac","precio":null,"precioBase":null,"iva":true,"stock":1,"stockOculto":true,"imagenes":["img/productos/tcontccmycz256-ecuclimatechvac.jpg"],"descripcion":"Aire acondicionado comercial e industrial EcuclimaTechvac. Control centralizado hasta 256 unidades interiores, U-Match, Multisplit, VRF, TVR Smart. Especificacion de fabrica: TVR™ Smart/U-Match/Multi Central Controller 256 units.","especificaciones":[["Modelo","TCONTCCMYCZ256"],["Tipo","Controles"],["Especificacion de fabrica","TVR™ Smart/U-Match/Multi Central Controller 256 units"]],"pdf":null,"relacionados":["et-tcontsm101afk","et-tcontccmsa164","et-tcontsm301afk","et-tcontccmhcm04a","et-treceiv5aha0da","et-tcontadpycja2a"]},"et-tcontsm101afk":{"nombre":"Control de pared, hasta 16 unidades interiores, touch, premium, Wifi, VRF, TVR Smart (TCONTSM101AFK)","imagenes":["img/productos/tcontsm101afk-ecuclimatechvac.jpg"]},"et-tcontsm301afk":{"nombre":"Control de pared, hasta16 unidades interiores, touch, estándar, VRF, TVR Smart (TCONTSM301AFK)","imagenes":["img/productos/tcontsm301afk-ecuclimatechvac.jpg"],"oculto":true},"et-tcontccmhcm04a":{"nombre":"Gateway Bacnet, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMHCM04A)","imagenes":["img/productos/tcontccmhcm04a-ecuclimatechvac.jpg"],"oculto":true},"et-treceiv5aha0da":{"nombre":"Receptor inalámbrico para fancoils, U-Match y Multisplit (TRECEIV5AHA0DA)","imagenes":["img/productos/treceiv5aha0da-ecuclimatechvac.jpg"],"oculto":true},"et-tcontadpycja2a":{"nombre":"Modulo de comunicación RS-485, U-Match y Multisplit (TCONTADPYCJA2A)","imagenes":["img/productos/tcontadpycja2a-ecuclimatechvac.jpg"],"oculto":true}};
+const FICHAS = {"et-tcontccmsa164":{"nombre":"Control centralizado hasta 64 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMSA164)","imagenes":["img/productos/tcontccmsa164-ecuclimatechvac.jpg"]},"et-tcontccmycz256":{"marca":"EcuclimaTechvac","marcaLogo":"","nombre":"Control centralizado hasta 256 unidades interiores, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMYCZ256)","sku":"TCONTCCMYCZ256","categoria":"Controles EcuclimaTechvac","precio":null,"precioBase":null,"iva":true,"stock":1,"stockOculto":true,"imagenes":["img/productos/tcontccmycz256-ecuclimatechvac.jpg"],"descripcion":"Aire acondicionado comercial e industrial EcuclimaTechvac. Control centralizado hasta 256 unidades interiores, U-Match, Multisplit, VRF, TVR Smart. Especificacion de fabrica: TVR™ Smart/U-Match/Multi Central Controller 256 units.","especificaciones":[["Modelo","TCONTCCMYCZ256"],["Tipo","Controles"],["Especificacion de fabrica","TVR™ Smart/U-Match/Multi Central Controller 256 units"]],"pdf":null,"relacionados":["et-tcontccmsa164","et-tcontsm101afk","et-tcontccmhcm04a","et-tcontsm301afk","et-treceiv5aha0da","et-tcontadpycja2a","et-todk02smhp","et-todk03smhp"]},"et-tcontsm101afk":{"nombre":"Control de pared, hasta 16 unidades interiores, touch, premium, Wifi, VRF, TVR Smart (TCONTSM101AFK)","imagenes":["img/productos/tcontsm101afk-ecuclimatechvac.jpg"]},"et-tcontccmhcm04a":{"nombre":"Gateway Bacnet, U-Match, Multisplit, VRF, TVR Smart (TCONTCCMHCM04A)","imagenes":["img/productos/tcontccmhcm04a-ecuclimatechvac.jpg"],"oculto":true},"et-tcontsm301afk":{"nombre":"Control de pared, hasta16 unidades interiores, touch, estándar, VRF, TVR Smart (TCONTSM301AFK)","imagenes":["img/productos/tcontsm301afk-ecuclimatechvac.jpg"],"oculto":true},"et-treceiv5aha0da":{"nombre":"Receptor inalámbrico para fancoils, U-Match y Multisplit (TRECEIV5AHA0DA)","imagenes":["img/productos/treceiv5aha0da-ecuclimatechvac.jpg"],"oculto":true},"et-tcontadpycja2a":{"nombre":"Modulo de comunicación RS-485, U-Match y Multisplit (TCONTADPYCJA2A)","imagenes":["img/productos/tcontadpycja2a-ecuclimatechvac.jpg"],"oculto":true},"et-todk02smhp":{"nombre":"Branch, Junta de derivación, 2 unidades condensadoras, VRF, TVR Smart (TODK02SMHP)","imagenes":["img/productos/todk02smhp-ecuclimatechvac.jpg"],"oculto":true},"et-todk03smhp":{"nombre":"Branch, Junta de derivación, 3 unidades condensadoras, VRF, TVR Smart (TODK03SMHP)","imagenes":["img/productos/todk03smhp-ecuclimatechvac.jpg"],"oculto":true}};
 
 // EcuclimaTechvac: precioBase ya es el precio final (ajuste 0); la visibilidad
 // de la linea se lee de techvac-config.js.
@@ -530,5 +536,34 @@ function volverAlCatalogo(){
 }
 </script>
 
+<script>
+/* Boton «Compartir» de la ficha (pedido de Marco, 2026-12-07): en el celular abre el menu de compartir (WhatsApp, correo...);
+   en la computadora copia el enlace de la ficha. Usa el enlace canonico (sin ?utm ni #). */
+(function(){
+  var b = document.getElementById("btnCompartir"); if (!b) return;
+  var txt0 = b.textContent;
+  function enlace(){ var c = document.querySelector('link[rel="canonical"]'); var u = c && c.href; return (u && u.indexOf("/producto.html") < 0) ? u : "https://ecuclima.com" + location.pathname + location.search; }
+  function aviso(t){ b.textContent = t; b.classList.add("ok"); setTimeout(function(){ b.textContent = txt0; b.classList.remove("ok"); }, 2200); }
+  function copiar(u){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(u).then(function(){ aviso("✓ Enlace copiado"); }, function(){ copiarViejo(u); });
+    copiarViejo(u);
+  }
+  function copiarViejo(u){
+    var t = document.createElement("textarea"); t.value = u; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); aviso(ok ? "✓ Enlace copiado" : u);
+  }
+  b.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    var u = enlace(), nombre = (document.getElementById("pNombre") || {}).textContent || document.title;
+    var cod = (document.getElementById("codFoto") || {}).textContent || "";
+    if (typeof gtag === "function") gtag("event", "share", { method: navigator.share ? "menu" : "copiar", content_type: "producto", item_id: cod || u });
+    var movil = window.matchMedia("(pointer:coarse)").matches;
+    if (navigator.share && movil) {
+      navigator.share({ title: nombre, text: nombre + (cod ? " (código " + cod + ")" : "") + " — Ecuclima", url: u }).catch(function(err){ if (err && err.name !== "AbortError") copiar(u); });
+    } else copiar(u);
+  });
+})();
+</script>
 <script src="icebot2.js" defer></script></body>
 </html>

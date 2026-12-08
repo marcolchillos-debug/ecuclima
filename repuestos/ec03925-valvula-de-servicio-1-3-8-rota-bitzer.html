@@ -94,6 +94,10 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 2rem 4rem}
 .barra-txt{width:140px;flex:none;text-align:center;font-size:0.875rem;font-weight:600;color:#8a94a3;letter-spacing:.02em}
 .cod-foto{position:absolute;top:12px;left:12px;background:rgba(0,64,128,.92);color:#fff;font-size:0.875rem;font-weight:700;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;z-index:2}
 .cod-foto:empty{display:none}
+.btn-compartir{position:absolute;top:56px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:.35rem;background:#fff;color:#004080;border:1.5px solid #004080;font:700 .875rem/1.2 inherit;padding:.4rem .75rem;border-radius:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btn-compartir:hover{background:#004080;color:#fff}
+.btn-compartir:focus-visible{outline:3px solid #FF8000;outline-offset:2px}
+.btn-compartir.ok{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .galeria-miniaturas{display:flex;gap:.5rem;padding:.8rem;overflow-x:auto}
 .galeria-miniaturas img{width:56px;height:56px;object-fit:contain;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;padding:.3rem}
 .galeria-miniaturas img.activa{border-color:#FF8000}
@@ -139,6 +143,8 @@ table.specs td:last-child{color:#1a2b42;font-weight:600}
 .doc-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:#f8f9fa;border-radius:10px;margin-bottom:.7rem}
 .doc-item .ico{font-size:1.4rem}
 .doc-item a{color:#004080;font-weight:600;text-decoration:none;font-size:.9rem}
+.similares{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid #e2e8f0}
+.similares h2{font-size:1.25rem;color:#003366;margin:0 0 1rem}
 .relacionados{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
 .rel-card{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem;text-decoration:none;text-align:center;transition:.25s}
 .rel-card:hover{border-color:#FF8000;transform:translateY(-3px)}
@@ -243,7 +249,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
 <main>
   <div class="ficha">
     <div class="galeria">
-      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC03925</span><img id="imgPrincipal" src="img/productos/ec03925-valvula-de-servicio-1-3-8-rota-bitzer.jpg" alt="Válvula de Servicio 1-3/8&quot;, ROTA 1-3/4&quot;-12 Rota Connection" width="876" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
+      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC03925</span><button type="button" class="btn-compartir" id="btnCompartir" aria-label="Compartir el enlace de este producto">🔗 Compartir</button><img id="imgPrincipal" src="img/productos/ec03925-valvula-de-servicio-1-3-8-rota-bitzer.jpg" alt="Válvula de Servicio 1-3/8&quot;, ROTA 1-3/4&quot;-12 Rota Connection" width="876" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
       <div class="galeria-miniaturas" id="miniaturas"></div>
       <a id="instaladorCtaGaleria"></a>
     </div>
@@ -272,12 +278,12 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
     <button class="tab-btn activa" data-tab="desc">Descripción</button>
     <button class="tab-btn" data-tab="specs">Especificaciones</button>
     <button class="tab-btn" data-tab="doc">Documentación</button>
-    <button class="tab-btn" data-tab="rel">Productos relacionados</button>
   </div>
   <div class="tab-panel activa" id="panel-desc"><p id="pDescripcion">Válvula de servicio/carga Bitzer 3/8&quot;. Punto de acceso para carga, medición y servicio del refrigerante.</p></div>
   <div class="tab-panel" id="panel-specs"><table class="specs" id="tablaSpecs"><tr><td>Fabricante</td><td>Bitzer</td></tr></table></div>
   <div class="tab-panel" id="panel-doc"><div id="docContenido"></div></div>
-  <div class="tab-panel" id="panel-rel"><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec03641-valvula-de-servicio-succi-n-1-5-bitzer.html"><img src="img/productos/ec03641-valvula-de-servicio-succi-n-1-5-bitzer.jpg" alt="Válvula de Servicio Succión 1 5/8" loading="lazy"><span>Válvula de Servicio Succión 1 5/8</span></a><a class="rel-card" href="repuestos/ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer.html"><img src="img/productos/ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer.jpg" alt="Plato para Válvula de Compresor Bitzer, 4HE/6HE NEW Ecoline" loading="lazy"><span>Plato para Válvula de Compresor Bitzer, 4HE/6HE NEW Ecoline</span></a><a class="rel-card" href="repuestos/ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer.html"><img src="img/productos/ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer.jpg" alt="Plato de válvula para compresor 4GE/6GE" loading="lazy"><span>Plato de válvula para compresor 4GE/6GE</span></a><a class="rel-card" href="repuestos/ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer.html"><img src="img/productos/ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer.jpg" alt="Plato para Válvula de Compresor Bitzer 4JE/6JE NEW Ecoline" loading="lazy"><span>Plato para Válvula de Compresor Bitzer 4JE/6JE NEW Ecoline</span></a><a class="rel-card" href="repuestos/ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer.html"><img src="img/productos/ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer.jpg" alt="Válvula de Servicio Descarga (5/8&quot;), 42C-C Oval Flange Valve" loading="lazy"><span>Válvula de Servicio Descarga (5/8&quot;), 42C-C Oval Flange Valve</span></a><a class="rel-card" href="repuestos/ec03927-valvula-de-servico-d54-2-1-8-bitzer.html"><img src="img/productos/ec03927-valvula-de-servico-d54-2-1-8-bitzer.jpg" alt="Válvula de Servicio D54 (2-1/8&quot;)" loading="lazy"><span>Válvula de Servicio D54 (2-1/8&quot;)</span></a></div></div>
+  <!-- Productos similares a la vista, debajo de la descripcion (pedido de Marco, 2026-12-07); antes estaban escondidos en una pestana. -->
+  <section class="similares" aria-labelledby="tSimilares"><h2 id="tSimilares">Productos similares</h2><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec03641-valvula-de-servicio-succi-n-1-5-bitzer.html"><img src="img/productos/ec03641-valvula-de-servicio-succi-n-1-5-bitzer.jpg" alt="Válvula de Servicio Succión 1 5/8" loading="lazy"><span>Válvula de Servicio Succión 1 5/8</span></a><a class="rel-card" href="repuestos/ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer.html"><img src="img/productos/ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer.jpg" alt="Plato para Válvula de Compresor Bitzer, 4HE/6HE NEW Ecoline" loading="lazy"><span>Plato para Válvula de Compresor Bitzer, 4HE/6HE NEW Ecoline</span></a><a class="rel-card" href="repuestos/ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer.html"><img src="img/productos/ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer.jpg" alt="Plato de válvula para compresor 4GE/6GE" loading="lazy"><span>Plato de válvula para compresor 4GE/6GE</span></a><a class="rel-card" href="repuestos/ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer.html"><img src="img/productos/ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer.jpg" alt="Plato para Válvula de Compresor Bitzer 4JE/6JE NEW Ecoline" loading="lazy"><span>Plato para Válvula de Compresor Bitzer 4JE/6JE NEW Ecoline</span></a><a class="rel-card" href="repuestos/ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer.html"><img src="img/productos/ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer.jpg" alt="Válvula de Servicio Descarga (5/8&quot;), 42C-C Oval Flange Valve" loading="lazy"><span>Válvula de Servicio Descarga (5/8&quot;), 42C-C Oval Flange Valve</span></a><a class="rel-card" href="repuestos/ec03927-valvula-de-servico-d54-2-1-8-bitzer.html"><img src="img/productos/ec03927-valvula-de-servico-d54-2-1-8-bitzer.jpg" alt="Válvula de Servicio D54 (2-1/8&quot;)" loading="lazy"><span>Válvula de Servicio D54 (2-1/8&quot;)</span></a><a class="rel-card" href="repuestos/ec03898-plato-de-valvula-para-compresor-bitzer-2ces-bitzer.html"><img src="img/productos/ec03898-plato-de-valvula-para-compresor-bitzer-2ces-bitzer.jpg" alt="Plato de Válvula para Compresor 2CES/4CES NEW Ecoline" loading="lazy"><span>Plato de Válvula para Compresor 2CES/4CES NEW Ecoline</span></a><a class="rel-card" href="repuestos/ec01535-plato-de-valvula-bitzer.html"><img src="img/productos/ec01535-plato-de-valvula-bitzer.jpg" alt="Plato de Válvula para Compresores 4VES" loading="lazy"><span>Plato de Válvula para Compresores 4VES</span></a></div></section>
 </main>
 
 <footer>
@@ -300,7 +306,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
    de la pagina simplemente no se muestra (ej. sin pdf, sin
    relacionados, una sola imagen en vez de varias).
    ============================================================ */
-const FICHAS = {"ec03006-sensor-de-flujo-de-dispersi-on-t-trane":{"nombre":"Sensor de flujo de dispersión térmica","imagenes":["img/productos/ec03006-sensor-de-flujo-de-dispersi-on-t-trane.jpg"]},"ec03925-valvula-de-servicio-1-3-8-rota-bitzer":{"marca":"Bitzer","marcaLogo":"img/marcas/bitzer.png","nombre":"Válvula de Servicio 1-3/8\", ROTA 1-3/4\"-12 Rota Connection","sku":"EC03925","categoria":"Válvulas y Reguladores","precio":null,"iva":true,"stock":1,"imagenes":["img/productos/ec03925-valvula-de-servicio-1-3-8-rota-bitzer.jpg"],"descripcion":"Válvula de servicio/carga Bitzer 3/8\". Punto de acceso para carga, medición y servicio del refrigerante.","especificaciones":[["Fabricante","Bitzer"]],"pdf":null,"relacionados":["ec03641-valvula-de-servicio-succi-n-1-5-bitzer","ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer","ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer","ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer","ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer","ec03927-valvula-de-servico-d54-2-1-8-bitzer"]},"ec02768-pantalla-para-emeter-carel-carel":{"nombre":"Pantalla para eMETER CAREL","imagenes":["img/productos/ec02768-pantalla-para-emeter-carel-carel.jpg"]},"ec03641-valvula-de-servicio-succi-n-1-5-bitzer":{"nombre":"Válvula de Servicio Succión 1 5/8","imagenes":["img/productos/ec03641-valvula-de-servicio-succi-n-1-5-bitzer.jpg"],"oculto":true},"ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer":{"nombre":"Plato para Válvula de Compresor Bitzer, 4HE/6HE NEW Ecoline","imagenes":["img/productos/ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer.jpg"],"oculto":true},"ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer":{"nombre":"Plato de válvula para compresor 4GE/6GE","imagenes":["img/productos/ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer.jpg"],"oculto":true},"ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer":{"nombre":"Plato para Válvula de Compresor Bitzer 4JE/6JE NEW Ecoline","imagenes":["img/productos/ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer.jpg"],"oculto":true},"ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer":{"nombre":"Válvula de Servicio Descarga (5/8\"), 42C-C Oval Flange Valve","imagenes":["img/productos/ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer.jpg"],"oculto":true},"ec03927-valvula-de-servico-d54-2-1-8-bitzer":{"nombre":"Válvula de Servicio D54 (2-1/8\")","imagenes":["img/productos/ec03927-valvula-de-servico-d54-2-1-8-bitzer.jpg"],"oculto":true}};
+const FICHAS = {"ec03006-sensor-de-flujo-de-dispersi-on-t-trane":{"nombre":"Sensor de flujo de dispersión térmica","imagenes":["img/productos/ec03006-sensor-de-flujo-de-dispersi-on-t-trane.jpg"]},"ec03925-valvula-de-servicio-1-3-8-rota-bitzer":{"marca":"Bitzer","marcaLogo":"img/marcas/bitzer.png","nombre":"Válvula de Servicio 1-3/8\", ROTA 1-3/4\"-12 Rota Connection","sku":"EC03925","categoria":"Válvulas y Reguladores","precio":null,"iva":true,"stock":1,"imagenes":["img/productos/ec03925-valvula-de-servicio-1-3-8-rota-bitzer.jpg"],"descripcion":"Válvula de servicio/carga Bitzer 3/8\". Punto de acceso para carga, medición y servicio del refrigerante.","especificaciones":[["Fabricante","Bitzer"]],"pdf":null,"relacionados":["ec03641-valvula-de-servicio-succi-n-1-5-bitzer","ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer","ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer","ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer","ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer","ec03927-valvula-de-servico-d54-2-1-8-bitzer","ec03898-plato-de-valvula-para-compresor-bitzer-2ces-bitzer","ec01535-plato-de-valvula-bitzer"]},"ec02768-pantalla-para-emeter-carel-carel":{"nombre":"Pantalla para eMETER CAREL","imagenes":["img/productos/ec02768-pantalla-para-emeter-carel-carel.jpg"]},"ec03641-valvula-de-servicio-succi-n-1-5-bitzer":{"nombre":"Válvula de Servicio Succión 1 5/8","imagenes":["img/productos/ec03641-valvula-de-servicio-succi-n-1-5-bitzer.jpg"],"oculto":true},"ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer":{"nombre":"Plato para Válvula de Compresor Bitzer, 4HE/6HE NEW Ecoline","imagenes":["img/productos/ec03904-plato-para-valvula-de-compresor-bitzer-4he-bitzer.jpg"],"oculto":true},"ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer":{"nombre":"Plato de válvula para compresor 4GE/6GE","imagenes":["img/productos/ec03154-plato-de-valvula-para-compresor-4ge-6ge-bitzer.jpg"],"oculto":true},"ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer":{"nombre":"Plato para Válvula de Compresor Bitzer 4JE/6JE NEW Ecoline","imagenes":["img/productos/ec03903-plato-para-valvula-de-compresor-bitzer-4je-bitzer.jpg"],"oculto":true},"ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer":{"nombre":"Válvula de Servicio Descarga (5/8\"), 42C-C Oval Flange Valve","imagenes":["img/productos/ec03929-valvula-de-servicio-descarga-5-8-42c-bitzer.jpg"],"oculto":true},"ec03927-valvula-de-servico-d54-2-1-8-bitzer":{"nombre":"Válvula de Servicio D54 (2-1/8\")","imagenes":["img/productos/ec03927-valvula-de-servico-d54-2-1-8-bitzer.jpg"],"oculto":true},"ec03898-plato-de-valvula-para-compresor-bitzer-2ces-bitzer":{"nombre":"Plato de Válvula para Compresor 2CES/4CES NEW Ecoline","imagenes":["img/productos/ec03898-plato-de-valvula-para-compresor-bitzer-2ces-bitzer.jpg"],"oculto":true},"ec01535-plato-de-valvula-bitzer":{"nombre":"Plato de Válvula para Compresores 4VES","imagenes":["img/productos/ec01535-plato-de-valvula-bitzer.jpg"],"oculto":true}};
 
 // EcuclimaTechvac: precioBase ya es el precio final (ajuste 0); la visibilidad
 // de la linea se lee de techvac-config.js.
@@ -530,5 +536,34 @@ function volverAlCatalogo(){
 }
 </script>
 
+<script>
+/* Boton «Compartir» de la ficha (pedido de Marco, 2026-12-07): en el celular abre el menu de compartir (WhatsApp, correo...);
+   en la computadora copia el enlace de la ficha. Usa el enlace canonico (sin ?utm ni #). */
+(function(){
+  var b = document.getElementById("btnCompartir"); if (!b) return;
+  var txt0 = b.textContent;
+  function enlace(){ var c = document.querySelector('link[rel="canonical"]'); var u = c && c.href; return (u && u.indexOf("/producto.html") < 0) ? u : "https://ecuclima.com" + location.pathname + location.search; }
+  function aviso(t){ b.textContent = t; b.classList.add("ok"); setTimeout(function(){ b.textContent = txt0; b.classList.remove("ok"); }, 2200); }
+  function copiar(u){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(u).then(function(){ aviso("✓ Enlace copiado"); }, function(){ copiarViejo(u); });
+    copiarViejo(u);
+  }
+  function copiarViejo(u){
+    var t = document.createElement("textarea"); t.value = u; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); aviso(ok ? "✓ Enlace copiado" : u);
+  }
+  b.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    var u = enlace(), nombre = (document.getElementById("pNombre") || {}).textContent || document.title;
+    var cod = (document.getElementById("codFoto") || {}).textContent || "";
+    if (typeof gtag === "function") gtag("event", "share", { method: navigator.share ? "menu" : "copiar", content_type: "producto", item_id: cod || u });
+    var movil = window.matchMedia("(pointer:coarse)").matches;
+    if (navigator.share && movil) {
+      navigator.share({ title: nombre, text: nombre + (cod ? " (código " + cod + ")" : "") + " — Ecuclima", url: u }).catch(function(err){ if (err && err.name !== "AbortError") copiar(u); });
+    } else copiar(u);
+  });
+})();
+</script>
 <script src="icebot2.js" defer></script></body>
 </html>

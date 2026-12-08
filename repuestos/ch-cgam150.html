@@ -94,6 +94,10 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 2rem 4rem}
 .barra-txt{width:140px;flex:none;text-align:center;font-size:0.875rem;font-weight:600;color:#8a94a3;letter-spacing:.02em}
 .cod-foto{position:absolute;top:12px;left:12px;background:rgba(0,64,128,.92);color:#fff;font-size:0.875rem;font-weight:700;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;z-index:2}
 .cod-foto:empty{display:none}
+.btn-compartir{position:absolute;top:56px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:.35rem;background:#fff;color:#004080;border:1.5px solid #004080;font:700 .875rem/1.2 inherit;padding:.4rem .75rem;border-radius:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btn-compartir:hover{background:#004080;color:#fff}
+.btn-compartir:focus-visible{outline:3px solid #FF8000;outline-offset:2px}
+.btn-compartir.ok{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .galeria-miniaturas{display:flex;gap:.5rem;padding:.8rem;overflow-x:auto}
 .galeria-miniaturas img{width:56px;height:56px;object-fit:contain;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;padding:.3rem}
 .galeria-miniaturas img.activa{border-color:#FF8000}
@@ -139,6 +143,8 @@ table.specs td:last-child{color:#1a2b42;font-weight:600}
 .doc-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:#f8f9fa;border-radius:10px;margin-bottom:.7rem}
 .doc-item .ico{font-size:1.4rem}
 .doc-item a{color:#004080;font-weight:600;text-decoration:none;font-size:.9rem}
+.similares{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid #e2e8f0}
+.similares h2{font-size:1.25rem;color:#003366;margin:0 0 1rem}
 .relacionados{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
 .rel-card{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem;text-decoration:none;text-align:center;transition:.25s}
 .rel-card:hover{border-color:#FF8000;transform:translateY(-3px)}
@@ -243,7 +249,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
 <main>
   <div class="ficha">
     <div class="galeria">
-      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto"></span><img id="imgPrincipal" src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM150" width="624" height="624" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
+      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto"></span><button type="button" class="btn-compartir" id="btnCompartir" aria-label="Compartir el enlace de este producto">🔗 Compartir</button><img id="imgPrincipal" src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM150" width="624" height="624" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
       <div class="galeria-miniaturas" id="miniaturas"></div>
       <a id="instaladorCtaGaleria"></a>
     </div>
@@ -272,12 +278,12 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
     <button class="tab-btn activa" data-tab="desc">Descripción</button>
     <button class="tab-btn" data-tab="specs">Especificaciones</button>
     <button class="tab-btn" data-tab="doc">Documentación</button>
-    <button class="tab-btn" data-tab="rel">Productos relacionados</button>
   </div>
   <div class="tab-panel activa" id="panel-desc"><p id="pDescripcion">Chiller Trane serie CGAM, condensado por aire. Capacidad 407.4 kW frigoríficos (143.5 kW eléctricos). Dimensiones 2344 × 2273 × 4230 mm, peso 3822 kg. Se cotiza por proyecto.</p></div>
   <div class="tab-panel" id="panel-specs"><table class="specs" id="tablaSpecs"><tr><td>Modelo</td><td>CGAM150</td></tr><tr><td>Serie</td><td>CGAM — condensado por aire</td></tr><tr><td>Capacidad frigorífica</td><td>407.4 kW</td></tr><tr><td>Consumo eléctrico</td><td>143.5 kW</td></tr><tr><td>Dimensiones</td><td>2344 × 2273 × 4230 mm</td></tr><tr><td>Peso</td><td>3822 kg</td></tr></table></div>
   <div class="tab-panel" id="panel-doc"><div id="docContenido"></div></div>
-  <div class="tab-panel" id="panel-rel"><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ch-cgam160.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM160" loading="lazy"><span>Chiller Trane CGAM160</span></a><a class="rel-card" href="repuestos/ch-cgam140.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM140" loading="lazy"><span>Chiller Trane CGAM140</span></a><a class="rel-card" href="repuestos/ch-cgam170.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM170" loading="lazy"><span>Chiller Trane CGAM170</span></a><a class="rel-card" href="repuestos/ch-cgam120.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM120" loading="lazy"><span>Chiller Trane CGAM120</span></a><a class="rel-card" href="repuestos/ch-cgam20.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM20" loading="lazy"><span>Chiller Trane CGAM20</span></a><a class="rel-card" href="repuestos/ch-cgam110.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM110" loading="lazy"><span>Chiller Trane CGAM110</span></a></div></div>
+  <!-- Productos similares a la vista, debajo de la descripcion (pedido de Marco, 2026-12-07); antes estaban escondidos en una pestana. -->
+  <section class="similares" aria-labelledby="tSimilares"><h2 id="tSimilares">Productos similares</h2><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ch-cgam160.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM160" loading="lazy"><span>Chiller Trane CGAM160</span></a><a class="rel-card" href="repuestos/ch-cgam140.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM140" loading="lazy"><span>Chiller Trane CGAM140</span></a><a class="rel-card" href="repuestos/ch-cgam170.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM170" loading="lazy"><span>Chiller Trane CGAM170</span></a><a class="rel-card" href="repuestos/ch-cgam120.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM120" loading="lazy"><span>Chiller Trane CGAM120</span></a><a class="rel-card" href="repuestos/ch-cgam20.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM20" loading="lazy"><span>Chiller Trane CGAM20</span></a><a class="rel-card" href="repuestos/ch-cgam110.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM110" loading="lazy"><span>Chiller Trane CGAM110</span></a><a class="rel-card" href="repuestos/ch-cgam23.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM23" loading="lazy"><span>Chiller Trane CGAM23</span></a><a class="rel-card" href="repuestos/ch-cgam100.html"><img src="img/productos/chiller-cgam-trane.jpg" alt="Chiller Trane CGAM100" loading="lazy"><span>Chiller Trane CGAM100</span></a></div></section>
 </main>
 
 <footer>
@@ -300,7 +306,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
    de la pagina simplemente no se muestra (ej. sin pdf, sin
    relacionados, una sola imagen en vez de varias).
    ============================================================ */
-const FICHAS = {"ch-cgam140":{"nombre":"Chiller Trane CGAM140","imagenes":["img/productos/chiller-cgam-trane.jpg"]},"ch-cgam150":{"marca":"Trane","marcaLogo":"","nombre":"Chiller Trane CGAM150","sku":"CGAM150","categoria":"Chiller CGAM","precio":null,"iva":true,"stock":0,"imagenes":["img/productos/chiller-cgam-trane.jpg"],"descripcion":"Chiller Trane serie CGAM, condensado por aire. Capacidad 407.4 kW frigoríficos (143.5 kW eléctricos). Dimensiones 2344 × 2273 × 4230 mm, peso 3822 kg. Se cotiza por proyecto.","especificaciones":[["Modelo","CGAM150"],["Serie","CGAM — condensado por aire"],["Capacidad frigorífica","407.4 kW"],["Consumo eléctrico","143.5 kW"],["Dimensiones","2344 × 2273 × 4230 mm"],["Peso","3822 kg"]],"pdf":"docs/trane/cgam-catalogo.pdf","relacionados":["ch-cgam160","ch-cgam140","ch-cgam170","ch-cgam120","ch-cgam20","ch-cgam110"]},"ch-cgam160":{"nombre":"Chiller Trane CGAM160","imagenes":["img/productos/chiller-cgam-trane.jpg"]},"ch-cgam170":{"nombre":"Chiller Trane CGAM170","imagenes":["img/productos/chiller-cgam-trane.jpg"],"oculto":true},"ch-cgam120":{"nombre":"Chiller Trane CGAM120","imagenes":["img/productos/chiller-cgam-trane.jpg"],"oculto":true},"ch-cgam20":{"nombre":"Chiller Trane CGAM20","imagenes":["img/productos/chiller-cgam-trane.jpg"],"oculto":true},"ch-cgam110":{"nombre":"Chiller Trane CGAM110","imagenes":["img/productos/chiller-cgam-trane.jpg"],"oculto":true}};
+const FICHAS = {"ch-cgam140":{"nombre":"Chiller Trane CGAM140","imagenes":["img/productos/chiller-cgam-trane.jpg"]},"ch-cgam150":{"marca":"Trane","marcaLogo":"","nombre":"Chiller Trane CGAM150","sku":"CGAM150","categoria":"Chiller CGAM","precio":null,"iva":true,"stock":0,"imagenes":["img/productos/chiller-cgam-trane.jpg"],"descripcion":"Chiller Trane serie CGAM, condensado por aire. Capacidad 407.4 kW frigoríficos (143.5 kW eléctricos). Dimensiones 2344 × 2273 × 4230 mm, peso 3822 kg. Se cotiza por proyecto.","especificaciones":[["Modelo","CGAM150"],["Serie","CGAM — condensado por aire"],["Capacidad frigorífica","407.4 kW"],["Consumo eléctrico","143.5 kW"],["Dimensiones","2344 × 2273 × 4230 mm"],["Peso","3822 kg"]],"pdf":"docs/trane/cgam-catalogo.pdf","relacionados":["ch-cgam160","ch-cgam140","ch-cgam170","ch-cgam120","ch-cgam20","ch-cgam110","ch-cgam23","ch-cgam100"]},"ch-cgam160":{"nombre":"Chiller Trane CGAM160","imagenes":["img/productos/chiller-cgam-trane.jpg"]},"ch-cgam170":{"nombre":"Chiller Trane CGAM170","imagenes":["img/productos/chiller-cgam-trane.jpg"],"oculto":true},"ch-cgam120":{"nombre":"Chiller Trane CGAM120","imagenes":["img/productos/chiller-cgam-trane.jpg"],"oculto":true},"ch-cgam20":{"nombre":"Chiller Trane CGAM20","imagenes":["img/productos/chiller-cgam-trane.jpg"],"oculto":true},"ch-cgam110":{"nombre":"Chiller Trane CGAM110","imagenes":["img/productos/chiller-cgam-trane.jpg"],"oculto":true},"ch-cgam23":{"nombre":"Chiller Trane CGAM23","imagenes":["img/productos/chiller-cgam-trane.jpg"],"oculto":true},"ch-cgam100":{"nombre":"Chiller Trane CGAM100","imagenes":["img/productos/chiller-cgam-trane.jpg"],"oculto":true}};
 
 // EcuclimaTechvac: precioBase ya es el precio final (ajuste 0); la visibilidad
 // de la linea se lee de techvac-config.js.
@@ -530,5 +536,34 @@ function volverAlCatalogo(){
 }
 </script>
 
+<script>
+/* Boton «Compartir» de la ficha (pedido de Marco, 2026-12-07): en el celular abre el menu de compartir (WhatsApp, correo...);
+   en la computadora copia el enlace de la ficha. Usa el enlace canonico (sin ?utm ni #). */
+(function(){
+  var b = document.getElementById("btnCompartir"); if (!b) return;
+  var txt0 = b.textContent;
+  function enlace(){ var c = document.querySelector('link[rel="canonical"]'); var u = c && c.href; return (u && u.indexOf("/producto.html") < 0) ? u : "https://ecuclima.com" + location.pathname + location.search; }
+  function aviso(t){ b.textContent = t; b.classList.add("ok"); setTimeout(function(){ b.textContent = txt0; b.classList.remove("ok"); }, 2200); }
+  function copiar(u){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(u).then(function(){ aviso("✓ Enlace copiado"); }, function(){ copiarViejo(u); });
+    copiarViejo(u);
+  }
+  function copiarViejo(u){
+    var t = document.createElement("textarea"); t.value = u; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); aviso(ok ? "✓ Enlace copiado" : u);
+  }
+  b.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    var u = enlace(), nombre = (document.getElementById("pNombre") || {}).textContent || document.title;
+    var cod = (document.getElementById("codFoto") || {}).textContent || "";
+    if (typeof gtag === "function") gtag("event", "share", { method: navigator.share ? "menu" : "copiar", content_type: "producto", item_id: cod || u });
+    var movil = window.matchMedia("(pointer:coarse)").matches;
+    if (navigator.share && movil) {
+      navigator.share({ title: nombre, text: nombre + (cod ? " (código " + cod + ")" : "") + " — Ecuclima", url: u }).catch(function(err){ if (err && err.name !== "AbortError") copiar(u); });
+    } else copiar(u);
+  });
+})();
+</script>
 <script src="icebot2.js" defer></script></body>
 </html>

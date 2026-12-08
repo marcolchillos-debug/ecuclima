@@ -94,6 +94,10 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 2rem 4rem}
 .barra-txt{width:140px;flex:none;text-align:center;font-size:0.875rem;font-weight:600;color:#8a94a3;letter-spacing:.02em}
 .cod-foto{position:absolute;top:12px;left:12px;background:rgba(0,64,128,.92);color:#fff;font-size:0.875rem;font-weight:700;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;z-index:2}
 .cod-foto:empty{display:none}
+.btn-compartir{position:absolute;top:56px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:.35rem;background:#fff;color:#004080;border:1.5px solid #004080;font:700 .875rem/1.2 inherit;padding:.4rem .75rem;border-radius:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btn-compartir:hover{background:#004080;color:#fff}
+.btn-compartir:focus-visible{outline:3px solid #FF8000;outline-offset:2px}
+.btn-compartir.ok{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .galeria-miniaturas{display:flex;gap:.5rem;padding:.8rem;overflow-x:auto}
 .galeria-miniaturas img{width:56px;height:56px;object-fit:contain;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;padding:.3rem}
 .galeria-miniaturas img.activa{border-color:#FF8000}
@@ -139,6 +143,8 @@ table.specs td:last-child{color:#1a2b42;font-weight:600}
 .doc-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:#f8f9fa;border-radius:10px;margin-bottom:.7rem}
 .doc-item .ico{font-size:1.4rem}
 .doc-item a{color:#004080;font-weight:600;text-decoration:none;font-size:.9rem}
+.similares{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid #e2e8f0}
+.similares h2{font-size:1.25rem;color:#003366;margin:0 0 1rem}
 .relacionados{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
 .rel-card{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem;text-decoration:none;text-align:center;transition:.25s}
 .rel-card:hover{border-color:#FF8000;transform:translateY(-3px)}
@@ -243,7 +249,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
 <main>
   <div class="ficha">
     <div class="galeria">
-      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto"></span><img id="imgPrincipal" src="img/productos/4tvc0048rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 47800 Btu/h, R-410A (4TVC0048RF000AA) — rejilla se vende por separado" width="900" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
+      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto"></span><button type="button" class="btn-compartir" id="btnCompartir" aria-label="Compartir el enlace de este producto">🔗 Compartir</button><img id="imgPrincipal" src="img/productos/4tvc0048rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 47800 Btu/h, R-410A (4TVC0048RF000AA) — rejilla se vende por separado" width="900" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
       <div class="galeria-miniaturas" id="miniaturas"></div>
       <a id="instaladorCtaGaleria"></a>
     </div>
@@ -272,12 +278,12 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
     <button class="tab-btn activa" data-tab="desc">Descripción</button>
     <button class="tab-btn" data-tab="specs">Especificaciones</button>
     <button class="tab-btn" data-tab="doc">Documentación</button>
-    <button class="tab-btn" data-tab="rel">Productos relacionados</button>
   </div>
   <div class="tab-panel activa" id="panel-desc"><p id="pDescripcion">Aire acondicionado comercial e industrial EcuclimaTechvac. Cassette de 4 vías, VRF, TVR Smart, 47800 Btu/h, R-410A. La rejilla/panel decorativo se vende por separado. Especificacion de fabrica: TVR SMART 48 MBH 4-way Casette 220-240/50-60/1.</p></div>
   <div class="tab-panel" id="panel-specs"><table class="specs" id="tablaSpecs"><tr><td>Modelo</td><td>4TVC0048RF000AA</td></tr><tr><td>Tipo</td><td>Cassette 4 vías</td></tr><tr><td>Especificacion de fabrica</td><td>TVR SMART 48 MBH 4-way Casette 220-240/50-60/1</td></tr></table></div>
   <div class="tab-panel" id="panel-doc"><div id="docContenido"></div></div>
-  <div class="tab-panel" id="panel-rel"><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/et-4tvc0055rf000aa.html"><img src="img/productos/4tvc0055rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 54600 Btu/h, R-410A (4TVC0055RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 54600 Btu/h, R-410A (4TVC0055RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0038rf000aa.html"><img src="img/productos/4tvc0038rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 38200 Btu/h, R-410A (4TVC0038RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 38200 Btu/h, R-410A (4TVC0038RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0007rf000aa.html"><img src="img/productos/4tvc0007rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVC0007RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVC0007RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0030rf000aa.html"><img src="img/productos/4tvc0030rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVC0030RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVC0030RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0009rf000aa.html"><img src="img/productos/4tvc0009rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 9500 Btu/h, R-410A (4TVC0009RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 9500 Btu/h, R-410A (4TVC0009RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0027rf000aa.html"><img src="img/productos/4tvc0027rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVC0027RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVC0027RF000AA) — rejilla se vende por separado</span></a></div></div>
+  <!-- Productos similares a la vista, debajo de la descripcion (pedido de Marco, 2026-12-07); antes estaban escondidos en una pestana. -->
+  <section class="similares" aria-labelledby="tSimilares"><h2 id="tSimilares">Productos similares</h2><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/et-4tvc0007rf000aa.html"><img src="img/productos/4tvc0007rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVC0007RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVC0007RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0009rf000aa.html"><img src="img/productos/4tvc0009rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 9500 Btu/h, R-410A (4TVC0009RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 9500 Btu/h, R-410A (4TVC0009RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0012rf000aa.html"><img src="img/productos/4tvc0012rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 12300 Btu/h, R-410A (4TVC0012RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 12300 Btu/h, R-410A (4TVC0012RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0015rf000aa.html"><img src="img/productos/4tvc0015rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 15300 Btu/h, R-410A (4TVC0015RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 15300 Btu/h, R-410A (4TVC0015RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0055rf000aa.html"><img src="img/productos/4tvc0055rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 54600 Btu/h, R-410A (4TVC0055RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 54600 Btu/h, R-410A (4TVC0055RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0038rf000aa.html"><img src="img/productos/4tvc0038rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 38200 Btu/h, R-410A (4TVC0038RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 38200 Btu/h, R-410A (4TVC0038RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0030rf000aa.html"><img src="img/productos/4tvc0030rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVC0030RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVC0030RF000AA) — rejilla se vende por separado</span></a><a class="rel-card" href="repuestos/et-4tvc0027rf000aa.html"><img src="img/productos/4tvc0027rf000aa-ecuclimatechvac.jpg" alt="Cassette de 4 vías, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVC0027RF000AA) — rejilla se vende por separado" loading="lazy"><span>Cassette de 4 vías, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVC0027RF000AA) — rejilla se vende por separado</span></a></div></section>
 </main>
 
 <footer>
@@ -300,7 +306,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
    de la pagina simplemente no se muestra (ej. sin pdf, sin
    relacionados, una sola imagen en vez de varias).
    ============================================================ */
-const FICHAS = {"et-4tvc0038rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 38200 Btu/h, R-410A (4TVC0038RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0038rf000aa-ecuclimatechvac.jpg"]},"et-4tvc0048rf000aa":{"marca":"EcuclimaTechvac","marcaLogo":"","nombre":"Cassette de 4 vías, VRF, TVR Smart, 47800 Btu/h, R-410A (4TVC0048RF000AA) — rejilla se vende por separado","sku":"4TVC0048RF000AA","categoria":"Cassette 4 vías EcuclimaTechvac","precio":1221.48,"precioBase":1221.48,"iva":true,"stock":1,"stockOculto":true,"imagenes":["img/productos/4tvc0048rf000aa-ecuclimatechvac.jpg"],"descripcion":"Aire acondicionado comercial e industrial EcuclimaTechvac. Cassette de 4 vías, VRF, TVR Smart, 47800 Btu/h, R-410A. La rejilla/panel decorativo se vende por separado. Especificacion de fabrica: TVR SMART 48 MBH 4-way Casette 220-240/50-60/1.","especificaciones":[["Modelo","4TVC0048RF000AA"],["Tipo","Cassette 4 vías"],["Especificacion de fabrica","TVR SMART 48 MBH 4-way Casette 220-240/50-60/1"]],"pdf":null,"relacionados":["et-4tvc0055rf000aa","et-4tvc0038rf000aa","et-4tvc0007rf000aa","et-4tvc0030rf000aa","et-4tvc0009rf000aa","et-4tvc0027rf000aa"]},"et-4tvc0055rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 54600 Btu/h, R-410A (4TVC0055RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0055rf000aa-ecuclimatechvac.jpg"]},"et-4tvc0007rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVC0007RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0007rf000aa-ecuclimatechvac.jpg"],"oculto":true},"et-4tvc0030rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVC0030RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0030rf000aa-ecuclimatechvac.jpg"],"oculto":true},"et-4tvc0009rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 9500 Btu/h, R-410A (4TVC0009RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0009rf000aa-ecuclimatechvac.jpg"],"oculto":true},"et-4tvc0027rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVC0027RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0027rf000aa-ecuclimatechvac.jpg"],"oculto":true}};
+const FICHAS = {"et-4tvc0038rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 38200 Btu/h, R-410A (4TVC0038RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0038rf000aa-ecuclimatechvac.jpg"]},"et-4tvc0048rf000aa":{"marca":"EcuclimaTechvac","marcaLogo":"","nombre":"Cassette de 4 vías, VRF, TVR Smart, 47800 Btu/h, R-410A (4TVC0048RF000AA) — rejilla se vende por separado","sku":"4TVC0048RF000AA","categoria":"Cassette 4 vías EcuclimaTechvac","precio":1221.48,"precioBase":1221.48,"iva":true,"stock":1,"stockOculto":true,"imagenes":["img/productos/4tvc0048rf000aa-ecuclimatechvac.jpg"],"descripcion":"Aire acondicionado comercial e industrial EcuclimaTechvac. Cassette de 4 vías, VRF, TVR Smart, 47800 Btu/h, R-410A. La rejilla/panel decorativo se vende por separado. Especificacion de fabrica: TVR SMART 48 MBH 4-way Casette 220-240/50-60/1.","especificaciones":[["Modelo","4TVC0048RF000AA"],["Tipo","Cassette 4 vías"],["Especificacion de fabrica","TVR SMART 48 MBH 4-way Casette 220-240/50-60/1"]],"pdf":null,"relacionados":["et-4tvc0007rf000aa","et-4tvc0009rf000aa","et-4tvc0012rf000aa","et-4tvc0015rf000aa","et-4tvc0055rf000aa","et-4tvc0038rf000aa","et-4tvc0030rf000aa","et-4tvc0027rf000aa"]},"et-4tvc0055rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 54600 Btu/h, R-410A (4TVC0055RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0055rf000aa-ecuclimatechvac.jpg"]},"et-4tvc0007rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 7500 Btu/h, R-410A (4TVC0007RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0007rf000aa-ecuclimatechvac.jpg"],"oculto":true},"et-4tvc0009rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 9500 Btu/h, R-410A (4TVC0009RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0009rf000aa-ecuclimatechvac.jpg"],"oculto":true},"et-4tvc0012rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 12300 Btu/h, R-410A (4TVC0012RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0012rf000aa-ecuclimatechvac.jpg"],"oculto":true},"et-4tvc0015rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 15300 Btu/h, R-410A (4TVC0015RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0015rf000aa-ecuclimatechvac.jpg"],"oculto":true},"et-4tvc0030rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 30700 Btu/h, R-410A (4TVC0030RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0030rf000aa-ecuclimatechvac.jpg"],"oculto":true},"et-4tvc0027rf000aa":{"nombre":"Cassette de 4 vías, VRF, TVR Smart, 27300 Btu/h, R-410A (4TVC0027RF000AA) — rejilla se vende por separado","imagenes":["img/productos/4tvc0027rf000aa-ecuclimatechvac.jpg"],"oculto":true}};
 
 // EcuclimaTechvac: precioBase ya es el precio final (ajuste 0); la visibilidad
 // de la linea se lee de techvac-config.js.
@@ -530,5 +536,34 @@ function volverAlCatalogo(){
 }
 </script>
 
+<script>
+/* Boton «Compartir» de la ficha (pedido de Marco, 2026-12-07): en el celular abre el menu de compartir (WhatsApp, correo...);
+   en la computadora copia el enlace de la ficha. Usa el enlace canonico (sin ?utm ni #). */
+(function(){
+  var b = document.getElementById("btnCompartir"); if (!b) return;
+  var txt0 = b.textContent;
+  function enlace(){ var c = document.querySelector('link[rel="canonical"]'); var u = c && c.href; return (u && u.indexOf("/producto.html") < 0) ? u : "https://ecuclima.com" + location.pathname + location.search; }
+  function aviso(t){ b.textContent = t; b.classList.add("ok"); setTimeout(function(){ b.textContent = txt0; b.classList.remove("ok"); }, 2200); }
+  function copiar(u){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(u).then(function(){ aviso("✓ Enlace copiado"); }, function(){ copiarViejo(u); });
+    copiarViejo(u);
+  }
+  function copiarViejo(u){
+    var t = document.createElement("textarea"); t.value = u; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); aviso(ok ? "✓ Enlace copiado" : u);
+  }
+  b.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    var u = enlace(), nombre = (document.getElementById("pNombre") || {}).textContent || document.title;
+    var cod = (document.getElementById("codFoto") || {}).textContent || "";
+    if (typeof gtag === "function") gtag("event", "share", { method: navigator.share ? "menu" : "copiar", content_type: "producto", item_id: cod || u });
+    var movil = window.matchMedia("(pointer:coarse)").matches;
+    if (navigator.share && movil) {
+      navigator.share({ title: nombre, text: nombre + (cod ? " (código " + cod + ")" : "") + " — Ecuclima", url: u }).catch(function(err){ if (err && err.name !== "AbortError") copiar(u); });
+    } else copiar(u);
+  });
+})();
+</script>
 <script src="icebot2.js" defer></script></body>
 </html>

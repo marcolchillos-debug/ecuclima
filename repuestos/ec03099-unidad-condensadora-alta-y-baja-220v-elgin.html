@@ -94,6 +94,10 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 2rem 4rem}
 .barra-txt{width:140px;flex:none;text-align:center;font-size:0.875rem;font-weight:600;color:#8a94a3;letter-spacing:.02em}
 .cod-foto{position:absolute;top:12px;left:12px;background:rgba(0,64,128,.92);color:#fff;font-size:0.875rem;font-weight:700;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;z-index:2}
 .cod-foto:empty{display:none}
+.btn-compartir{position:absolute;top:56px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:.35rem;background:#fff;color:#004080;border:1.5px solid #004080;font:700 .875rem/1.2 inherit;padding:.4rem .75rem;border-radius:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btn-compartir:hover{background:#004080;color:#fff}
+.btn-compartir:focus-visible{outline:3px solid #FF8000;outline-offset:2px}
+.btn-compartir.ok{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .galeria-miniaturas{display:flex;gap:.5rem;padding:.8rem;overflow-x:auto}
 .galeria-miniaturas img{width:56px;height:56px;object-fit:contain;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;padding:.3rem}
 .galeria-miniaturas img.activa{border-color:#FF8000}
@@ -139,6 +143,8 @@ table.specs td:last-child{color:#1a2b42;font-weight:600}
 .doc-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:#f8f9fa;border-radius:10px;margin-bottom:.7rem}
 .doc-item .ico{font-size:1.4rem}
 .doc-item a{color:#004080;font-weight:600;text-decoration:none;font-size:.9rem}
+.similares{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid #e2e8f0}
+.similares h2{font-size:1.25rem;color:#003366;margin:0 0 1rem}
 .relacionados{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
 .rel-card{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem;text-decoration:none;text-align:center;transition:.25s}
 .rel-card:hover{border-color:#FF8000;transform:translateY(-3px)}
@@ -243,7 +249,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
 <main>
   <div class="ficha">
     <div class="galeria">
-      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC03099</span><img id="imgPrincipal" src="img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin.jpg" alt="Unidad Condensadora alta y baja 220V" width="900" height="675" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
+      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC03099</span><button type="button" class="btn-compartir" id="btnCompartir" aria-label="Compartir el enlace de este producto">🔗 Compartir</button><img id="imgPrincipal" src="img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin.jpg" alt="Unidad Condensadora alta y baja 220V" width="900" height="675" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
       <div class="galeria-miniaturas" id="miniaturas"><img src="img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin.jpg" alt="Unidad Condensadora alta y baja 220V vista 1" class="activa"><img src="img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-2.jpg" alt="Unidad Condensadora alta y baja 220V vista 2"><img src="img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-3.jpg" alt="Unidad Condensadora alta y baja 220V vista 3"><img src="img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-4.jpg" alt="Unidad Condensadora alta y baja 220V vista 4"><img src="img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-5.jpg" alt="Unidad Condensadora alta y baja 220V vista 5"></div>
       <a id="instaladorCtaGaleria"></a>
     </div>
@@ -272,12 +278,12 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
     <button class="tab-btn activa" data-tab="desc">Descripción</button>
     <button class="tab-btn" data-tab="specs">Especificaciones</button>
     <button class="tab-btn" data-tab="doc">Documentación</button>
-    <button class="tab-btn" data-tab="rel">Productos relacionados</button>
   </div>
   <div class="tab-panel activa" id="panel-desc"><p id="pDescripcion">Unidad Condensadora alta y baja 220V. Marca ELGIN. Modelo FLEX500X6C-04D. Código Ecuclima EC03099. Categoría: Compresores y Repuestos. Consulta la disponibilidad. Envío a todo Ecuador. Confirma la compatibilidad con la oficina por WhatsApp antes de comprar.</p></div>
   <div class="tab-panel" id="panel-specs"><table class="specs" id="tablaSpecs"><tr><td>Fabricante</td><td>ELGIN</td></tr><tr><td>Modelo</td><td>FLEX500X6C-04D</td></tr></table></div>
   <div class="tab-panel" id="panel-doc"><div id="docContenido"></div></div>
-  <div class="tab-panel" id="panel-rel"><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca.html"><img src="img/productos/ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca.jpg" alt="Presostato de condensadora FLEX500X6C-04D" loading="lazy"><span>Presostato de condensadora FLEX500X6C-04D</span></a><a class="rel-card" href="repuestos/ec03077-filtro-de-felpa-sin-marca.html"><img src="img/productos/ec03077-filtro-de-felpa-sin-marca.jpg" alt="Filtro de Felpa" loading="lazy"><span>Filtro de Felpa</span></a><a class="rel-card" href="repuestos/ec03150-motor-ventilador-con-rejilla-ziehl-abegg.html"><img src="img/productos/ec03150-motor-ventilador-con-rejilla-ziehl-abegg.jpg" alt="Motor Ventilador con Rejilla" loading="lazy"><span>Motor Ventilador con Rejilla</span></a><a class="rel-card" href="repuestos/ec03075-prueba-de-acidez-test-de-acidez-sin-marca.html"><img src="img/productos/ec03075-prueba-de-acidez-test-de-acidez-sin-marca.jpg" alt="Prueba de Acidez - Test de Acidez" loading="lazy"><span>Prueba de Acidez - Test de Acidez</span></a><a class="rel-card" href="repuestos/ec03152-filtro-cartucho-rc-4864-hh-sporlan.html"><img src="img/productos/ec03152-filtro-cartucho-rc-4864-hh-sporlan.jpg" alt="Filtro Cartucho RC-4864-HH" loading="lazy"><span>Filtro Cartucho RC-4864-HH</span></a><a class="rel-card" href="repuestos/ec02759-filtro-secador-48-f-danfoss.html"><img src="img/productos/ec02759-filtro-secador-48-f-danfoss.jpg" alt="Filtro Secador 48-F" loading="lazy"><span>Filtro Secador 48-F</span></a></div></div>
+  <!-- Productos similares a la vista, debajo de la descripcion (pedido de Marco, 2026-12-07); antes estaban escondidos en una pestana. -->
+  <section class="similares" aria-labelledby="tSimilares"><h2 id="tSimilares">Productos similares</h2><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec00887-motor-ventilador-10w-220v-1550-elco-n-10-20-1788.html"><img src="img/productos/ec00887-motor-ventilador-10w-220v-1550-elco-n-10-20-1788.jpg" alt="Motor ventilador 10W-220V 1550 ELCO N-10-20/1788" loading="lazy"><span>Motor ventilador 10W-220V 1550 ELCO N-10-20/1788</span></a><a class="rel-card" href="repuestos/ec00888-motor-ventilador-34w-220v-1550-emi.html"><img src="img/productos/ec00888-motor-ventilador-34w-220v-1550-emi.jpg" alt="Motor ventilador 34W-220V 1550" loading="lazy"><span>Motor ventilador 34W-220V 1550</span></a><a class="rel-card" href="repuestos/ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca.html"><img src="img/productos/ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca.jpg" alt="Presostato de condensadora FLEX500X6C-04D" loading="lazy"><span>Presostato de condensadora FLEX500X6C-04D</span></a><a class="rel-card" href="repuestos/ec03602-bomba-de-condensado-a-a-220v-sauermann.html"><img src="img/productos/ec03602-bomba-de-condensado-a-a-220v-sauermann.jpg" alt="Bomba de Condensado A/A 220V" loading="lazy"><span>Bomba de Condensado A/A 220V</span></a><a class="rel-card" href="repuestos/ec03077-filtro-de-felpa-sin-marca.html"><img src="img/productos/ec03077-filtro-de-felpa-sin-marca.jpg" alt="Filtro de Felpa" loading="lazy"><span>Filtro de Felpa</span></a><a class="rel-card" href="repuestos/ec03150-motor-ventilador-con-rejilla-ziehl-abegg.html"><img src="img/productos/ec03150-motor-ventilador-con-rejilla-ziehl-abegg.jpg" alt="Motor Ventilador con Rejilla" loading="lazy"><span>Motor Ventilador con Rejilla</span></a><a class="rel-card" href="repuestos/ec03075-prueba-de-acidez-test-de-acidez-sin-marca.html"><img src="img/productos/ec03075-prueba-de-acidez-test-de-acidez-sin-marca.jpg" alt="Prueba de Acidez - Test de Acidez" loading="lazy"><span>Prueba de Acidez - Test de Acidez</span></a><a class="rel-card" href="repuestos/ec03152-filtro-cartucho-rc-4864-hh-sporlan.html"><img src="img/productos/ec03152-filtro-cartucho-rc-4864-hh-sporlan.jpg" alt="Filtro Cartucho RC-4864-HH" loading="lazy"><span>Filtro Cartucho RC-4864-HH</span></a></div></section>
 </main>
 
 <footer>
@@ -300,7 +306,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
    de la pagina simplemente no se muestra (ej. sin pdf, sin
    relacionados, una sola imagen en vez de varias).
    ============================================================ */
-const FICHAS = {"ec03092-valvula-solenoide-3-8-soldable-sanhua":{"nombre":"Válvula solenoide 3/8 soldable","imagenes":["img/productos/ec03092-valvula-solenoide-3-8-soldable-sanhua.jpg"]},"ec03099-unidad-condensadora-alta-y-baja-220v-elgin":{"marca":"ELGIN","marcaLogo":"","nombre":"Unidad Condensadora alta y baja 220V","sku":"EC03099","categoria":"Compresores y Repuestos","precio":null,"iva":true,"stock":0,"imagenes":["img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin.jpg","img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-2.jpg","img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-3.jpg","img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-4.jpg","img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-5.jpg"],"descripcion":"Unidad Condensadora alta y baja 220V. Marca ELGIN. Modelo FLEX500X6C-04D. Código Ecuclima EC03099. Categoría: Compresores y Repuestos. Consulta la disponibilidad. Envío a todo Ecuador. Confirma la compatibilidad con la oficina por WhatsApp antes de comprar.","especificaciones":[["Fabricante","ELGIN"],["Modelo","FLEX500X6C-04D"]],"pdf":null,"relacionados":["ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca","ec03077-filtro-de-felpa-sin-marca","ec03150-motor-ventilador-con-rejilla-ziehl-abegg","ec03075-prueba-de-acidez-test-de-acidez-sin-marca","ec03152-filtro-cartucho-rc-4864-hh-sporlan","ec02759-filtro-secador-48-f-danfoss"]},"ec03103-transductor-de-presion-0-435-psig-carel":{"nombre":"Transductor de Presión 0–435 PSIG","imagenes":["img/productos/ec03103-transductor-de-presion-0-435-psig-carel.jpg"]},"ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca":{"nombre":"Presostato de condensadora FLEX500X6C-04D","imagenes":["img/productos/ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca.jpg"],"oculto":true},"ec03077-filtro-de-felpa-sin-marca":{"nombre":"Filtro de Felpa","imagenes":["img/productos/ec03077-filtro-de-felpa-sin-marca.jpg"],"oculto":true},"ec03150-motor-ventilador-con-rejilla-ziehl-abegg":{"nombre":"Motor Ventilador con Rejilla","imagenes":["img/productos/ec03150-motor-ventilador-con-rejilla-ziehl-abegg.jpg"],"oculto":true},"ec03075-prueba-de-acidez-test-de-acidez-sin-marca":{"nombre":"Prueba de Acidez - Test de Acidez","imagenes":["img/productos/ec03075-prueba-de-acidez-test-de-acidez-sin-marca.jpg"],"oculto":true},"ec03152-filtro-cartucho-rc-4864-hh-sporlan":{"nombre":"Filtro Cartucho RC-4864-HH","imagenes":["img/productos/ec03152-filtro-cartucho-rc-4864-hh-sporlan.jpg"],"oculto":true},"ec02759-filtro-secador-48-f-danfoss":{"nombre":"Filtro Secador 48-F","imagenes":["img/productos/ec02759-filtro-secador-48-f-danfoss.jpg"],"oculto":true}};
+const FICHAS = {"ec03092-valvula-solenoide-3-8-soldable-sanhua":{"nombre":"Válvula solenoide 3/8 soldable","imagenes":["img/productos/ec03092-valvula-solenoide-3-8-soldable-sanhua.jpg"]},"ec03099-unidad-condensadora-alta-y-baja-220v-elgin":{"marca":"ELGIN","marcaLogo":"","nombre":"Unidad Condensadora alta y baja 220V","sku":"EC03099","categoria":"Compresores y Repuestos","precio":null,"iva":true,"stock":0,"imagenes":["img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin.jpg","img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-2.jpg","img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-3.jpg","img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-4.jpg","img/productos/ec03099-unidad-condensadora-alta-y-baja-220v-elgin-5.jpg"],"descripcion":"Unidad Condensadora alta y baja 220V. Marca ELGIN. Modelo FLEX500X6C-04D. Código Ecuclima EC03099. Categoría: Compresores y Repuestos. Consulta la disponibilidad. Envío a todo Ecuador. Confirma la compatibilidad con la oficina por WhatsApp antes de comprar.","especificaciones":[["Fabricante","ELGIN"],["Modelo","FLEX500X6C-04D"]],"pdf":null,"relacionados":["ec00887-motor-ventilador-10w-220v-1550-elco-n-10-20-1788","ec00888-motor-ventilador-34w-220v-1550-emi","ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca","ec03602-bomba-de-condensado-a-a-220v-sauermann","ec03077-filtro-de-felpa-sin-marca","ec03150-motor-ventilador-con-rejilla-ziehl-abegg","ec03075-prueba-de-acidez-test-de-acidez-sin-marca","ec03152-filtro-cartucho-rc-4864-hh-sporlan"]},"ec03103-transductor-de-presion-0-435-psig-carel":{"nombre":"Transductor de Presión 0–435 PSIG","imagenes":["img/productos/ec03103-transductor-de-presion-0-435-psig-carel.jpg"]},"ec00887-motor-ventilador-10w-220v-1550-elco-n-10-20-1788":{"nombre":"Motor ventilador 10W-220V 1550 ELCO N-10-20/1788","imagenes":["img/productos/ec00887-motor-ventilador-10w-220v-1550-elco-n-10-20-1788.jpg"],"oculto":true},"ec00888-motor-ventilador-34w-220v-1550-emi":{"nombre":"Motor ventilador 34W-220V 1550","imagenes":["img/productos/ec00888-motor-ventilador-34w-220v-1550-emi.jpg"],"oculto":true},"ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca":{"nombre":"Presostato de condensadora FLEX500X6C-04D","imagenes":["img/productos/ec03140-presostato-de-condensadora-flex500x6c-04d-sin-marca.jpg"],"oculto":true},"ec03602-bomba-de-condensado-a-a-220v-sauermann":{"nombre":"Bomba de Condensado A/A 220V","imagenes":["img/productos/ec03602-bomba-de-condensado-a-a-220v-sauermann.jpg"],"oculto":true},"ec03077-filtro-de-felpa-sin-marca":{"nombre":"Filtro de Felpa","imagenes":["img/productos/ec03077-filtro-de-felpa-sin-marca.jpg"],"oculto":true},"ec03150-motor-ventilador-con-rejilla-ziehl-abegg":{"nombre":"Motor Ventilador con Rejilla","imagenes":["img/productos/ec03150-motor-ventilador-con-rejilla-ziehl-abegg.jpg"],"oculto":true},"ec03075-prueba-de-acidez-test-de-acidez-sin-marca":{"nombre":"Prueba de Acidez - Test de Acidez","imagenes":["img/productos/ec03075-prueba-de-acidez-test-de-acidez-sin-marca.jpg"],"oculto":true},"ec03152-filtro-cartucho-rc-4864-hh-sporlan":{"nombre":"Filtro Cartucho RC-4864-HH","imagenes":["img/productos/ec03152-filtro-cartucho-rc-4864-hh-sporlan.jpg"],"oculto":true}};
 
 // EcuclimaTechvac: precioBase ya es el precio final (ajuste 0); la visibilidad
 // de la linea se lee de techvac-config.js.
@@ -530,5 +536,34 @@ function volverAlCatalogo(){
 }
 </script>
 
+<script>
+/* Boton «Compartir» de la ficha (pedido de Marco, 2026-12-07): en el celular abre el menu de compartir (WhatsApp, correo...);
+   en la computadora copia el enlace de la ficha. Usa el enlace canonico (sin ?utm ni #). */
+(function(){
+  var b = document.getElementById("btnCompartir"); if (!b) return;
+  var txt0 = b.textContent;
+  function enlace(){ var c = document.querySelector('link[rel="canonical"]'); var u = c && c.href; return (u && u.indexOf("/producto.html") < 0) ? u : "https://ecuclima.com" + location.pathname + location.search; }
+  function aviso(t){ b.textContent = t; b.classList.add("ok"); setTimeout(function(){ b.textContent = txt0; b.classList.remove("ok"); }, 2200); }
+  function copiar(u){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(u).then(function(){ aviso("✓ Enlace copiado"); }, function(){ copiarViejo(u); });
+    copiarViejo(u);
+  }
+  function copiarViejo(u){
+    var t = document.createElement("textarea"); t.value = u; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); aviso(ok ? "✓ Enlace copiado" : u);
+  }
+  b.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    var u = enlace(), nombre = (document.getElementById("pNombre") || {}).textContent || document.title;
+    var cod = (document.getElementById("codFoto") || {}).textContent || "";
+    if (typeof gtag === "function") gtag("event", "share", { method: navigator.share ? "menu" : "copiar", content_type: "producto", item_id: cod || u });
+    var movil = window.matchMedia("(pointer:coarse)").matches;
+    if (navigator.share && movil) {
+      navigator.share({ title: nombre, text: nombre + (cod ? " (código " + cod + ")" : "") + " — Ecuclima", url: u }).catch(function(err){ if (err && err.name !== "AbortError") copiar(u); });
+    } else copiar(u);
+  });
+})();
+</script>
 <script src="icebot2.js" defer></script></body>
 </html>

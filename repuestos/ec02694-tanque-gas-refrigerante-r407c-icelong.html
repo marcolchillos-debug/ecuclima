@@ -94,6 +94,10 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 2rem 4rem}
 .barra-txt{width:140px;flex:none;text-align:center;font-size:0.875rem;font-weight:600;color:#8a94a3;letter-spacing:.02em}
 .cod-foto{position:absolute;top:12px;left:12px;background:rgba(0,64,128,.92);color:#fff;font-size:0.875rem;font-weight:700;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;z-index:2}
 .cod-foto:empty{display:none}
+.btn-compartir{position:absolute;top:56px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:.35rem;background:#fff;color:#004080;border:1.5px solid #004080;font:700 .875rem/1.2 inherit;padding:.4rem .75rem;border-radius:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btn-compartir:hover{background:#004080;color:#fff}
+.btn-compartir:focus-visible{outline:3px solid #FF8000;outline-offset:2px}
+.btn-compartir.ok{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .galeria-miniaturas{display:flex;gap:.5rem;padding:.8rem;overflow-x:auto}
 .galeria-miniaturas img{width:56px;height:56px;object-fit:contain;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;padding:.3rem}
 .galeria-miniaturas img.activa{border-color:#FF8000}
@@ -139,6 +143,8 @@ table.specs td:last-child{color:#1a2b42;font-weight:600}
 .doc-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:#f8f9fa;border-radius:10px;margin-bottom:.7rem}
 .doc-item .ico{font-size:1.4rem}
 .doc-item a{color:#004080;font-weight:600;text-decoration:none;font-size:.9rem}
+.similares{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid #e2e8f0}
+.similares h2{font-size:1.25rem;color:#003366;margin:0 0 1rem}
 .relacionados{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
 .rel-card{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem;text-decoration:none;text-align:center;transition:.25s}
 .rel-card:hover{border-color:#FF8000;transform:translateY(-3px)}
@@ -243,7 +249,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
 <main>
   <div class="ficha">
     <div class="galeria">
-      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC02694</span><img id="imgPrincipal" src="img/productos/ec02694-tanque-gas-refrigerante-r407c-icelong.jpg" alt="Tanque Gas Refrigerante R407C" width="675" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
+      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC02694</span><button type="button" class="btn-compartir" id="btnCompartir" aria-label="Compartir el enlace de este producto">🔗 Compartir</button><img id="imgPrincipal" src="img/productos/ec02694-tanque-gas-refrigerante-r407c-icelong.jpg" alt="Tanque Gas Refrigerante R407C" width="675" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
       <div class="galeria-miniaturas" id="miniaturas"><img src="img/productos/ec02694-tanque-gas-refrigerante-r407c-icelong.jpg" alt="Tanque Gas Refrigerante R407C vista 1" class="activa"><img src="img/productos/ec02694-tanque-gas-refrigerante-r407c-icelong-2.jpg" alt="Tanque Gas Refrigerante R407C vista 2"></div>
       <a id="instaladorCtaGaleria"></a>
     </div>
@@ -272,12 +278,12 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
     <button class="tab-btn activa" data-tab="desc">Descripción</button>
     <button class="tab-btn" data-tab="specs">Especificaciones</button>
     <button class="tab-btn" data-tab="doc">Documentación</button>
-    <button class="tab-btn" data-tab="rel">Productos relacionados</button>
   </div>
   <div class="tab-panel activa" id="panel-desc"><p id="pDescripcion">Refrigerante Icelong para R407C. Fluido de trabajo para el ciclo de refrigeración. Código Ecuclima EC02694. Categoría: Refrigerantes y Lubricantes. Disponible en Quito. Envío a todo Ecuador. Confirma la compatibilidad con la oficina por WhatsApp antes de comprar.</p></div>
   <div class="tab-panel" id="panel-specs"><table class="specs" id="tablaSpecs"><tr><td>Fabricante</td><td>ICELONG</td></tr><tr><td>Modelo</td><td>—</td></tr></table></div>
   <div class="tab-panel" id="panel-doc"><div id="docContenido"></div></div>
-  <div class="tab-panel" id="panel-rel"><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.html"><img src="img/productos/ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.jpg" alt="Anillo salpicador de aceite RING, OIL, SPLASH, C2, 2EC..2CC" loading="lazy"><span>Anillo salpicador de aceite RING, OIL, SPLASH, C2, 2EC..2CC</span></a><a class="rel-card" href="repuestos/ec03580-aceite-poliolester-rpo-32-supercool.html"><img src="img/productos/ec03580-aceite-poliolester-rpo-32-supercool.jpg" alt="Aceite Poliolester RPO-32" loading="lazy"><span>Aceite Poliolester RPO-32</span></a><a class="rel-card" href="repuestos/ec00275-control-nivel-de-aceite-bitzer.html"><img src="img/productos/ec00275-control-nivel-de-aceite-bitzer.jpg" alt="Control Nivel de Aceite" loading="lazy"><span>Control Nivel de Aceite</span></a><a class="rel-card" href="repuestos/ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.html"><img src="img/productos/ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.jpg" alt="Anillo salpicador de aceite RING, OIL, SPLASH, C3" loading="lazy"><span>Anillo salpicador de aceite RING, OIL, SPLASH, C3</span></a><a class="rel-card" href="repuestos/ec00312-aceite-polyolester-refrigerante-oil-32-bitzer.html"><img src="img/productos/ec00312-aceite-polyolester-refrigerante-oil-32-bitzer.jpg" alt="Aceite Polyolester Refrigerante OIL 32" loading="lazy"><span>Aceite Polyolester Refrigerante OIL 32</span></a><a class="rel-card" href="repuestos/ec03949-anillo-para-valvula-de-aceite-o-ring-bitzer.html"><img src="img/productos/ec03949-anillo-para-valvula-de-aceite-o-ring-bitzer.jpg" alt="Anillo para Válvula de Aceite O-RING, ID74 X 2" loading="lazy"><span>Anillo para Válvula de Aceite O-RING, ID74 X 2</span></a></div></div>
+  <!-- Productos similares a la vista, debajo de la descripcion (pedido de Marco, 2026-12-07); antes estaban escondidos en una pestana. -->
+  <section class="similares" aria-labelledby="tSimilares"><h2 id="tSimilares">Productos similares</h2><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec03670-tanque-de-gas-refrigerante-r-507-gas-cool.html"><img src="img/productos/ec03670-tanque-de-gas-refrigerante-r-507-gas-cool.jpg" alt="Tanque de GAS Refrigerante R-507" loading="lazy"><span>Tanque de GAS Refrigerante R-507</span></a><a class="rel-card" href="repuestos/ec03771-tanque-de-gas-refrigerante-r-507-gascool.html"><img src="img/productos/ec03771-tanque-de-gas-refrigerante-r-507-gascool.jpg" alt="Tanque de GAS Refrigerante R-507" loading="lazy"><span>Tanque de GAS Refrigerante R-507</span></a><a class="rel-card" href="repuestos/ec03847-tanque-de-gas-refrigerante-r134a-iceloong.html"><img src="img/productos/ec03847-tanque-de-gas-refrigerante-r134a-iceloong.jpg" alt="Tanque de GAS Refrigerante R134A" loading="lazy"><span>Tanque de GAS Refrigerante R134A</span></a><a class="rel-card" href="repuestos/ec03976-tanque-de-gas-refrigerante-407c-izetrom.html"><img src="img/productos/ec03976-tanque-de-gas-refrigerante-407c-izetrom.jpg" alt="Tanque de GAS Refrigerante 407C" loading="lazy"><span>Tanque de GAS Refrigerante 407C</span></a><a class="rel-card" href="repuestos/ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.html"><img src="img/productos/ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.jpg" alt="Anillo salpicador de aceite RING, OIL, SPLASH, C2, 2EC..2CC" loading="lazy"><span>Anillo salpicador de aceite RING, OIL, SPLASH, C2, 2EC..2CC</span></a><a class="rel-card" href="repuestos/ec03580-aceite-poliolester-rpo-32-supercool.html"><img src="img/productos/ec03580-aceite-poliolester-rpo-32-supercool.jpg" alt="Aceite Poliolester RPO-32" loading="lazy"><span>Aceite Poliolester RPO-32</span></a><a class="rel-card" href="repuestos/ec00275-control-nivel-de-aceite-bitzer.html"><img src="img/productos/ec00275-control-nivel-de-aceite-bitzer.jpg" alt="Control Nivel de Aceite" loading="lazy"><span>Control Nivel de Aceite</span></a><a class="rel-card" href="repuestos/ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.html"><img src="img/productos/ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.jpg" alt="Anillo salpicador de aceite RING, OIL, SPLASH, C3" loading="lazy"><span>Anillo salpicador de aceite RING, OIL, SPLASH, C3</span></a></div></section>
 </main>
 
 <footer>
@@ -300,7 +306,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
    de la pagina simplemente no se muestra (ej. sin pdf, sin
    relacionados, una sola imagen en vez de varias).
    ============================================================ */
-const FICHAS = {"ec02817-sensor-temperature-sensor-overmolded-programming-required-sensor-trane":{"nombre":"Sensor de Temperatura Overmolded, Programming Required - Sensor Temp Agua","imagenes":["img/productos/ec02817-sensor-temperature-sensor-overmolded-programming-required-sensor-trane.jpg"]},"ec02694-tanque-gas-refrigerante-r407c-icelong":{"marca":"ICELONG","marcaLogo":"","nombre":"Tanque Gas Refrigerante R407C","sku":"EC02694","categoria":"Refrigerantes y Lubricantes","precio":null,"iva":true,"stock":1,"imagenes":["img/productos/ec02694-tanque-gas-refrigerante-r407c-icelong.jpg","img/productos/ec02694-tanque-gas-refrigerante-r407c-icelong-2.jpg"],"descripcion":"Refrigerante Icelong para R407C. Fluido de trabajo para el ciclo de refrigeración. Código Ecuclima EC02694. Categoría: Refrigerantes y Lubricantes. Disponible en Quito. Envío a todo Ecuador. Confirma la compatibilidad con la oficina por WhatsApp antes de comprar.","especificaciones":[["Fabricante","ICELONG"],["Modelo","—"]],"pdf":null,"relacionados":["ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer","ec03580-aceite-poliolester-rpo-32-supercool","ec00275-control-nivel-de-aceite-bitzer","ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer","ec00312-aceite-polyolester-refrigerante-oil-32-bitzer","ec03949-anillo-para-valvula-de-aceite-o-ring-bitzer"]},"ec03021-visor-3-8-solar-sanhua":{"nombre":"Visor 3/8 solar","imagenes":["img/productos/ec03021-visor-3-8-solar-sanhua.jpg"]},"ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer":{"nombre":"Anillo salpicador de aceite RING, OIL, SPLASH, C2, 2EC..2CC","imagenes":["img/productos/ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.jpg"],"oculto":true},"ec03580-aceite-poliolester-rpo-32-supercool":{"nombre":"Aceite Poliolester RPO-32","imagenes":["img/productos/ec03580-aceite-poliolester-rpo-32-supercool.jpg"],"oculto":true},"ec00275-control-nivel-de-aceite-bitzer":{"nombre":"Control Nivel de Aceite","imagenes":["img/productos/ec00275-control-nivel-de-aceite-bitzer.jpg"],"oculto":true},"ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer":{"nombre":"Anillo salpicador de aceite RING, OIL, SPLASH, C3","imagenes":["img/productos/ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.jpg"],"oculto":true},"ec00312-aceite-polyolester-refrigerante-oil-32-bitzer":{"nombre":"Aceite Polyolester Refrigerante OIL 32","imagenes":["img/productos/ec00312-aceite-polyolester-refrigerante-oil-32-bitzer.jpg"],"oculto":true},"ec03949-anillo-para-valvula-de-aceite-o-ring-bitzer":{"nombre":"Anillo para Válvula de Aceite O-RING, ID74 X 2","imagenes":["img/productos/ec03949-anillo-para-valvula-de-aceite-o-ring-bitzer.jpg"],"oculto":true}};
+const FICHAS = {"ec02817-sensor-temperature-sensor-overmolded-programming-required-sensor-trane":{"nombre":"Sensor de Temperatura Overmolded, Programming Required - Sensor Temp Agua","imagenes":["img/productos/ec02817-sensor-temperature-sensor-overmolded-programming-required-sensor-trane.jpg"]},"ec02694-tanque-gas-refrigerante-r407c-icelong":{"marca":"ICELONG","marcaLogo":"","nombre":"Tanque Gas Refrigerante R407C","sku":"EC02694","categoria":"Refrigerantes y Lubricantes","precio":null,"iva":true,"stock":1,"imagenes":["img/productos/ec02694-tanque-gas-refrigerante-r407c-icelong.jpg","img/productos/ec02694-tanque-gas-refrigerante-r407c-icelong-2.jpg"],"descripcion":"Refrigerante Icelong para R407C. Fluido de trabajo para el ciclo de refrigeración. Código Ecuclima EC02694. Categoría: Refrigerantes y Lubricantes. Disponible en Quito. Envío a todo Ecuador. Confirma la compatibilidad con la oficina por WhatsApp antes de comprar.","especificaciones":[["Fabricante","ICELONG"],["Modelo","—"]],"pdf":null,"relacionados":["ec03670-tanque-de-gas-refrigerante-r-507-gas-cool","ec03771-tanque-de-gas-refrigerante-r-507-gascool","ec03847-tanque-de-gas-refrigerante-r134a-iceloong","ec03976-tanque-de-gas-refrigerante-407c-izetrom","ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer","ec03580-aceite-poliolester-rpo-32-supercool","ec00275-control-nivel-de-aceite-bitzer","ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer"]},"ec03021-visor-3-8-solar-sanhua":{"nombre":"Visor 3/8 solar","imagenes":["img/productos/ec03021-visor-3-8-solar-sanhua.jpg"]},"ec03670-tanque-de-gas-refrigerante-r-507-gas-cool":{"nombre":"Tanque de GAS Refrigerante R-507","imagenes":["img/productos/ec03670-tanque-de-gas-refrigerante-r-507-gas-cool.jpg"],"oculto":true},"ec03771-tanque-de-gas-refrigerante-r-507-gascool":{"nombre":"Tanque de GAS Refrigerante R-507","imagenes":["img/productos/ec03771-tanque-de-gas-refrigerante-r-507-gascool.jpg"],"oculto":true},"ec03847-tanque-de-gas-refrigerante-r134a-iceloong":{"nombre":"Tanque de GAS Refrigerante R134A","imagenes":["img/productos/ec03847-tanque-de-gas-refrigerante-r134a-iceloong.jpg"],"oculto":true},"ec03976-tanque-de-gas-refrigerante-407c-izetrom":{"nombre":"Tanque de GAS Refrigerante 407C","imagenes":["img/productos/ec03976-tanque-de-gas-refrigerante-407c-izetrom.jpg"],"oculto":true},"ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer":{"nombre":"Anillo salpicador de aceite RING, OIL, SPLASH, C2, 2EC..2CC","imagenes":["img/productos/ec03917-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.jpg"],"oculto":true},"ec03580-aceite-poliolester-rpo-32-supercool":{"nombre":"Aceite Poliolester RPO-32","imagenes":["img/productos/ec03580-aceite-poliolester-rpo-32-supercool.jpg"],"oculto":true},"ec00275-control-nivel-de-aceite-bitzer":{"nombre":"Control Nivel de Aceite","imagenes":["img/productos/ec00275-control-nivel-de-aceite-bitzer.jpg"],"oculto":true},"ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer":{"nombre":"Anillo salpicador de aceite RING, OIL, SPLASH, C3","imagenes":["img/productos/ec03916-anillo-salpicador-de-aceite-ring-oil-splash-bitzer.jpg"],"oculto":true}};
 
 // EcuclimaTechvac: precioBase ya es el precio final (ajuste 0); la visibilidad
 // de la linea se lee de techvac-config.js.
@@ -530,5 +536,34 @@ function volverAlCatalogo(){
 }
 </script>
 
+<script>
+/* Boton «Compartir» de la ficha (pedido de Marco, 2026-12-07): en el celular abre el menu de compartir (WhatsApp, correo...);
+   en la computadora copia el enlace de la ficha. Usa el enlace canonico (sin ?utm ni #). */
+(function(){
+  var b = document.getElementById("btnCompartir"); if (!b) return;
+  var txt0 = b.textContent;
+  function enlace(){ var c = document.querySelector('link[rel="canonical"]'); var u = c && c.href; return (u && u.indexOf("/producto.html") < 0) ? u : "https://ecuclima.com" + location.pathname + location.search; }
+  function aviso(t){ b.textContent = t; b.classList.add("ok"); setTimeout(function(){ b.textContent = txt0; b.classList.remove("ok"); }, 2200); }
+  function copiar(u){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(u).then(function(){ aviso("✓ Enlace copiado"); }, function(){ copiarViejo(u); });
+    copiarViejo(u);
+  }
+  function copiarViejo(u){
+    var t = document.createElement("textarea"); t.value = u; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); aviso(ok ? "✓ Enlace copiado" : u);
+  }
+  b.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    var u = enlace(), nombre = (document.getElementById("pNombre") || {}).textContent || document.title;
+    var cod = (document.getElementById("codFoto") || {}).textContent || "";
+    if (typeof gtag === "function") gtag("event", "share", { method: navigator.share ? "menu" : "copiar", content_type: "producto", item_id: cod || u });
+    var movil = window.matchMedia("(pointer:coarse)").matches;
+    if (navigator.share && movil) {
+      navigator.share({ title: nombre, text: nombre + (cod ? " (código " + cod + ")" : "") + " — Ecuclima", url: u }).catch(function(err){ if (err && err.name !== "AbortError") copiar(u); });
+    } else copiar(u);
+  });
+})();
+</script>
 <script src="icebot2.js" defer></script></body>
 </html>

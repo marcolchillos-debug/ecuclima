@@ -94,6 +94,10 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 2rem 4rem}
 .barra-txt{width:140px;flex:none;text-align:center;font-size:0.875rem;font-weight:600;color:#8a94a3;letter-spacing:.02em}
 .cod-foto{position:absolute;top:12px;left:12px;background:rgba(0,64,128,.92);color:#fff;font-size:0.875rem;font-weight:700;letter-spacing:.05em;padding:.35rem .7rem;border-radius:6px;z-index:2}
 .cod-foto:empty{display:none}
+.btn-compartir{position:absolute;top:56px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:.35rem;background:#fff;color:#004080;border:1.5px solid #004080;font:700 .875rem/1.2 inherit;padding:.4rem .75rem;border-radius:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btn-compartir:hover{background:#004080;color:#fff}
+.btn-compartir:focus-visible{outline:3px solid #FF8000;outline-offset:2px}
+.btn-compartir.ok{background:#1a7f37;border-color:#1a7f37;color:#fff}
 .galeria-miniaturas{display:flex;gap:.5rem;padding:.8rem;overflow-x:auto}
 .galeria-miniaturas img{width:56px;height:56px;object-fit:contain;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;padding:.3rem}
 .galeria-miniaturas img.activa{border-color:#FF8000}
@@ -139,6 +143,8 @@ table.specs td:last-child{color:#1a2b42;font-weight:600}
 .doc-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:#f8f9fa;border-radius:10px;margin-bottom:.7rem}
 .doc-item .ico{font-size:1.4rem}
 .doc-item a{color:#004080;font-weight:600;text-decoration:none;font-size:.9rem}
+.similares{margin-top:2.2rem;padding-top:1.6rem;border-top:2px solid #e2e8f0}
+.similares h2{font-size:1.25rem;color:#003366;margin:0 0 1rem}
 .relacionados{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
 .rel-card{background:#f8f9fa;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem;text-decoration:none;text-align:center;transition:.25s}
 .rel-card:hover{border-color:#FF8000;transform:translateY(-3px)}
@@ -243,7 +249,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
 <main>
   <div class="ficha">
     <div class="galeria">
-      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC03080</span><img id="imgPrincipal" src="img/productos/ec03080-filtro-de-piedra-sh48-a80-sanhua.jpg" alt="Filtro de Piedra SH48-A80" width="505" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
+      <div class="galeria-marco" id="galeriaMarco"><span class="cod-foto" id="codFoto">EC03080</span><button type="button" class="btn-compartir" id="btnCompartir" aria-label="Compartir el enlace de este producto">🔗 Compartir</button><img id="imgPrincipal" src="img/productos/ec03080-filtro-de-piedra-sh48-a80-sanhua.jpg" alt="Filtro de Piedra SH48-A80" width="505" height="900" fetchpriority="high"><div class="zoom-capa" id="zoomCapa"></div><span class="zoom-tip" id="zoomTip">🔍 Ampliar</span></div>
       <div class="galeria-miniaturas" id="miniaturas"></div>
       <a id="instaladorCtaGaleria"></a>
     </div>
@@ -272,12 +278,12 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
     <button class="tab-btn activa" data-tab="desc">Descripción</button>
     <button class="tab-btn" data-tab="specs">Especificaciones</button>
     <button class="tab-btn" data-tab="doc">Documentación</button>
-    <button class="tab-btn" data-tab="rel">Productos relacionados</button>
   </div>
   <div class="tab-panel activa" id="panel-desc"><p id="pDescripcion">Filtro de línea Sanhua. Retiene humedad, ácidos y partículas en la línea de refrigerante, protegiendo el sistema.</p></div>
   <div class="tab-panel" id="panel-specs"><table class="specs" id="tablaSpecs"><tr><td>Fabricante</td><td>Sanhua</td></tr><tr><td>Modelo</td><td>—</td></tr></table></div>
   <div class="tab-panel" id="panel-doc"><div id="docContenido"></div></div>
-  <div class="tab-panel" id="panel-rel"><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec03422-valvula-solenoide-soldable-7-8-sanhua.html"><img src="img/productos/ec03422-valvula-solenoide-soldable-7-8-sanhua.jpg" alt="Válvula solenoide soldable 7/8" loading="lazy"><span>Válvula solenoide soldable 7/8</span></a><a class="rel-card" href="repuestos/ec03420-valvula-solenoide-soldable-5-8-sanhua.html"><img src="img/productos/ec03420-valvula-solenoide-soldable-5-8-sanhua.jpg" alt="Válvula solenoide soldable 5/8" loading="lazy"><span>Válvula solenoide soldable 5/8</span></a><a class="rel-card" href="repuestos/ec03838-filtro-secador-5-8-rosca-165-sanhua.html"><img src="img/productos/ec03838-filtro-secador-5-8-rosca-165-sanhua.jpg" alt="Filtro Secador 5/8 Rosca 165" loading="lazy"><span>Filtro Secador 5/8 Rosca 165</span></a><a class="rel-card" href="repuestos/ec02461-valvula-solenoide-1-2-soldable-sanhua.html"><img src="img/productos/ec02461-valvula-solenoide-1-2-soldable-sanhua.jpg" alt="Válvula Solenoide 1/2 soldable" loading="lazy"><span>Válvula Solenoide 1/2 soldable</span></a><a class="rel-card" href="repuestos/ec03714-presostato-automatico-baja-presion-sanhua.html"><img src="img/productos/ec03714-presostato-automatico-baja-presion-sanhua.jpg" alt="Presostato Automático Baja Presión" loading="lazy"><span>Presostato Automático Baja Presión</span></a><a class="rel-card" href="repuestos/ec03544-filtro-deshidratador-5-8-soldar-165-sanhua.html"><img src="img/productos/ec03544-filtro-deshidratador-5-8-soldar-165-sanhua.jpg" alt="Filtro Deshidratador 5/8 Soldar 165" loading="lazy"><span>Filtro Deshidratador 5/8 Soldar 165</span></a></div></div>
+  <!-- Productos similares a la vista, debajo de la descripcion (pedido de Marco, 2026-12-07); antes estaban escondidos en una pestana. -->
+  <section class="similares" aria-labelledby="tSimilares"><h2 id="tSimilares">Productos similares</h2><div class="relacionados" id="relContenido"><a class="rel-card" href="repuestos/ec00710-filtro-piedra-antiacidos-linea-succion-f48-danfoss.html"><img src="img/productos/ec00710-filtro-piedra-antiacidos-linea-succion-f48-danfoss.jpg" alt="Filtro Piedra Antiacidos Línea Succión F48" loading="lazy"><span>Filtro Piedra Antiacidos Línea Succión F48</span></a><a class="rel-card" href="repuestos/ec02254-filtro-de-piedra-h48-emerson.html"><img src="img/productos/ec02254-filtro-de-piedra-h48-emerson.jpg" alt="Filtro de piedra H48" loading="lazy"><span>Filtro de piedra H48</span></a><a class="rel-card" href="repuestos/ec02322-filtro-de-piedra-rcw-48-sporland.html"><img src="img/productos/ec02322-filtro-de-piedra-rcw-48-sporland.jpg" alt="Filtro de piedra RCW-48" loading="lazy"><span>Filtro de piedra RCW-48</span></a><a class="rel-card" href="repuestos/ec02627-filtro-de-piedra-d48-emerson.html"><img src="img/productos/ec02627-filtro-de-piedra-d48-emerson.jpg" alt="Filtro de Piedra D48" loading="lazy"><span>Filtro de Piedra D48</span></a><a class="rel-card" href="repuestos/ec03422-valvula-solenoide-soldable-7-8-sanhua.html"><img src="img/productos/ec03422-valvula-solenoide-soldable-7-8-sanhua.jpg" alt="Válvula solenoide soldable 7/8" loading="lazy"><span>Válvula solenoide soldable 7/8</span></a><a class="rel-card" href="repuestos/ec03420-valvula-solenoide-soldable-5-8-sanhua.html"><img src="img/productos/ec03420-valvula-solenoide-soldable-5-8-sanhua.jpg" alt="Válvula solenoide soldable 5/8" loading="lazy"><span>Válvula solenoide soldable 5/8</span></a><a class="rel-card" href="repuestos/ec03838-filtro-secador-5-8-rosca-165-sanhua.html"><img src="img/productos/ec03838-filtro-secador-5-8-rosca-165-sanhua.jpg" alt="Filtro Secador 5/8 Rosca 165" loading="lazy"><span>Filtro Secador 5/8 Rosca 165</span></a><a class="rel-card" href="repuestos/ec02461-valvula-solenoide-1-2-soldable-sanhua.html"><img src="img/productos/ec02461-valvula-solenoide-1-2-soldable-sanhua.jpg" alt="Válvula Solenoide 1/2 soldable" loading="lazy"><span>Válvula Solenoide 1/2 soldable</span></a></div></section>
 </main>
 
 <footer>
@@ -300,7 +306,7 @@ html,body{overflow-x:clip;max-width:100vw}img,table{max-width:100%}
    de la pagina simplemente no se muestra (ej. sin pdf, sin
    relacionados, una sola imagen en vez de varias).
    ============================================================ */
-const FICHAS = {"ec02536-e2v35-v-alvula-de-expansi-on-electr-carel":{"nombre":"E2V35 - Válvula de expansión electrónica soldable para amoníaco (R717)","imagenes":["img/productos/ec02536-e2v35-v-alvula-de-expansi-on-electr-carel.jpg"]},"ec03080-filtro-de-piedra-sh48-a80-sanhua":{"marca":"Sanhua","marcaLogo":"","nombre":"Filtro de Piedra SH48-A80","sku":"EC03080","categoria":"Válvulas y Reguladores","precio":null,"iva":true,"stock":2,"imagenes":["img/productos/ec03080-filtro-de-piedra-sh48-a80-sanhua.jpg"],"descripcion":"Filtro de línea Sanhua. Retiene humedad, ácidos y partículas en la línea de refrigerante, protegiendo el sistema.","especificaciones":[["Fabricante","Sanhua"],["Modelo","—"]],"pdf":null,"relacionados":["ec03422-valvula-solenoide-soldable-7-8-sanhua","ec03420-valvula-solenoide-soldable-5-8-sanhua","ec03838-filtro-secador-5-8-rosca-165-sanhua","ec02461-valvula-solenoide-1-2-soldable-sanhua","ec03714-presostato-automatico-baja-presion-sanhua","ec03544-filtro-deshidratador-5-8-soldar-165-sanhua"]},"ec03598-sonda-sb19-full-gauge":{"nombre":"Sonda SB19","imagenes":["img/productos/ec03598-sonda-sb19-full-gauge.jpg"]},"ec03422-valvula-solenoide-soldable-7-8-sanhua":{"nombre":"Válvula solenoide soldable 7/8","imagenes":["img/productos/ec03422-valvula-solenoide-soldable-7-8-sanhua.jpg"],"oculto":true},"ec03420-valvula-solenoide-soldable-5-8-sanhua":{"nombre":"Válvula solenoide soldable 5/8","imagenes":["img/productos/ec03420-valvula-solenoide-soldable-5-8-sanhua.jpg"],"oculto":true},"ec03838-filtro-secador-5-8-rosca-165-sanhua":{"nombre":"Filtro Secador 5/8 Rosca 165","imagenes":["img/productos/ec03838-filtro-secador-5-8-rosca-165-sanhua.jpg"],"oculto":true},"ec02461-valvula-solenoide-1-2-soldable-sanhua":{"nombre":"Válvula Solenoide 1/2 soldable","imagenes":["img/productos/ec02461-valvula-solenoide-1-2-soldable-sanhua.jpg"],"oculto":true},"ec03714-presostato-automatico-baja-presion-sanhua":{"nombre":"Presostato Automático Baja Presión","imagenes":["img/productos/ec03714-presostato-automatico-baja-presion-sanhua.jpg"],"oculto":true},"ec03544-filtro-deshidratador-5-8-soldar-165-sanhua":{"nombre":"Filtro Deshidratador 5/8 Soldar 165","imagenes":["img/productos/ec03544-filtro-deshidratador-5-8-soldar-165-sanhua.jpg"],"oculto":true}};
+const FICHAS = {"ec02536-e2v35-v-alvula-de-expansi-on-electr-carel":{"nombre":"E2V35 - Válvula de expansión electrónica soldable para amoníaco (R717)","imagenes":["img/productos/ec02536-e2v35-v-alvula-de-expansi-on-electr-carel.jpg"]},"ec03080-filtro-de-piedra-sh48-a80-sanhua":{"marca":"Sanhua","marcaLogo":"","nombre":"Filtro de Piedra SH48-A80","sku":"EC03080","categoria":"Válvulas y Reguladores","precio":null,"iva":true,"stock":2,"imagenes":["img/productos/ec03080-filtro-de-piedra-sh48-a80-sanhua.jpg"],"descripcion":"Filtro de línea Sanhua. Retiene humedad, ácidos y partículas en la línea de refrigerante, protegiendo el sistema.","especificaciones":[["Fabricante","Sanhua"],["Modelo","—"]],"pdf":null,"relacionados":["ec00710-filtro-piedra-antiacidos-linea-succion-f48-danfoss","ec02254-filtro-de-piedra-h48-emerson","ec02322-filtro-de-piedra-rcw-48-sporland","ec02627-filtro-de-piedra-d48-emerson","ec03422-valvula-solenoide-soldable-7-8-sanhua","ec03420-valvula-solenoide-soldable-5-8-sanhua","ec03838-filtro-secador-5-8-rosca-165-sanhua","ec02461-valvula-solenoide-1-2-soldable-sanhua"]},"ec03598-sonda-sb19-full-gauge":{"nombre":"Sonda SB19","imagenes":["img/productos/ec03598-sonda-sb19-full-gauge.jpg"]},"ec00710-filtro-piedra-antiacidos-linea-succion-f48-danfoss":{"nombre":"Filtro Piedra Antiacidos Línea Succión F48","imagenes":["img/productos/ec00710-filtro-piedra-antiacidos-linea-succion-f48-danfoss.jpg"],"oculto":true},"ec02254-filtro-de-piedra-h48-emerson":{"nombre":"Filtro de piedra H48","imagenes":["img/productos/ec02254-filtro-de-piedra-h48-emerson.jpg"],"oculto":true},"ec02322-filtro-de-piedra-rcw-48-sporland":{"nombre":"Filtro de piedra RCW-48","imagenes":["img/productos/ec02322-filtro-de-piedra-rcw-48-sporland.jpg"],"oculto":true},"ec02627-filtro-de-piedra-d48-emerson":{"nombre":"Filtro de Piedra D48","imagenes":["img/productos/ec02627-filtro-de-piedra-d48-emerson.jpg"],"oculto":true},"ec03422-valvula-solenoide-soldable-7-8-sanhua":{"nombre":"Válvula solenoide soldable 7/8","imagenes":["img/productos/ec03422-valvula-solenoide-soldable-7-8-sanhua.jpg"],"oculto":true},"ec03420-valvula-solenoide-soldable-5-8-sanhua":{"nombre":"Válvula solenoide soldable 5/8","imagenes":["img/productos/ec03420-valvula-solenoide-soldable-5-8-sanhua.jpg"],"oculto":true},"ec03838-filtro-secador-5-8-rosca-165-sanhua":{"nombre":"Filtro Secador 5/8 Rosca 165","imagenes":["img/productos/ec03838-filtro-secador-5-8-rosca-165-sanhua.jpg"],"oculto":true},"ec02461-valvula-solenoide-1-2-soldable-sanhua":{"nombre":"Válvula Solenoide 1/2 soldable","imagenes":["img/productos/ec02461-valvula-solenoide-1-2-soldable-sanhua.jpg"],"oculto":true}};
 
 // EcuclimaTechvac: precioBase ya es el precio final (ajuste 0); la visibilidad
 // de la linea se lee de techvac-config.js.
@@ -530,5 +536,34 @@ function volverAlCatalogo(){
 }
 </script>
 
+<script>
+/* Boton «Compartir» de la ficha (pedido de Marco, 2026-12-07): en el celular abre el menu de compartir (WhatsApp, correo...);
+   en la computadora copia el enlace de la ficha. Usa el enlace canonico (sin ?utm ni #). */
+(function(){
+  var b = document.getElementById("btnCompartir"); if (!b) return;
+  var txt0 = b.textContent;
+  function enlace(){ var c = document.querySelector('link[rel="canonical"]'); var u = c && c.href; return (u && u.indexOf("/producto.html") < 0) ? u : "https://ecuclima.com" + location.pathname + location.search; }
+  function aviso(t){ b.textContent = t; b.classList.add("ok"); setTimeout(function(){ b.textContent = txt0; b.classList.remove("ok"); }, 2200); }
+  function copiar(u){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(u).then(function(){ aviso("✓ Enlace copiado"); }, function(){ copiarViejo(u); });
+    copiarViejo(u);
+  }
+  function copiarViejo(u){
+    var t = document.createElement("textarea"); t.value = u; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); aviso(ok ? "✓ Enlace copiado" : u);
+  }
+  b.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    var u = enlace(), nombre = (document.getElementById("pNombre") || {}).textContent || document.title;
+    var cod = (document.getElementById("codFoto") || {}).textContent || "";
+    if (typeof gtag === "function") gtag("event", "share", { method: navigator.share ? "menu" : "copiar", content_type: "producto", item_id: cod || u });
+    var movil = window.matchMedia("(pointer:coarse)").matches;
+    if (navigator.share && movil) {
+      navigator.share({ title: nombre, text: nombre + (cod ? " (código " + cod + ")" : "") + " — Ecuclima", url: u }).catch(function(err){ if (err && err.name !== "AbortError") copiar(u); });
+    } else copiar(u);
+  });
+})();
+</script>
 <script src="icebot2.js" defer></script></body>
 </html>
