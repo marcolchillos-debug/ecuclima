@@ -28,7 +28,7 @@ Este archivo resume el sitio ecuclima.com para asistentes y buscadores de inteli
 
 - [Lista completa de repuestos](https://ecuclima.com/repuestos/): todos los repuestos y equipos del catálogo en una sola página, por categoría y marca, con enlace a la ficha técnica de cada uno.
 - [Catálogo con fotos y filtros](https://ecuclima.com/partes.html): repuestos con stock en Quito; cotización por WhatsApp.
-- [Ofertas](https://ecuclima.com/ofertas.html): repuestos con descuento, stock en Quito y pago en línea.
+- [Ofertas](https://ecuclima.com/ofertas.html): repuestos con precio de lista, stock en Quito y pago en línea.
 - [Envíos, devoluciones y garantía](https://ecuclima.com/envios-y-devoluciones.html): despacho en menos de 24 horas a todo el país, cancelaciones y garantía.
 - [Términos y condiciones](https://ecuclima.com/terminos-y-condiciones.html)
 

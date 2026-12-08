@@ -1672,7 +1672,7 @@ function pintar(){
     const nombre = (typeof nombreLegible === "function") ? nombreLegible(p.n) : p.n;   /* misma regla que las paginas repuestos/ (nombre-legible.js); solo cambia lo que se ve */
     const titulo = p.id ? '<a href="' + fichaUrl + '">' + nombre + '</a>' : nombre;
     const boton = (ocultarPrecio || enOferta) ? "Cotizar por WhatsApp" : "Consultar";
-    const antes = enOferta ? '<p class="precio-antes">Precio de lista <s>$' + ofLista.toFixed(2) + '</s> · <b>−' + Math.round(ofDesc * 100) + '%</b></p>' : '';
+    const antes = (enOferta && !(ofDesc > 0)) ? '<p class="precio-antes"><a target="_blank" rel="noopener" style="font-size:.9rem;font-weight:700;color:#1a7f37;text-decoration:underline" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('[Web] Hola, quiero una oferta por: ' + p.n + ' (código ' + codigoDe(p) + ')') + '">💬 Pregunta por tu oferta con Ecuclima</a></p>' : (enOferta && ofDesc > 0) ? '<p class="precio-antes">Precio de lista <s>$' + ofLista.toFixed(2) + '</s> · <b>−' + Math.round(ofDesc * 100) + '%</b></p>' : '';
     const comprar = (enOferta && pagoActivo) ? '<a class="btn-comprar" href="pago.html?add=' + encodeURIComponent(p.id) + '">Comprar ahora</a>' : '';
     const cod = codigoDe(p);
     return '<article class="parte">' +

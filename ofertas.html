@@ -36,14 +36,14 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png"><meta name="theme-color" content="#004080">
 <title>Ofertas en repuestos de refrigeración industrial | Ecuclima</title>
-<meta name="description" content="Repuestos de Bitzer, Sanhua, Danfoss, Trane, Carel, Siemens y otras marcas con descuento y stock en Quito. Envío a todo el país. Pídelos por WhatsApp.">
+<meta name="description" content="Repuestos de Bitzer, Sanhua, Danfoss, Trane, Carel, Siemens y otras marcas con stock en Quito. Envío a todo el país. Pídelos por WhatsApp.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://ecuclima.com/ofertas.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_EC">
 <meta property="og:site_name" content="Ecuclima">
 <meta property="og:title" content="Ofertas en repuestos de refrigeración industrial | Ecuclima">
-<meta property="og:description" content="Repuestos con descuento y stock en Quito. Envíos en menos de 24 horas a todo el país.">
+<meta property="og:description" content="Repuestos con stock en Quito. Envíos en menos de 24 horas a todo el país.">
 <meta property="og:url" content="https://ecuclima.com/ofertas.html">
 <meta property="og:image" content="https://ecuclima.com/img/productos/ec01533-piston-y-biela-derecho-bitzer.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -441,7 +441,7 @@ body.of-ov #ib2-root{display:none!important}
 <section class="of-hero" aria-labelledby="ofTitulo"><div class="of-wrap">
   <span class="of-kicker">Liquidación de inventario</span>
   <h1 id="ofTitulo">Ofertas en repuestos de refrigeración industrial</h1>
-  <p>Repuestos de Bitzer, Sanhua, Danfoss, Trane, Carel, Siemens y otras marcas, con descuento hasta agotar stock. Arma tu pedido, ve cuánto ahorras y págalo con tarjeta o confírmalo por WhatsApp: la oficina te responde en el día.</p>
+  <p>Repuestos de Bitzer, Sanhua, Danfoss, Trane, Carel, Siemens y otras marcas, con stock en Quito y precio de lista. Arma tu pedido y págalo con tarjeta o confírmalo por WhatsApp: la oficina te responde en el día.</p>
   <p>La compra en línea es solo para los productos Ecuclima de esta lista, de baja rotación. Para conseguir descuentos adicionales, <a href="https://wa.me/593959805696?text=%5BWeb%5D%20Hola%2C%20quiero%20consultar%20por%20un%20descuento%20adicional%20en%20las%20ofertas" target="_blank" rel="noopener" style="color:#fff;font-weight:700;text-decoration:underline">contáctate directamente con el vendedor</a>.</p>
   <div class="of-stats" id="ofStats" aria-live="polite"></div>
   <div class="of-hero-cta">
@@ -495,7 +495,7 @@ body.of-ov #ib2-root{display:none!important}
   </div>
   <div class="of-faq">
     <details><summary>¿Los precios incluyen IVA?</summary><p>Los precios se muestran sin IVA (+ IVA), igual que en el resto del catálogo. El valor final se confirma en el pedido.</p></details>
-    <details><summary>¿Por qué tienen descuento?</summary><p>Son repuestos de inventario con poca rotación. Los descuentos aplican mientras haya stock y pueden cambiar sin previo aviso.</p></details>
+    <details><summary>¿Qué productos hay en esta lista?</summary><p>Son repuestos de inventario con poca rotación y stock en Quito. Los precios y el stock pueden cambiar sin previo aviso.</p></details>
     <details><summary>¿Hay descuentos adicionales?</summary><p>Para conseguir descuentos adicionales, contáctate directamente con el vendedor por WhatsApp al <a href="https://wa.me/593959805696?text=%5BWeb%5D%20Hola%2C%20quiero%20consultar%20por%20un%20descuento%20adicional%20en%20las%20ofertas" target="_blank" rel="noopener">+593 95 980 5696</a> o escribe a <a href="mailto:info@ecuclima.com">info@ecuclima.com</a>.</p></details>
     <details><summary>¿El stock es real?</summary><p>Sí: son piezas que están en la bodega de Quito. Aun así confirmamos la disponibilidad al recibir tu pedido, porque pueden venderse por otro canal.</p></details>
     <details><summary>¿Cuánto demora la entrega?</summary><p>Despachamos en menos de 24 horas. La entrega tarda 2 días hábiles por Servientrega o 3 días hábiles por compañía de transporte y carga, contados desde el despacho. El envío tiene una tarifa fija de US$ 20 por pedido, más IVA, y se paga junto con tus productos.</p></details>
@@ -539,6 +539,8 @@ function toggleMenu(){ document.getElementById("navMenu").classList.toggle("acti
   var DATOS = window.OFERTAS_DATOS || [];
   var CFG = window.OFERTAS_CONFIG || {};
   var WA = CFG.telefonoWa || '593959805696';
+  /* Sin descuento publicado, cada producto invita a pedir su oferta por WhatsApp (pedido de Marco, 2026-12-07). */
+  function waOferta(it) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('[Web] Hola, quiero una oferta por: ' + it.n + ' (código ' + it.ec + '). Lo vi en ecuclima.com/ofertas.'); }
   var PAGO_ON = !!(window.PAGO_CONFIG && window.PAGO_CONFIG.modo && window.PAGO_CONFIG.modo !== 'apagado');
   var POCAS = typeof CFG.umbralPocasUnidades === 'number' ? CFG.umbralPocasUnidades : 5;
   var LS_PEDIDO = 'ecuclima_ofertas_pedido_v1';
@@ -641,12 +643,12 @@ function toggleMenu(){ document.getElementById("navMenu").classList.toggle("acti
     return '<article class="of-card" style="animation-delay:' + Math.min(i, 12) * 28 + 'ms">' +
       '<button class="of-foto" data-act="ver" data-id="' + esc(it.id) + '" aria-label="Ver detalle de ' + esc(it.n) + '">' +
       '<img loading="lazy" src="' + esc(it.f) + '" alt="' + esc(it.n) + '" onerror="this.style.visibility=\'hidden\'">' +
-      '<span class="of-badge">−' + pctTxt(it) + '%</span><span class="of-st ' + st.cls + '">' + st.txt + '</span></button>' +
+      (pctTxt(it) > 0 ? '<span class="of-badge">−' + pctTxt(it) + '%</span>' : '') + '<span class="of-st ' + st.cls + '">' + st.txt + '</span></button>' +
       '<div class="of-cuerpo"><div class="of-marca">' + [it.m, it.c].filter(Boolean).map(esc).join(' · ') + '</div>' +
       '<h3 class="of-nombre">' + esc(it.n) + '</h3>' +
       '<div class="of-cod">Código ' + esc(it.ec) + (it.ref ? ' · Ref. ' + esc(it.ref) : '') + '</div>' +
-      '<div class="of-precios"><span class="of-ahora">' + usd(precio(it)) + '</span><span class="of-antes">' + usd(it.p) + '</span><span class="of-iva">+ IVA</span></div>' +
-      '<div class="of-ahorro">Ahorras ' + usd(ahorro(it)) + '</div>' +
+      '<div class="of-precios"><span class="of-ahora">' + usd(precio(it)) + '</span>' + (pctTxt(it) > 0 ? '<span class="of-antes">' + usd(it.p) + '</span>' : '') + '<span class="of-iva">+ IVA</span></div>' +
+      (ahorro(it) > 0 ? '<div class="of-ahorro">Ahorras ' + usd(ahorro(it)) + '</div>' : '<a class="of-ahorro" style="text-decoration:underline" target="_blank" rel="noopener" href="' + waOferta(it) + '">💬 Pregunta por tu oferta con Ecuclima</a>') +
       '<div class="of-acc">' + acc + '</div></div></article>';
   }
 
@@ -662,7 +664,7 @@ function toggleMenu(){ document.getElementById("navMenu").classList.toggle("acti
     var disp = lista.filter(function (it) { return it.s > 0; });
     var ahorroTot = disp.reduce(function (s, it) { return s + ahorro(it); }, 0);
     $('ofConteo').innerHTML = '<b>' + lista.length + '</b> ' + (lista.length === 1 ? 'oferta' : 'ofertas') + (estado.q ? ' para «' + esc(estado.q) + '»' : '');
-    $('ofAhorroTop').textContent = disp.length ? 'Si llevas 1 de cada una ahorras ' + usd(ahorroTot) : '';
+    $('ofAhorroTop').textContent = (disp.length && ahorroTot > 0) ? 'Si llevas 1 de cada una ahorras ' + usd(ahorroTot) : '';
     $('ofMaxTxt').textContent = estado.max ? usd(estado.max) : 'todo';
     escribirURL();
   }
@@ -692,6 +694,11 @@ function toggleMenu(){ document.getElementById("navMenu").classList.toggle("acti
     $('ofQ').value = estado.q;
     $('ofBuscarBox').classList.toggle('con', !!estado.q);
     $('ofStock').checked = estado.soloStock;
+    /* Sin descuento (precio de lista), «Mayor descuento» pasa a «Destacados» y se oculta «Mayor ahorro». */
+    var oD = $('ofOrden').querySelector('option[value="desc"]'), oA = $('ofOrden').querySelector('option[value="ahorro"]');
+    oD.textContent = maxDesc > 0 ? 'Mayor descuento' : 'Destacados';
+    oA.hidden = oA.disabled = !(maxDesc > 0);
+    if (!(maxDesc > 0) && estado.orden === 'ahorro') estado.orden = 'desc';
     $('ofOrden').value = estado.orden;
     $('ofVG').classList.toggle('on', estado.vista !== 'lista');
     $('ofVL').classList.toggle('on', estado.vista === 'lista');
@@ -706,7 +713,7 @@ function toggleMenu(){ document.getElementById("navMenu").classList.toggle("acti
     var marcas = {}; DATOS.forEach(function (it) { if (it.m) marcas[it.m] = 1; });
     $('ofStats').innerHTML =
       '<div class="of-stat"><b>' + disp.length + '</b><span>repuestos en oferta</span></div>' +
-      '<div class="of-stat"><b>hasta −' + maxD + '%</b><span>de descuento</span></div>' +
+      (maxD > 0 ? '<div class="of-stat"><b>hasta −' + maxD + '%</b><span>de descuento</span></div>' : '') +
       '<div class="of-stat"><b>' + Object.keys(marcas).length + '</b><span>marcas</span></div>';
   }
 
@@ -726,7 +733,7 @@ function toggleMenu(){ document.getElementById("navMenu").classList.toggle("acti
     var ls = lineasPedido(), t = totales();
     var txt = '[Web] Hola, quiero confirmar este pedido de ofertas (ecuclima.com/ofertas):\n';
     ls.forEach(function (l) { txt += '• ' + l.q + ' x ' + l.it.n + ' (' + l.it.ec + ') — ' + usd(precio(l.it)) + ' c/u\n'; });
-    txt += 'Total estimado sin IVA: ' + usd(t.sub) + ' (ahorro ' + usd(t.ahorro) + ').\n¿Me confirman disponibilidad, envío y forma de pago?';
+    txt += 'Total estimado sin IVA: ' + usd(t.sub) + (t.ahorro > 0 ? ' (ahorro ' + usd(t.ahorro) + ')' : '') + '.\n¿Me confirman disponibilidad, envío y forma de pago?';
     return txt;
   }
   function pintarPedido() {
@@ -747,7 +754,7 @@ function toggleMenu(){ document.getElementById("navMenu").classList.toggle("acti
     }).join('');
     pie.innerHTML =
       '<div class="of-tot"><span>Subtotal (sin IVA)</span><span>' + usd(t.sub) + '</span></div>' +
-      '<div class="of-tot s"><span>Ahorras frente al precio de lista</span><span>' + usd(t.ahorro) + '</span></div>' +
+      (t.ahorro > 0 ? '<div class="of-tot s"><span>Ahorras frente al precio de lista</span><span>' + usd(t.ahorro) + '</span></div>' : '') +
       '<div class="of-tot g"><span>Total estimado</span><span>' + usd(t.sub) + ' + IVA</span></div>' +
       (PAGO_ON
         ? '<p class="of-nota">Paga con tarjeta en línea o confirma tu pedido por WhatsApp. El envío tiene una tarifa fija de US$ 20 por pedido, más IVA, y se suma al total antes de pagar. Precios y stock sujetos a disponibilidad. Para conseguir descuentos adicionales, contáctate directamente con el vendedor.</p>' +
@@ -787,8 +794,8 @@ function toggleMenu(){ document.getElementById("navMenu").classList.toggle("acti
       '<div class="of-gal"><div class="big"><img id="ofBig" src="' + esc(gal[0]) + '" alt="' + esc(it.n) + '"></div>' + th + '</div>' +
       '<div class="of-det"><div class="of-marca">' + [it.m, it.c].filter(Boolean).map(esc).join(' · ') + '</div><h2>' + esc(it.n) + '</h2>' +
       '<div class="of-cod">Código ' + esc(it.ec) + (it.ref ? ' · Ref. ' + esc(it.ref) : '') + '</div>' +
-      '<div class="of-precios"><span class="of-ahora">' + usd(precio(it)) + '</span><span class="of-antes">' + usd(it.p) + '</span><span class="of-badge" style="position:static">−' + pctTxt(it) + '%</span><span class="of-iva">+ IVA</span></div>' +
-      '<div class="of-ahorro">Ahorras ' + usd(ahorro(it)) + ' · <span class="of-st ' + st.cls + '" style="position:static;display:inline-block">' + st.txt + '</span></div>' +
+      '<div class="of-precios"><span class="of-ahora">' + usd(precio(it)) + '</span>' + (pctTxt(it) > 0 ? '<span class="of-antes">' + usd(it.p) + '</span><span class="of-badge" style="position:static">−' + pctTxt(it) + '%</span>' : '') + '<span class="of-iva">+ IVA</span></div>' +
+      '<div class="of-ahorro">' + (ahorro(it) > 0 ? 'Ahorras ' + usd(ahorro(it)) + ' · ' : '<a style="color:inherit;text-decoration:underline" target="_blank" rel="noopener" href="' + waOferta(it) + '">💬 Pregunta por tu oferta con Ecuclima</a> · ') + '<span class="of-st ' + st.cls + '" style="position:static;display:inline-block">' + st.txt + '</span></div>' +
       (it.d ? '<p class="desc">' + esc(it.d) + '</p>' : '') + esp +
       '<div class="fila">' + (disp ? (q > 0 ? '<div class="of-step"><button data-act="menos" data-id="' + esc(id) + '" aria-label="Quitar uno">−</button><span>' + q + '</span><button data-act="mas" data-id="' + esc(id) + '" aria-label="Agregar uno">+</button></div><button class="of-btn sec" data-act="abrir-pedido">Ver mi pedido</button>' : '<button class="of-btn pri" data-act="add" data-id="' + esc(id) + '">Agregar al pedido</button>') : '<span class="of-iva">Agotado por ahora: consúltanos por una alternativa.</span>') +
       '<a class="of-btn wa" target="_blank" rel="noopener" href="' + wa1 + '">💬 Cotizar por WhatsApp</a></div>' +

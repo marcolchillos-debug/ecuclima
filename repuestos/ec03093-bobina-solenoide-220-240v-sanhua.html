@@ -422,7 +422,8 @@ if (!f) {
   } else {
     if (f.precio) {
       precioBox.innerHTML = '<div class="precio">$' + f.precio.toFixed(2) + (f.iva ? ' <small>+ IVA</small>' : ' <small>IVA incluido</small>') + '</div>';
-      if (ofertaLista) precioBox.innerHTML += '<div class="precio-antes" style="font-size:.9rem;color:#5a6b80;margin-top:.25rem">Precio de lista <s>$' + ofertaLista.toFixed(2) + '</s> · <b style="color:#d92d20">−' + Math.round(ofertaDesc * 100) + '%</b> · <a href="ofertas.html">Ver todas las ofertas</a></div>';
+      if (ofertaLista && !(ofertaDesc > 0)) precioBox.innerHTML += '<div style="margin-top:.35rem"><a target="_blank" rel="noopener" style="font-size:.9rem;font-weight:700;color:#1a7f37;text-decoration:underline" href="https://wa.me/593959805696?text=' + encodeURIComponent('[Web] Hola, quiero una oferta por: ' + f.nombre + (codEc ? ' (código ' + codEc + ')' : '')) + '">💬 Pregunta por tu oferta con Ecuclima</a></div>';
+      if (ofertaLista && ofertaDesc > 0) precioBox.innerHTML += '<div class="precio-antes" style="font-size:.9rem;color:#5a6b80;margin-top:.25rem">Precio de lista <s>$' + ofertaLista.toFixed(2) + '</s> · <b style="color:#d92d20">−' + Math.round(ofertaDesc * 100) + '%</b> · <a href="ofertas.html">Ver todas las ofertas</a></div>';
       if (ofertaLista && f.stock && window.PAGO_CONFIG && window.PAGO_CONFIG.modo && window.PAGO_CONFIG.modo !== 'apagado') precioBox.innerHTML += '<a href="pago.html?add=' + encodeURIComponent(id) + '" style="display:inline-block;margin-top:.8rem;background:#FF8000;color:#fff;font-weight:800;padding:.8rem 1.5rem;border-radius:10px;text-decoration:none">💳 Comprar ahora</a>';
     } else {
       precioBox.innerHTML = '<div class="precio pedido">Consultar stock — cotización directa</div>';
